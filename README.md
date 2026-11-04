@@ -141,3 +141,4 @@ Pada pojok kanan atas (*Header Bar*), terdapat tombol **Simulasi Ganti Peran**:
 - **🌐 Publik / Jemaah:** Mengakses portal publik (jadwal shalat 5 waktu, agenda pengajian, warta jemaah, dan info rekening infaq tanpa menampilkan buku kas internal).
 
 Terdapat juga **Pemilih Masjid** di header untuk berganti konteks pengelolaan antar-masjid secara langsung.
+# sistem-manajemen-masjid
