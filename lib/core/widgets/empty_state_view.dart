@@ -13,10 +13,16 @@ class EmptyStateView extends StatelessWidget {
     super.key,
     this.icon = Icons.inbox_outlined,
     this.title = 'Tidak Ada Data',
-    this.message = 'Belum ada data yang tersimpan atau sesuai dengan kriteria filter.',
+    String? message,
+    String? description,
     this.actionLabel,
-    this.onActionPressed,
-  });
+    VoidCallback? onActionPressed,
+    VoidCallback? onAction,
+  }) : message =
+           message ??
+           description ??
+           'Belum ada data yang tersimpan atau sesuai dengan kriteria filter.',
+       onActionPressed = onActionPressed ?? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -32,11 +38,7 @@ class EmptyStateView extends StatelessWidget {
                 color: AppColors.surfaceMuted,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                size: 40,
-                color: AppColors.textMuted,
-              ),
+              child: Icon(icon, size: 40, color: AppColors.textMuted),
             ),
             const SizedBox(height: 16),
             Text(
@@ -67,7 +69,10 @@ class EmptyStateView extends StatelessWidget {
                 icon: const Icon(Icons.add, size: 16),
                 label: Text(actionLabel!),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
                 ),
               ),
             ],

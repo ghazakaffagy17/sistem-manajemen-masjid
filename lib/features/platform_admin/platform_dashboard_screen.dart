@@ -17,7 +17,9 @@ class PlatformDashboardScreen extends StatelessWidget {
     final mosques = appState.mosques;
     final totalUsers = appState.users.length;
     final totalModules = appState.systemModules.length;
-    final activeModulesCount = appState.moduleConfigs.where((c) => c.isEnabled).length;
+    final activeModulesCount = appState.moduleConfigs
+        .where((c) => c.isEnabled)
+        .length;
     final totalActivities = appState.activities.length;
 
     return SingleChildScrollView(
@@ -55,7 +57,10 @@ class PlatformDashboardScreen extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.accent,
                               borderRadius: BorderRadius.circular(20),
@@ -134,7 +139,8 @@ class PlatformDashboardScreen extends StatelessWidget {
                     icon: Icons.mosque,
                     iconColor: AppColors.primary,
                     subtitle: 'Semua entitas aktif beroperasi',
-                    onTap: () => appState.setNavIndex(1), // Pindah ke menu Data Masjid
+                    onTap: () =>
+                        appState.setNavIndex(1), // Pindah ke menu Data Masjid
                   ),
                   StatCard(
                     title: 'Total Pengguna Sistem',
@@ -150,7 +156,8 @@ class PlatformDashboardScreen extends StatelessWidget {
                     icon: Icons.widgets,
                     iconColor: AppColors.info,
                     subtitle: '$activeModulesCount aktivasi terkonfigurasi',
-                    onTap: () => appState.setNavIndex(3), // Pindah ke Katalog Modul
+                    onTap: () =>
+                        appState.setNavIndex(3), // Pindah ke Katalog Modul
                   ),
                   StatCard(
                     title: 'Total Agenda Kegiatan',
@@ -175,15 +182,9 @@ class PlatformDashboardScreen extends StatelessWidget {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      flex: 6,
-                      child: _buildRecentMosquesCard(context),
-                    ),
+                    Expanded(flex: 6, child: _buildRecentMosquesCard(context)),
                     const SizedBox(width: 20),
-                    Expanded(
-                      flex: 4,
-                      child: _buildSystemActivityFeed(),
-                    ),
+                    Expanded(flex: 4, child: _buildSystemActivityFeed()),
                   ],
                 );
               }
@@ -218,36 +219,55 @@ class PlatformDashboardScreen extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: appState.mosques.length,
-            separatorBuilder: (context, index) => const Divider(height: 1, color: AppColors.border),
+            separatorBuilder: (context, index) =>
+                const Divider(height: 1, color: AppColors.border),
             itemBuilder: (context, index) {
               final m = appState.mosques[index];
-              final activeMods = appState.getActiveModulesForMosque(m.id).length;
+              final activeMods = appState
+                  .getActiveModulesForMosque(m.id)
+                  .length;
 
               return ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
                 leading: CircleAvatar(
                   backgroundColor: AppColors.primaryContainer,
-                  child: const Icon(Icons.mosque, color: AppColors.primary, size: 20),
+                  child: const Icon(
+                    Icons.mosque,
+                    color: AppColors.primary,
+                    size: 20,
+                  ),
                 ),
                 title: Row(
                   children: [
                     Expanded(
                       child: Text(
                         m.name,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     const SizedBox(width: 8),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         m.type,
-                        style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ),
                   ],
@@ -256,21 +276,36 @@ class PlatformDashboardScreen extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 4.0),
                   child: Row(
                     children: [
-                      const Icon(Icons.location_on_outlined, size: 14, color: AppColors.textMuted),
+                      const Icon(
+                        Icons.location_on_outlined,
+                        size: 14,
+                        color: AppColors.textMuted,
+                      ),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
                           '${m.city}, ${m.province}',
-                          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const SizedBox(width: 8),
-                      const Icon(Icons.widgets_outlined, size: 14, color: AppColors.textMuted),
+                      const Icon(
+                        Icons.widgets_outlined,
+                        size: 14,
+                        color: AppColors.textMuted,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         '$activeMods Modul',
-                        style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w500),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                   ),
@@ -298,7 +333,8 @@ class PlatformDashboardScreen extends StatelessWidget {
             icon: Icons.tune,
             iconColor: AppColors.primary,
             title: 'Konfigurasi Modul Diperbarui',
-            desc: 'Masjid Raya Al-Falah mengaktifkan modul Perpustakaan & Kitab.',
+            desc:
+                'Masjid Raya Al-Falah mengaktifkan modul Perpustakaan & Kitab.',
             time: '2 jam yang lalu',
           ),
           const Divider(height: 20, color: AppColors.border),
@@ -370,14 +406,20 @@ class PlatformDashboardScreen extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     time,
-                    style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textMuted,
+                    ),
                   ),
                 ],
               ),
               const SizedBox(height: 2),
               Text(
                 desc,
-                style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
+                ),
               ),
             ],
           ),

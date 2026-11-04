@@ -60,16 +60,10 @@ class SearchFilterBar extends StatelessWidget {
 
         return Row(
           children: [
-            Expanded(
-              flex: 3,
-              child: _buildSearchField(),
-            ),
+            Expanded(flex: 3, child: _buildSearchField()),
             const SizedBox(width: 12),
             if (filterOptions != null) ...[
-              SizedBox(
-                width: 180,
-                child: _buildFilterDropdown(),
-              ),
+              SizedBox(width: 180, child: _buildFilterDropdown()),
               const SizedBox(width: 12),
             ],
             if (extraFilter != null) ...[
@@ -90,8 +84,15 @@ class SearchFilterBar extends StatelessWidget {
       onChanged: onSearchChanged,
       decoration: InputDecoration(
         hintText: searchHint,
-        prefixIcon: const Icon(Icons.search, size: 20, color: AppColors.textMuted),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        prefixIcon: const Icon(
+          Icons.search,
+          size: 20,
+          color: AppColors.textMuted,
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 10,
+        ),
         isDense: true,
       ),
     );

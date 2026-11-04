@@ -5,7 +5,11 @@ import '../services/app_state.dart';
 abstract class ModuleRepository {
   Future<List<SystemModuleModel>> getAllModules();
   Future<List<MosqueModuleConfigModel>> getModuleConfigs(String mosqueId);
-  Future<void> updateModuleConfig(String mosqueId, String moduleId, bool isEnabled);
+  Future<void> updateModuleConfig(
+    String mosqueId,
+    String moduleId,
+    bool isEnabled,
+  );
 }
 
 /// Implementasi lokal berbasis AppState
@@ -20,12 +24,20 @@ class LocalModuleRepository implements ModuleRepository {
   }
 
   @override
-  Future<List<MosqueModuleConfigModel>> getModuleConfigs(String mosqueId) async {
-    return _appState.moduleConfigs.where((c) => c.mosqueId == mosqueId).toList();
+  Future<List<MosqueModuleConfigModel>> getModuleConfigs(
+    String mosqueId,
+  ) async {
+    return _appState.moduleConfigs
+        .where((c) => c.mosqueId == mosqueId)
+        .toList();
   }
 
   @override
-  Future<void> updateModuleConfig(String mosqueId, String moduleId, bool isEnabled) async {
+  Future<void> updateModuleConfig(
+    String mosqueId,
+    String moduleId,
+    bool isEnabled,
+  ) async {
     await _appState.toggleModule(mosqueId, moduleId, isEnabled);
   }
 }

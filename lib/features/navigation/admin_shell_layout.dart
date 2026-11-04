@@ -13,6 +13,7 @@ import '../mosque_admin/public_info_management_screen.dart';
 import '../platform_admin/mosque_management_screen.dart';
 import '../platform_admin/platform_dashboard_screen.dart';
 import '../platform_admin/platform_module_config_screen.dart';
+import '../platform_admin/platform_performance_screen.dart';
 import '../platform_admin/platform_settings_screen.dart';
 import '../platform_admin/system_modules_screen.dart';
 import '../platform_admin/user_management_screen.dart';
@@ -51,6 +52,8 @@ class _AdminShellLayoutState extends State<AdminShellLayout> {
         case 4:
           return 'Konfigurasi Modul per Masjid';
         case 5:
+          return 'Performa Sistem';
+        case 6:
           return 'Pengaturan Platform';
         default:
           return 'Dashboard Platform';
@@ -103,6 +106,8 @@ class _AdminShellLayoutState extends State<AdminShellLayout> {
         case 4:
           return PlatformModuleConfigScreen(appState: widget.appState);
         case 5:
+          return PlatformPerformanceScreen(appState: widget.appState);
+        case 6:
           return PlatformSettingsScreen(appState: widget.appState);
         default:
           return PlatformDashboardScreen(appState: widget.appState);
@@ -133,8 +138,8 @@ class _AdminShellLayoutState extends State<AdminShellLayout> {
 
   @override
   Widget build(BuildContext context) {
-    // Jika peran Publik, langsung render Portal Publik
-    if (widget.appState.currentRole == UserRole.publicUser) {
+    // Jika peran Jemaah / non-admin, render Portal Publik
+    if (widget.appState.currentRole == UserRole.jemaah) {
       return PublicPortalScreen(appState: widget.appState);
     }
 
@@ -153,8 +158,7 @@ class _AdminShellLayoutState extends State<AdminShellLayout> {
       body: Row(
         children: [
           // Sidebar Permanen Desktop
-          if (isDesktop)
-            AdminSidebar(appState: widget.appState),
+          if (isDesktop) AdminSidebar(appState: widget.appState),
 
           // Area Konten Utama
           Expanded(

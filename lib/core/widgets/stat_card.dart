@@ -9,6 +9,8 @@ class StatCard extends StatelessWidget {
   final Color iconColor;
   final Color? iconBackgroundColor;
   final String? subtitle;
+  final String? trend;
+  final bool isPositiveTrend;
   final Widget? trailing;
   final VoidCallback? onTap;
 
@@ -20,6 +22,8 @@ class StatCard extends StatelessWidget {
     this.iconColor = AppColors.primary,
     this.iconBackgroundColor,
     this.subtitle,
+    this.trend,
+    this.isPositiveTrend = true,
     this.trailing,
     this.onTap,
   });
@@ -70,11 +74,7 @@ class StatCard extends StatelessWidget {
                     color: bgColor,
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Icon(
-                    icon,
-                    color: iconColor,
-                    size: 18,
-                  ),
+                  child: Icon(icon, color: iconColor, size: 18),
                 ),
               ],
             ),
@@ -90,17 +90,38 @@ class StatCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            if (subtitle != null || trailing != null) ...[
+            if (trend != null || subtitle != null || trailing != null) ...[
               const SizedBox(height: 4),
               Row(
                 children: [
+                  if (trend != null) ...[
+                    Icon(
+                      isPositiveTrend ? Icons.trending_up : Icons.trending_down,
+                      size: 14,
+                      color: isPositiveTrend
+                          ? AppColors.success
+                          : AppColors.danger,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      trend!,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: isPositiveTrend
+                            ? AppColors.success
+                            : AppColors.danger,
+                      ),
+                    ),
+                    if (subtitle != null) const SizedBox(width: 6),
+                  ],
                   if (subtitle != null)
                     Expanded(
                       child: Text(
                         subtitle!,
                         style: const TextStyle(
                           color: AppColors.textMuted,
-                          fontSize: 12,
+                          fontSize: 11,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

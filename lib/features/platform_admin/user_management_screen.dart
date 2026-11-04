@@ -30,7 +30,7 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
     'Semua Peran',
     'Admin Platform',
     'Admin Masjid',
-    'Publik / Jemaah',
+    'Jemaah Terdaftar',
   ];
 
   @override
@@ -41,17 +41,20 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
 
   List<UserModel> get _filteredUsers {
     return widget.appState.users.where((u) {
-      final matchesSearch = u.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+      final matchesSearch =
+          u.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           u.email.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-          (u.mosqueName ?? '').toLowerCase().contains(_searchQuery.toLowerCase());
+          (u.mosqueName ?? '').toLowerCase().contains(
+            _searchQuery.toLowerCase(),
+          );
 
       bool matchesRole = true;
       if (_selectedRoleFilter == 'Admin Platform') {
         matchesRole = u.role == UserRole.adminPlatform;
       } else if (_selectedRoleFilter == 'Admin Masjid') {
         matchesRole = u.role == UserRole.adminMasjid;
-      } else if (_selectedRoleFilter == 'Publik / Jemaah') {
-        matchesRole = u.role == UserRole.publicUser;
+      } else if (_selectedRoleFilter == 'Jemaah Terdaftar') {
+        matchesRole = u.role == UserRole.jemaah;
       }
 
       return matchesSearch && matchesRole;
@@ -66,7 +69,10 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
     if (result != null && mounted) {
       await widget.appState.addUser(result);
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Pengguna "${result.name}" berhasil ditambahkan.');
+        NotificationToast.showSuccess(
+          context,
+          'Pengguna "${result.name}" berhasil ditambahkan.',
+        );
       }
     }
   }
@@ -80,21 +86,28 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
     if (result != null && mounted) {
       await widget.appState.updateUser(result);
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Data pengguna "${result.name}" berhasil diperbarui.');
+        NotificationToast.showSuccess(
+          context,
+          'Data pengguna "${result.name}" berhasil diperbarui.',
+        );
       }
     }
   }
 
   void _deleteUser(UserModel user) async {
     if (user.id == widget.appState.currentUser.id) {
-      NotificationToast.showError(context, 'Tidak dapat menghapus akun yang sedang aktif digunakan saat ini.');
+      NotificationToast.showError(
+        context,
+        'Tidak dapat menghapus akun yang sedang aktif digunakan saat ini.',
+      );
       return;
     }
 
     final confirm = await ConfirmationDialog.show(
       context,
       title: 'Hapus Pengguna',
-      message: 'Apakah Anda yakin ingin menghapus akun "${user.name}" (${user.email})?',
+      message:
+          'Apakah Anda yakin ingin menghapus akun "${user.name}" (${user.email})?',
       confirmLabel: 'Hapus Akun',
       isDestructive: true,
     );
@@ -102,7 +115,10 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
     if (confirm && mounted) {
       await widget.appState.deleteUser(user.id);
       if (mounted) {
-        NotificationToast.showWarning(context, 'Pengguna "${user.name}" telah dihapus.');
+        NotificationToast.showWarning(
+          context,
+          'Pengguna "${user.name}" telah dihapus.',
+        );
       }
     }
   }
@@ -118,7 +134,11 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
         children: [
           const Text(
             'Manajemen Akun & Hak Akses Pengguna',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+            ),
           ),
           const SizedBox(height: 4),
           const Text(
@@ -131,7 +151,8 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
           CustomCard(
             padding: const EdgeInsets.all(16),
             child: SearchFilterBar(
-              searchHint: 'Cari pengguna berdasarkan nama, email, atau masjid...',
+              searchHint:
+                  'Cari pengguna berdasarkan nama, email, atau masjid...',
               searchController: _searchController,
               onSearchChanged: (val) => setState(() => _searchQuery = val),
               filterValue: _selectedRoleFilter,
@@ -175,7 +196,11 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                               : AppColors.accent,
                           child: Text(
                             u.name.isNotEmpty ? u.name[0].toUpperCase() : 'U',
-                            style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -185,11 +210,17 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                           children: [
                             Text(
                               u.name,
-                              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 13,
+                              ),
                             ),
                             Text(
                               u.email,
-                              style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textMuted,
+                              ),
                             ),
                           ],
                         ),
@@ -198,7 +229,10 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                   ),
                   DataCell(
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: u.role == UserRole.adminPlatform
                             ? AppColors.primaryContainer
@@ -219,15 +253,27 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                   ),
                   DataCell(
                     Text(
-                      u.mosqueName ?? (u.role == UserRole.adminPlatform ? 'Pusat (Seluruh Masjid)' : '-'),
+                      u.mosqueName ??
+                          (u.role == UserRole.adminPlatform
+                              ? 'Pusat (Seluruh Masjid)'
+                              : '-'),
                       style: const TextStyle(fontSize: 12),
                     ),
                   ),
                   DataCell(
-                    Text(u.phone.isNotEmpty ? u.phone : '-', style: const TextStyle(fontSize: 12)),
+                    Text(
+                      u.phone.isNotEmpty ? u.phone : '-',
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ),
                   DataCell(
-                    Text(DateFormatter.formatDateTime(u.lastLogin), style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text(
+                      DateFormatter.formatDateTime(u.lastLogin),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                   ),
                   DataCell(StatusBadge.active(u.isActive)),
                   DataCell(
@@ -235,13 +281,21 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.warning),
+                          icon: const Icon(
+                            Icons.edit_outlined,
+                            size: 18,
+                            color: AppColors.warning,
+                          ),
                           tooltip: 'Edit Pengguna',
                           splashRadius: 16,
                           onPressed: () => _openEditUser(u),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.danger),
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            size: 18,
+                            color: AppColors.danger,
+                          ),
                           tooltip: 'Hapus Pengguna',
                           splashRadius: 16,
                           onPressed: () => _deleteUser(u),

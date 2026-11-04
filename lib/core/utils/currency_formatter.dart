@@ -5,7 +5,7 @@ class CurrencyFormatter {
     final isNegative = amount < 0;
     final absAmount = amount.abs().round();
     final digits = absAmount.toString();
-    
+
     final buffer = StringBuffer();
     for (int i = 0; i < digits.length; i++) {
       if (i > 0 && (digits.length - i) % 3 == 0) {
@@ -13,7 +13,7 @@ class CurrencyFormatter {
       }
       buffer.write(digits[i]);
     }
-    
+
     final formatted = buffer.toString();
     final prefix = includePrefix ? 'Rp ' : '';
     return isNegative ? '-$prefix$formatted' : '$prefix$formatted';

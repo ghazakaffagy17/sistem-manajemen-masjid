@@ -8,7 +8,10 @@ class MosqueFormDialog extends StatefulWidget {
 
   const MosqueFormDialog({super.key, this.mosque});
 
-  static Future<MosqueModel?> show(BuildContext context, {MosqueModel? mosque}) {
+  static Future<MosqueModel?> show(
+    BuildContext context, {
+    MosqueModel? mosque,
+  }) {
     return showDialog<MosqueModel>(
       context: context,
       barrierDismissible: false,
@@ -32,7 +35,7 @@ class _MosqueFormDialogState extends State<MosqueFormDialog> {
   late TextEditingController _leaderController;
   late TextEditingController _bankAccountController;
   late TextEditingController _descController;
-  
+
   String _selectedType = 'Masjid Umum';
   bool _isActive = true;
 
@@ -49,7 +52,9 @@ class _MosqueFormDialogState extends State<MosqueFormDialog> {
     _nameController = TextEditingController(text: m?.name ?? '');
     _addressController = TextEditingController(text: m?.address ?? '');
     _cityController = TextEditingController(text: m?.city ?? 'Kota Surabaya');
-    _provinceController = TextEditingController(text: m?.province ?? 'Jawa Timur');
+    _provinceController = TextEditingController(
+      text: m?.province ?? 'Jawa Timur',
+    );
     _phoneController = TextEditingController(text: m?.phone ?? '031-');
     _emailController = TextEditingController(text: m?.email ?? '');
     _leaderController = TextEditingController(text: m?.takmirLeader ?? '');
@@ -80,7 +85,9 @@ class _MosqueFormDialogState extends State<MosqueFormDialog> {
     if (_formKey.currentState?.validate() ?? false) {
       final isEdit = widget.mosque != null;
       final result = MosqueModel(
-        id: isEdit ? widget.mosque!.id : 'msq_${DateTime.now().millisecondsSinceEpoch}',
+        id: isEdit
+            ? widget.mosque!.id
+            : 'msq_${DateTime.now().millisecondsSinceEpoch}',
         name: _nameController.text.trim(),
         type: _selectedType,
         address: _addressController.text.trim(),
@@ -177,7 +184,10 @@ class _MosqueFormDialogState extends State<MosqueFormDialog> {
                     Expanded(
                       flex: 1,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.surfaceMuted,
                           borderRadius: BorderRadius.circular(8),
@@ -186,11 +196,15 @@ class _MosqueFormDialogState extends State<MosqueFormDialog> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('Status Aktif', style: TextStyle(fontSize: 12)),
+                            const Text(
+                              'Status Aktif',
+                              style: TextStyle(fontSize: 12),
+                            ),
                             Switch(
                               value: _isActive,
                               activeThumbColor: AppColors.primary,
-                              onChanged: (val) => setState(() => _isActive = val),
+                              onChanged: (val) =>
+                                  setState(() => _isActive = val),
                             ),
                           ],
                         ),
@@ -225,9 +239,14 @@ class _MosqueFormDialogState extends State<MosqueFormDialog> {
                         controller: _cityController,
                         decoration: const InputDecoration(
                           labelText: 'Kota / Kabupaten *',
-                          prefixIcon: Icon(Icons.location_city_outlined, size: 20),
+                          prefixIcon: Icon(
+                            Icons.location_city_outlined,
+                            size: 20,
+                          ),
                         ),
-                        validator: (val) => val == null || val.isEmpty ? 'Kota wajib diisi' : null,
+                        validator: (val) => val == null || val.isEmpty
+                            ? 'Kota wajib diisi'
+                            : null,
                       ),
                     ),
                     const SizedBox(width: 14),
@@ -238,7 +257,9 @@ class _MosqueFormDialogState extends State<MosqueFormDialog> {
                           labelText: 'Provinsi *',
                           prefixIcon: Icon(Icons.map_outlined, size: 20),
                         ),
-                        validator: (val) => val == null || val.isEmpty ? 'Provinsi wajib diisi' : null,
+                        validator: (val) => val == null || val.isEmpty
+                            ? 'Provinsi wajib diisi'
+                            : null,
                       ),
                     ),
                   ],
@@ -289,7 +310,10 @@ class _MosqueFormDialogState extends State<MosqueFormDialog> {
                         controller: _bankAccountController,
                         decoration: const InputDecoration(
                           labelText: 'No. Rekening Donasi (BSI)',
-                          prefixIcon: Icon(Icons.credit_card_outlined, size: 20),
+                          prefixIcon: Icon(
+                            Icons.credit_card_outlined,
+                            size: 20,
+                          ),
                         ),
                       ),
                     ),
@@ -303,7 +327,8 @@ class _MosqueFormDialogState extends State<MosqueFormDialog> {
                   maxLines: 2,
                   decoration: const InputDecoration(
                     labelText: 'Deskripsi & Profil Singkat',
-                    hintText: 'Fokus kegiatan dakwah, kapasitas jemaah, atau ciri khas masjid...',
+                    hintText:
+                        'Fokus kegiatan dakwah, kapasitas jemaah, atau ciri khas masjid...',
                   ),
                 ),
               ],

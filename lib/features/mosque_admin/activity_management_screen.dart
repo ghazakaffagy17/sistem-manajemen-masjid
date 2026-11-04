@@ -18,7 +18,8 @@ class ActivityManagementScreen extends StatefulWidget {
   const ActivityManagementScreen({super.key, required this.appState});
 
   @override
-  State<ActivityManagementScreen> createState() => _ActivityManagementScreenState();
+  State<ActivityManagementScreen> createState() =>
+      _ActivityManagementScreenState();
 }
 
 class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
@@ -43,11 +44,14 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
 
   List<ActivityModel> get _filteredActivities {
     return widget.appState.selectedMosqueActivities.where((a) {
-      final matchesSearch = a.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+      final matchesSearch =
+          a.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           a.speaker.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           a.location.toLowerCase().contains(_searchQuery.toLowerCase());
 
-      final matchesCat = _selectedCategoryFilter == 'Semua Kategori' || a.category == _selectedCategoryFilter;
+      final matchesCat =
+          _selectedCategoryFilter == 'Semua Kategori' ||
+          a.category == _selectedCategoryFilter;
 
       return matchesSearch && matchesCat;
     }).toList();
@@ -61,7 +65,10 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
     if (result != null && mounted) {
       await widget.appState.addActivity(result);
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Kegiatan "${result.title}" berhasil dijadwalkan.');
+        NotificationToast.showSuccess(
+          context,
+          'Kegiatan "${result.title}" berhasil dijadwalkan.',
+        );
       }
     }
   }
@@ -75,7 +82,10 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
     if (result != null && mounted) {
       await widget.appState.updateActivity(result);
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Kegiatan "${result.title}" berhasil diperbarui.');
+        NotificationToast.showSuccess(
+          context,
+          'Kegiatan "${result.title}" berhasil diperbarui.',
+        );
       }
     }
   }
@@ -92,7 +102,10 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
     if (confirm && mounted) {
       await widget.appState.deleteActivity(activity.id);
       if (mounted) {
-        NotificationToast.showWarning(context, 'Kegiatan "${activity.title}" telah dihapus.');
+        NotificationToast.showWarning(
+          context,
+          'Kegiatan "${activity.title}" telah dihapus.',
+        );
       }
     }
   }
@@ -115,12 +128,19 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
                 children: [
                   Text(
                     'Manajemen Kegiatan & Ibadah (${mosque.name})',
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
                     'Jadwalkan kajian rutin, tabligh akbar, pelatihan remaja, serta publikasi ke portal jemaah.',
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -137,7 +157,8 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
           CustomCard(
             padding: const EdgeInsets.all(16),
             child: SearchFilterBar(
-              searchHint: 'Cari kegiatan berdasarkan nama, penceramah, atau lokasi...',
+              searchHint:
+                  'Cari kegiatan berdasarkan nama, penceramah, atau lokasi...',
               searchController: _searchController,
               onSearchChanged: (val) => setState(() => _searchQuery = val),
               filterValue: _selectedCategoryFilter,
@@ -153,7 +174,8 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
           // Tabel Kegiatan
           DataTableWrapper(
             isLoading: widget.appState.isLoading,
-            emptyMessage: 'Belum ada agenda kegiatan yang sesuai untuk masjid ini.',
+            emptyMessage:
+                'Belum ada agenda kegiatan yang sesuai untuk masjid ini.',
             totalCount: filtered.length,
             columns: const [
               DataColumn(label: Text('TANGGAL & WAKTU')),
@@ -174,11 +196,17 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
                       children: [
                         Text(
                           DateFormatter.formatShortDate(act.date),
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
                         ),
                         Text(
                           act.time,
-                          style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textMuted,
+                          ),
                         ),
                       ],
                     ),
@@ -190,13 +218,20 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
                       children: [
                         Text(
                           act.title,
-                          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                         Text(
                           act.category,
-                          style: const TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.w500),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ],
                     ),
@@ -207,26 +242,40 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
                   DataCell(
                     Text(act.location, style: const TextStyle(fontSize: 12)),
                   ),
-                  DataCell(
-                    _buildStatusPill(act.status),
-                  ),
+                  DataCell(_buildStatusPill(act.status)),
                   DataCell(
                     act.isPublic
-                        ? const StatusBadge(label: 'Publik', type: BadgeType.info, isDense: true)
-                        : const StatusBadge(label: 'Internal', type: BadgeType.neutral, isDense: true),
+                        ? const StatusBadge(
+                            label: 'Publik',
+                            type: BadgeType.info,
+                            isDense: true,
+                          )
+                        : const StatusBadge(
+                            label: 'Internal',
+                            type: BadgeType.neutral,
+                            isDense: true,
+                          ),
                   ),
                   DataCell(
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.warning),
+                          icon: const Icon(
+                            Icons.edit_outlined,
+                            size: 18,
+                            color: AppColors.warning,
+                          ),
                           tooltip: 'Edit Kegiatan',
                           splashRadius: 16,
                           onPressed: () => _openEditDialog(act),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.danger),
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            size: 18,
+                            color: AppColors.danger,
+                          ),
                           tooltip: 'Hapus Kegiatan',
                           splashRadius: 16,
                           onPressed: () => _deleteActivity(act),
@@ -246,13 +295,29 @@ class _ActivityManagementScreenState extends State<ActivityManagementScreen> {
   Widget _buildStatusPill(ActivityStatus status) {
     switch (status) {
       case ActivityStatus.terencana:
-        return const StatusBadge(label: 'Terencana', type: BadgeType.info, isDense: true);
+        return const StatusBadge(
+          label: 'Terencana',
+          type: BadgeType.info,
+          isDense: true,
+        );
       case ActivityStatus.berlangsung:
-        return const StatusBadge(label: 'Berlangsung', type: BadgeType.warning, isDense: true);
+        return const StatusBadge(
+          label: 'Berlangsung',
+          type: BadgeType.warning,
+          isDense: true,
+        );
       case ActivityStatus.selesai:
-        return const StatusBadge(label: 'Selesai', type: BadgeType.success, isDense: true);
+        return const StatusBadge(
+          label: 'Selesai',
+          type: BadgeType.success,
+          isDense: true,
+        );
       case ActivityStatus.dibatalkan:
-        return const StatusBadge(label: 'Dibatalkan', type: BadgeType.danger, isDense: true);
+        return const StatusBadge(
+          label: 'Dibatalkan',
+          type: BadgeType.danger,
+          isDense: true,
+        );
     }
   }
 }

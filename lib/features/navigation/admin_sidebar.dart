@@ -26,31 +26,84 @@ class AdminSidebar extends StatelessWidget {
   final AppState appState;
   final VoidCallback? onCloseDrawer;
 
-  const AdminSidebar({
-    super.key,
-    required this.appState,
-    this.onCloseDrawer,
-  });
+  const AdminSidebar({super.key, required this.appState, this.onCloseDrawer});
 
   // Menu untuk Admin Platform
   static const List<NavItem> platformAdminMenus = [
-    NavItem(title: 'Dashboard Platform', icon: Icons.dashboard_outlined, activeIcon: Icons.dashboard),
-    NavItem(title: 'Data Masjid', icon: Icons.mosque_outlined, activeIcon: Icons.mosque),
-    NavItem(title: 'Pengguna Sistem', icon: Icons.people_outline, activeIcon: Icons.people),
-    NavItem(title: 'Katalog Modul', icon: Icons.widgets_outlined, activeIcon: Icons.widgets),
-    NavItem(title: 'Konfigurasi Modul', icon: Icons.tune_outlined, activeIcon: Icons.tune),
-    NavItem(title: 'Pengaturan Platform', icon: Icons.settings_outlined, activeIcon: Icons.settings),
+    NavItem(
+      title: 'Dashboard Platform',
+      icon: Icons.dashboard_outlined,
+      activeIcon: Icons.dashboard,
+    ),
+    NavItem(
+      title: 'Data Masjid',
+      icon: Icons.mosque_outlined,
+      activeIcon: Icons.mosque,
+    ),
+    NavItem(
+      title: 'Pengguna Sistem',
+      icon: Icons.people_outline,
+      activeIcon: Icons.people,
+    ),
+    NavItem(
+      title: 'Katalog Modul',
+      icon: Icons.widgets_outlined,
+      activeIcon: Icons.widgets,
+    ),
+    NavItem(
+      title: 'Konfigurasi Modul',
+      icon: Icons.tune_outlined,
+      activeIcon: Icons.tune,
+    ),
+    NavItem(
+      title: 'Performa Sistem',
+      icon: Icons.speed_outlined,
+      activeIcon: Icons.speed,
+    ),
+    NavItem(
+      title: 'Pengaturan Platform',
+      icon: Icons.settings_outlined,
+      activeIcon: Icons.settings,
+    ),
   ];
 
   // Menu untuk Admin Masjid
   static const List<NavItem> mosqueAdminMenus = [
-    NavItem(title: 'Dashboard Masjid', icon: Icons.dashboard_outlined, activeIcon: Icons.dashboard),
-    NavItem(title: 'Profil Masjid', icon: Icons.account_balance_outlined, activeIcon: Icons.account_balance),
-    NavItem(title: 'Manajemen Kegiatan', icon: Icons.event_note_outlined, activeIcon: Icons.event_note),
-    NavItem(title: 'Manajemen Keuangan', icon: Icons.account_balance_wallet_outlined, activeIcon: Icons.account_balance_wallet),
-    NavItem(title: 'Informasi Publik', icon: Icons.campaign_outlined, activeIcon: Icons.campaign),
-    NavItem(title: 'Konfigurasi Modul', icon: Icons.view_module_outlined, activeIcon: Icons.view_module),
-    NavItem(title: 'Pengaturan Akun', icon: Icons.manage_accounts_outlined, activeIcon: Icons.manage_accounts),
+    NavItem(
+      title: 'Dashboard Masjid',
+      icon: Icons.dashboard_outlined,
+      activeIcon: Icons.dashboard,
+    ),
+    NavItem(
+      title: 'Profil Masjid',
+      icon: Icons.account_balance_outlined,
+      activeIcon: Icons.account_balance,
+    ),
+    NavItem(
+      title: 'Manajemen Kegiatan',
+      icon: Icons.event_note_outlined,
+      activeIcon: Icons.event_note,
+    ),
+    NavItem(
+      title: 'Manajemen Keuangan',
+      icon: Icons.account_balance_wallet_outlined,
+      activeIcon: Icons.account_balance_wallet,
+    ),
+    NavItem(
+      title: 'Informasi Publik',
+      icon: Icons.campaign_outlined,
+      activeIcon: Icons.campaign,
+    ),
+    NavItem(
+      title: 'Konfigurasi Modul',
+      icon: Icons.view_module_outlined,
+      activeIcon: Icons.view_module,
+    ),
+    NavItem(
+      title: 'Pengaturan Akun',
+      icon: Icons.manage_accounts_outlined,
+      activeIcon: Icons.manage_accounts,
+    ),
   ];
 
   List<NavItem> get _currentMenus {
@@ -73,7 +126,9 @@ class AdminSidebar extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
             decoration: const BoxDecoration(
-              border: Border(bottom: BorderSide(color: AppColors.sidebarSurface, width: 1)),
+              border: Border(
+                bottom: BorderSide(color: AppColors.sidebarSurface, width: 1),
+              ),
             ),
             child: Row(
               children: [
@@ -83,7 +138,11 @@ class AdminSidebar extends StatelessWidget {
                     color: AppColors.accent,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(Icons.mosque, color: Colors.white, size: 22),
+                  child: const Icon(
+                    Icons.mosque,
+                    color: Colors.white,
+                    size: 22,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -134,7 +193,11 @@ class AdminSidebar extends StatelessWidget {
                     color: AppColors.accent.withValues(alpha: 0.2),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.location_on, color: AppColors.accent, size: 14),
+                  child: const Icon(
+                    Icons.location_on,
+                    color: AppColors.accent,
+                    size: 14,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -189,7 +252,9 @@ class AdminSidebar extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Material(
-                    color: isSelected ? AppColors.sidebarItemHover : Colors.transparent,
+                    color: isSelected
+                        ? AppColors.sidebarItemHover
+                        : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
                     child: InkWell(
                       onTap: () {
@@ -199,18 +264,30 @@ class AdminSidebar extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                       hoverColor: AppColors.sidebarSurface,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 11,
+                        ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
                           border: isSelected
-                              ? const Border(left: BorderSide(color: AppColors.sidebarActive, width: 3.5))
+                              ? const Border(
+                                  left: BorderSide(
+                                    color: AppColors.sidebarActive,
+                                    width: 3.5,
+                                  ),
+                                )
                               : null,
                         ),
                         child: Row(
                           children: [
                             Icon(
-                              isSelected ? (item.activeIcon ?? item.icon) : item.icon,
-                              color: isSelected ? AppColors.sidebarActive : AppColors.textMuted,
+                              isSelected
+                                  ? (item.activeIcon ?? item.icon)
+                                  : item.icon,
+                              color: isSelected
+                                  ? AppColors.sidebarActive
+                                  : AppColors.textMuted,
                               size: 19,
                             ),
                             const SizedBox(width: 12),
@@ -218,15 +295,22 @@ class AdminSidebar extends StatelessWidget {
                               child: Text(
                                 item.title,
                                 style: TextStyle(
-                                  color: isSelected ? Colors.white : const Color(0xFFCBD5E1),
+                                  color: isSelected
+                                      ? Colors.white
+                                      : const Color(0xFFCBD5E1),
                                   fontSize: 13,
-                                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w600
+                                      : FontWeight.normal,
                                 ),
                               ),
                             ),
                             if (item.badge != null)
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppColors.accent,
                                   borderRadius: BorderRadius.circular(10),
@@ -255,7 +339,9 @@ class AdminSidebar extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: const BoxDecoration(
               color: AppColors.sidebarSurface,
-              border: Border(top: BorderSide(color: AppColors.sidebarItemHover, width: 1)),
+              border: Border(
+                top: BorderSide(color: AppColors.sidebarItemHover, width: 1),
+              ),
             ),
             child: Column(
               children: [
@@ -303,20 +389,28 @@ class AdminSidebar extends StatelessWidget {
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.logout, size: 18, color: Color(0xFFF87171)),
+                      icon: const Icon(
+                        Icons.logout,
+                        size: 18,
+                        color: Color(0xFFF87171),
+                      ),
                       tooltip: 'Simulasi Logout',
                       splashRadius: 18,
                       onPressed: () async {
                         final confirm = await ConfirmationDialog.show(
                           context,
                           title: 'Keluar dari Sistem',
-                          message: 'Apakah Anda ingin keluar dari sesi simulasi ini dan kembali ke portal publik?',
+                          message:
+                              'Apakah Anda ingin keluar dari sesi ini dan kembali ke Halaman Beranda?',
                           confirmLabel: 'Ya, Keluar',
                           isDestructive: true,
                         );
                         if (confirm && context.mounted) {
-                          appState.setRole(UserRole.publicUser);
-                          NotificationToast.showInfo(context, 'Berhasil keluar ke Portal Publik.');
+                          appState.logout();
+                          NotificationToast.showInfo(
+                            context,
+                            'Berhasil keluar ke Halaman Beranda.',
+                          );
                         }
                       },
                     ),

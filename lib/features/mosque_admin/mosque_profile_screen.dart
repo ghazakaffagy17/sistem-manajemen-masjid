@@ -39,7 +39,8 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
   @override
   void didUpdateWidget(covariant MosqueProfileScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.appState.selectedMosqueId != widget.appState.selectedMosqueId) {
+    if (oldWidget.appState.selectedMosqueId !=
+        widget.appState.selectedMosqueId) {
       _loadMosqueData();
     }
   }
@@ -98,7 +99,10 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
       await widget.appState.updateMosque(updated);
 
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Profil masjid berhasil diperbarui.');
+        NotificationToast.showSuccess(
+          context,
+          'Profil masjid berhasil diperbarui.',
+        );
       }
     }
   }
@@ -122,12 +126,19 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
                   children: [
                     Text(
                       'Profil & Legalitas ${mosque.name}',
-                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Perbarui identitas resmi, alamat, kontak takmir, dan nomor rekening infaq.',
-                      style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -156,7 +167,9 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
                             labelText: 'Nama Masjid *',
                             prefixIcon: Icon(Icons.mosque_outlined, size: 20),
                           ),
-                          validator: (val) => val == null || val.isEmpty ? 'Nama wajib diisi' : null,
+                          validator: (val) => val == null || val.isEmpty
+                              ? 'Nama wajib diisi'
+                              : null,
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -178,7 +191,8 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
                     maxLines: 3,
                     decoration: const InputDecoration(
                       labelText: 'Deskripsi & Profil Singkat',
-                      hintText: 'Tuliskan sejarah singkat, visi, atau keistimewaan masjid...',
+                      hintText:
+                          'Tuliskan sejarah singkat, visi, atau keistimewaan masjid...',
                     ),
                   ),
                 ],
@@ -199,7 +213,9 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
                       labelText: 'Alamat Lengkap *',
                       prefixIcon: Icon(Icons.location_on_outlined, size: 20),
                     ),
-                    validator: (val) => val == null || val.isEmpty ? 'Alamat wajib diisi' : null,
+                    validator: (val) => val == null || val.isEmpty
+                        ? 'Alamat wajib diisi'
+                        : null,
                   ),
                   const SizedBox(height: 16),
                   Row(
@@ -209,7 +225,10 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
                           controller: _cityController,
                           decoration: const InputDecoration(
                             labelText: 'Kota / Kabupaten *',
-                            prefixIcon: Icon(Icons.location_city_outlined, size: 20),
+                            prefixIcon: Icon(
+                              Icons.location_city_outlined,
+                              size: 20,
+                            ),
                           ),
                         ),
                       ),
@@ -229,7 +248,10 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
                           controller: _postalCodeController,
                           decoration: const InputDecoration(
                             labelText: 'Kode Pos',
-                            prefixIcon: Icon(Icons.markunread_mailbox_outlined, size: 20),
+                            prefixIcon: Icon(
+                              Icons.markunread_mailbox_outlined,
+                              size: 20,
+                            ),
                           ),
                         ),
                       ),
@@ -302,7 +324,10 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
                           controller: _bankNameController,
                           decoration: const InputDecoration(
                             labelText: 'Nama Bank Rekening Donasi',
-                            prefixIcon: Icon(Icons.account_balance_outlined, size: 20),
+                            prefixIcon: Icon(
+                              Icons.account_balance_outlined,
+                              size: 20,
+                            ),
                           ),
                         ),
                       ),
@@ -312,7 +337,10 @@ class _MosqueProfileScreenState extends State<MosqueProfileScreen> {
                           controller: _bankAccountController,
                           decoration: const InputDecoration(
                             labelText: 'Nomor Rekening Kas / Infaq',
-                            prefixIcon: Icon(Icons.credit_card_outlined, size: 20),
+                            prefixIcon: Icon(
+                              Icons.credit_card_outlined,
+                              size: 20,
+                            ),
                           ),
                         ),
                       ),

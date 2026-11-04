@@ -8,7 +8,8 @@ class AnnouncementModel {
   final String author;
   final bool isPinned;
   final bool isPublic;
-  final String category; // 'Informasi Umum', 'Jadwal Khusus', 'Laporan Transparansi', 'Pemberitahuan Duka', 'Idul Fitri/Adha'
+  final String
+  category; // 'Informasi Umum', 'Jadwal Khusus', 'Laporan Transparansi', 'Pemberitahuan Duka', 'Idul Fitri/Adha'
 
   const AnnouncementModel({
     required this.id,
@@ -30,7 +31,8 @@ class AnnouncementModel {
       content: json['content'] as String,
       date: DateTime.parse(json['date'] as String),
       author: json['author'] as String? ?? 'Takmir',
-      isPinned: json['is_pinned'] as bool? ?? json['isPinned'] as bool? ?? false,
+      isPinned:
+          json['is_pinned'] as bool? ?? json['isPinned'] as bool? ?? false,
       isPublic: json['is_public'] as bool? ?? json['isPublic'] as bool? ?? true,
       category: json['category'] as String? ?? 'Informasi Umum',
     );

@@ -8,7 +8,8 @@ class SystemModuleModel {
   final String code;
   final String name;
   final String description;
-  final String category; // 'Core Operasional', 'Keuangan & Sosial', 'Dakwah & Jamaah', 'Edukasi'
+  final String
+  category; // 'Core Operasional', 'Keuangan & Sosial', 'Dakwah & Jamaah', 'Edukasi'
   final IconData icon;
   final List<String> featuresIncluded;
   final bool isSystemCore; // Jika true, modul inti yang disarankan selalu aktif
@@ -74,7 +75,9 @@ class SystemModuleModel {
   }
 
   static String _getIconName(IconData icon) {
-    if (icon == Icons.account_balance_wallet_outlined) return 'account_balance_wallet';
+    if (icon == Icons.account_balance_wallet_outlined) {
+      return 'account_balance_wallet';
+    }
     if (icon == Icons.event_note_outlined) return 'event';
     if (icon == Icons.volunteer_activism_outlined) return 'volunteer_activism';
     if (icon == Icons.inventory_2_outlined) return 'inventory_2';
@@ -106,11 +109,15 @@ class MosqueModuleConfigModel {
     return MosqueModuleConfigModel(
       mosqueId: json['mosque_id'] as String? ?? json['mosqueId'] as String,
       moduleId: json['module_id'] as String? ?? json['moduleId'] as String,
-      isEnabled: json['is_enabled'] as bool? ?? json['isEnabled'] as bool? ?? true,
+      isEnabled:
+          json['is_enabled'] as bool? ?? json['isEnabled'] as bool? ?? true,
       updatedAt: json['updated_at'] != null
           ? DateTime.parse(json['updated_at'] as String)
           : DateTime.now(),
-      updatedBy: json['updated_by'] as String? ?? json['updatedBy'] as String? ?? 'Admin',
+      updatedBy:
+          json['updated_by'] as String? ??
+          json['updatedBy'] as String? ??
+          'Admin',
     );
   }
 

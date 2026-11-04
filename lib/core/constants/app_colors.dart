@@ -11,10 +11,11 @@ class AppColors {
   static const Color primaryContainer = Color(0xFFE6F4EA);
   static const Color onPrimary = Colors.white;
 
-  // Aksen Hijau Muda / Mint
+  // Aksen Hijau Muda / Mint & Emas
   static const Color accent = Color(0xFF10B981);
   static const Color accentLight = Color(0xFFD1FAE5);
   static const Color accentDark = Color(0xFF059669);
+  static const Color secondary = Color(0xFFD97706); // Emas / Amber Accent
 
   // Warna Netral & Permukaan
   static const Color background = Color(0xFFF8FAFC);

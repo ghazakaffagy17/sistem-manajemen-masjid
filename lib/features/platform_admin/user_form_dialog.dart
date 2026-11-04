@@ -32,7 +32,7 @@ class _UserFormDialogState extends State<UserFormDialog> {
   late TextEditingController _nameController;
   late TextEditingController _emailController;
   late TextEditingController _phoneController;
-  
+
   UserRole _selectedRole = UserRole.adminMasjid;
   String? _selectedMosqueId;
   bool _isActive = true;
@@ -67,19 +67,25 @@ class _UserFormDialogState extends State<UserFormDialog> {
   void _save() {
     if (_formKey.currentState?.validate() ?? false) {
       final isEdit = widget.user != null;
-      
+
       String? mosqueName;
       if (_selectedRole == UserRole.adminMasjid && _selectedMosqueId != null) {
-        final found = widget.mosques.where((m) => m.id == _selectedMosqueId).toList();
+        final found = widget.mosques
+            .where((m) => m.id == _selectedMosqueId)
+            .toList();
         if (found.isNotEmpty) mosqueName = found.first.name;
       }
 
       final result = UserModel(
-        id: isEdit ? widget.user!.id : 'usr_${DateTime.now().millisecondsSinceEpoch}',
+        id: isEdit
+            ? widget.user!.id
+            : 'usr_${DateTime.now().millisecondsSinceEpoch}',
         name: _nameController.text.trim(),
         email: _emailController.text.trim(),
         role: _selectedRole,
-        mosqueId: _selectedRole == UserRole.adminMasjid ? _selectedMosqueId : null,
+        mosqueId: _selectedRole == UserRole.adminMasjid
+            ? _selectedMosqueId
+            : null,
         mosqueName: mosqueName,
         phone: _phoneController.text.trim(),
         isActive: _isActive,
@@ -147,7 +153,9 @@ class _UserFormDialogState extends State<UserFormDialog> {
                     prefixIcon: Icon(Icons.email_outlined, size: 20),
                   ),
                   validator: (val) {
-                    if (val == null || val.trim().isEmpty || !val.contains('@')) {
+                    if (val == null ||
+                        val.trim().isEmpty ||
+                        !val.contains('@')) {
                       return 'Alamat email tidak valid';
                     }
                     return null;
@@ -172,8 +180,8 @@ class _UserFormDialogState extends State<UserFormDialog> {
                       child: Text('Admin Masjid (Takmir)'),
                     ),
                     DropdownMenuItem(
-                      value: UserRole.publicUser,
-                      child: Text('Publik / Jemaah'),
+                      value: UserRole.jemaah,
+                      child: Text('Jemaah Terdaftar'),
                     ),
                   ],
                   onChanged: (val) {
@@ -200,7 +208,8 @@ class _UserFormDialogState extends State<UserFormDialog> {
                       if (val != null) setState(() => _selectedMosqueId = val);
                     },
                     validator: (val) {
-                      if (_selectedRole == UserRole.adminMasjid && (val == null || val.isEmpty)) {
+                      if (_selectedRole == UserRole.adminMasjid &&
+                          (val == null || val.isEmpty)) {
                         return 'Pilih masjid yang dikelola';
                       }
                       return null;
@@ -221,7 +230,10 @@ class _UserFormDialogState extends State<UserFormDialog> {
 
                 // Status Aktif Switch
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceMuted,
                     borderRadius: BorderRadius.circular(8),
@@ -232,7 +244,10 @@ class _UserFormDialogState extends State<UserFormDialog> {
                     children: [
                       const Text(
                         'Akun Aktif & Dapat Login',
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                       Switch(
                         value: _isActive,

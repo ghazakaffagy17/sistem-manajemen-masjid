@@ -12,7 +12,11 @@ class MosqueModuleConfigScreen extends StatelessWidget {
 
   const MosqueModuleConfigScreen({super.key, required this.appState});
 
-  void _toggleModule(BuildContext context, SystemModuleModel mod, bool currentStatus) async {
+  void _toggleModule(
+    BuildContext context,
+    SystemModuleModel mod,
+    bool currentStatus,
+  ) async {
     final newStatus = !currentStatus;
     final mosque = appState.selectedMosque;
 
@@ -20,7 +24,8 @@ class MosqueModuleConfigScreen extends StatelessWidget {
       final confirm = await ConfirmationDialog.show(
         context,
         title: 'Nonaktifkan Modul',
-        message: 'Apakah Anda yakin ingin menonaktifkan modul "${mod.name}" untuk ${mosque.name}?',
+        message:
+            'Apakah Anda yakin ingin menonaktifkan modul "${mod.name}" untuk ${mosque.name}?',
         confirmLabel: 'Nonaktifkan',
         isDestructive: true,
       );
@@ -56,24 +61,38 @@ class MosqueModuleConfigScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Kustomisasi Modul Mandiri (${mosque.name})',
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
                     'Aktifkan modul sesuai kebutuhan takmir tanpa kewajiban paket atau batasan tier berlangganan.',
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.primaryContainer,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   '${activeModules.length} dari ${modules.length} Modul Aktif',
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.primary),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
             ],
@@ -86,16 +105,26 @@ class MosqueModuleConfigScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.primaryContainer,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+              border: Border.all(
+                color: AppColors.primary.withValues(alpha: 0.2),
+              ),
             ),
             child: const Row(
               children: [
-                Icon(Icons.verified_outlined, color: AppColors.primary, size: 24),
+                Icon(
+                  Icons.verified_outlined,
+                  color: AppColors.primary,
+                  size: 24,
+                ),
                 SizedBox(width: 14),
                 Expanded(
                   child: Text(
                     'Prinsip Arsitektur Modular: Setiap masjid berdaulat mengaktifkan fitur apa pun yang relevan (Keuangan, Agenda, Zakat, TPQ, Inventaris, atau Perpustakaan) secara gratis dan independen.',
-                    style: TextStyle(fontSize: 12, color: AppColors.primary, height: 1.3),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.primary,
+                      height: 1.3,
+                    ),
                   ),
                 ),
               ],
@@ -120,7 +149,9 @@ class MosqueModuleConfigScreen extends StatelessWidget {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                    color: isEnabled ? AppColors.accent.withValues(alpha: 0.6) : AppColors.border,
+                    color: isEnabled
+                        ? AppColors.accent.withValues(alpha: 0.6)
+                        : AppColors.border,
                     width: isEnabled ? 1.5 : 1.0,
                   ),
                   boxShadow: [
@@ -137,12 +168,16 @@ class MosqueModuleConfigScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: isEnabled ? AppColors.primaryContainer : AppColors.surfaceMuted,
+                        color: isEnabled
+                            ? AppColors.primaryContainer
+                            : AppColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
                         mod.icon,
-                        color: isEnabled ? AppColors.primary : AppColors.textMuted,
+                        color: isEnabled
+                            ? AppColors.primary
+                            : AppColors.textMuted,
                         size: 26,
                       ),
                     ),
@@ -168,12 +203,19 @@ class MosqueModuleConfigScreen extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             mod.description,
-                            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                           const SizedBox(height: 8),
                           const Text(
                             'Fitur yang Tersedia Saat Modul Diaktifkan:',
-                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Wrap(
@@ -181,17 +223,26 @@ class MosqueModuleConfigScreen extends StatelessWidget {
                             runSpacing: 4,
                             children: mod.featuresIncluded.map((feat) {
                               return Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: isEnabled ? AppColors.accentLight : AppColors.surfaceMuted,
+                                  color: isEnabled
+                                      ? AppColors.accentLight
+                                      : AppColors.surfaceMuted,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
                                   '✓ $feat',
                                   style: TextStyle(
                                     fontSize: 11,
-                                    color: isEnabled ? AppColors.accentDark : AppColors.textSecondary,
-                                    fontWeight: isEnabled ? FontWeight.w500 : FontWeight.normal,
+                                    color: isEnabled
+                                        ? AppColors.accentDark
+                                        : AppColors.textSecondary,
+                                    fontWeight: isEnabled
+                                        ? FontWeight.w500
+                                        : FontWeight.normal,
                                   ),
                                 ),
                               );
@@ -204,10 +255,17 @@ class MosqueModuleConfigScreen extends StatelessWidget {
                     ElevatedButton(
                       onPressed: () => _toggleModule(context, mod, isEnabled),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: isEnabled ? AppColors.surfaceMuted : AppColors.primary,
-                        foregroundColor: isEnabled ? AppColors.danger : Colors.white,
+                        backgroundColor: isEnabled
+                            ? AppColors.surfaceMuted
+                            : AppColors.primary,
+                        foregroundColor: isEnabled
+                            ? AppColors.danger
+                            : Colors.white,
                         elevation: 0,
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
                       ),
                       child: Text(isEnabled ? 'Nonaktifkan' : 'Aktifkan Modul'),
                     ),

@@ -7,7 +7,6 @@ import '../../core/widgets/empty_state_view.dart';
 import '../../core/widgets/notification_toast.dart';
 import '../../core/widgets/status_badge.dart';
 import '../../models/announcement_model.dart';
-import '../../models/user_model.dart';
 import '../../services/app_state.dart';
 import 'announcement_form_dialog.dart';
 
@@ -18,10 +17,12 @@ class PublicInfoManagementScreen extends StatefulWidget {
   const PublicInfoManagementScreen({super.key, required this.appState});
 
   @override
-  State<PublicInfoManagementScreen> createState() => _PublicInfoManagementScreenState();
+  State<PublicInfoManagementScreen> createState() =>
+      _PublicInfoManagementScreenState();
 }
 
-class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen> with SingleTickerProviderStateMixin {
+class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -44,7 +45,10 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
     if (result != null && mounted) {
       await widget.appState.addAnnouncement(result);
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Pengumuman "${result.title}" berhasil diterbitkan.');
+        NotificationToast.showSuccess(
+          context,
+          'Pengumuman "${result.title}" berhasil diterbitkan.',
+        );
       }
     }
   }
@@ -58,7 +62,10 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
     if (result != null && mounted) {
       await widget.appState.updateAnnouncement(result);
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Pengumuman berhasil diperbarui.');
+        NotificationToast.showSuccess(
+          context,
+          'Pengumuman berhasil diperbarui.',
+        );
       }
     }
   }
@@ -84,7 +91,9 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
   Widget build(BuildContext context) {
     final mosque = widget.appState.selectedMosque;
     final announcements = widget.appState.selectedMosqueAnnouncements;
-    final publicActivities = widget.appState.selectedMosqueActivities.where((a) => a.isPublic).toList();
+    final publicActivities = widget.appState.selectedMosqueActivities
+        .where((a) => a.isPublic)
+        .toList();
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -99,12 +108,19 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
                 children: [
                   Text(
                     'Informasi Publik & Warta Jemaah (${mosque.name})',
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
                     'Kelola pengumuman resmi dan kegiatan yang dapat diakses publik tanpa login.',
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -112,8 +128,13 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
                 children: [
                   OutlinedButton.icon(
                     onPressed: () {
-                      widget.appState.setRole(UserRole.publicUser);
-                      NotificationToast.showInfo(context, 'Membuka pratinjau portal web publik...');
+                      widget.appState.enterAsGuest(
+                        mosqueId: widget.appState.selectedMosqueId,
+                      );
+                      NotificationToast.showInfo(
+                        context,
+                        'Membuka pratinjau portal web publik...',
+                      );
                     },
                     icon: const Icon(Icons.open_in_new, size: 16),
                     label: const Text('Buka Portal Publik'),
@@ -185,7 +206,8 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
         child: EmptyStateView(
           icon: Icons.campaign_outlined,
           title: 'Belum Ada Pengumuman',
-          message: 'Buat pengumuman pertama Anda untuk menginformasikan agenda ibadah kepada jemaah.',
+          message:
+              'Buat pengumuman pertama Anda untuk menginformasikan agenda ibadah kepada jemaah.',
         ),
       );
     }
@@ -202,7 +224,9 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: ann.isPinned ? AppColors.warning.withValues(alpha: 0.5) : AppColors.border,
+              color: ann.isPinned
+                  ? AppColors.warning.withValues(alpha: 0.5)
+                  : AppColors.border,
               width: ann.isPinned ? 1.5 : 1.0,
             ),
           ),
@@ -218,7 +242,11 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
                       color: AppColors.primaryContainer,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(Icons.campaign, color: AppColors.primary, size: 20),
+                    child: const Icon(
+                      Icons.campaign,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -229,37 +257,61 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
                           children: [
                             if (ann.isPinned) ...[
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
                                 margin: const EdgeInsets.only(right: 6),
                                 decoration: BoxDecoration(
                                   color: AppColors.warningLight,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
-                                child: const Text('DISEMATKAN', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.warning)),
+                                child: const Text(
+                                  'DISEMATKAN',
+                                  style: TextStyle(
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.warning,
+                                  ),
+                                ),
                               ),
                             ],
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
                                 color: AppColors.surfaceMuted,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
                                 ann.category,
-                                style: const TextStyle(fontSize: 10, color: AppColors.textSecondary, fontWeight: FontWeight.w600),
+                                style: const TextStyle(
+                                  fontSize: 10,
+                                  color: AppColors.textSecondary,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                             const Spacer(),
                             Text(
                               DateFormatter.formatFullDate(ann.date),
-                              style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textMuted,
+                              ),
                             ),
                           ],
                         ),
                         const SizedBox(height: 6),
                         Text(
                           ann.title,
-                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary,
+                          ),
                         ),
                       ],
                     ),
@@ -271,7 +323,11 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
                 padding: const EdgeInsets.only(left: 40.0),
                 child: Text(
                   ann.content,
-                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.4),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                    height: 1.4,
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
@@ -284,23 +340,42 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
                     padding: const EdgeInsets.only(left: 40.0),
                     child: Text(
                       'Diterbitkan oleh: ${ann.author}',
-                      style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textMuted,
+                      ),
                     ),
                   ),
                   Row(
                     children: [
                       TextButton.icon(
-                        onPressed: () => widget.appState.togglePinAnnouncement(ann.id),
-                        icon: Icon(ann.isPinned ? Icons.push_pin : Icons.push_pin_outlined, size: 16),
-                        label: Text(ann.isPinned ? 'Lepas Sematan' : 'Sematkan'),
+                        onPressed: () =>
+                            widget.appState.togglePinAnnouncement(ann.id),
+                        icon: Icon(
+                          ann.isPinned
+                              ? Icons.push_pin
+                              : Icons.push_pin_outlined,
+                          size: 16,
+                        ),
+                        label: Text(
+                          ann.isPinned ? 'Lepas Sematan' : 'Sematkan',
+                        ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.warning),
+                        icon: const Icon(
+                          Icons.edit_outlined,
+                          size: 18,
+                          color: AppColors.warning,
+                        ),
                         tooltip: 'Edit Pengumuman',
                         onPressed: () => _openEditAnnouncement(ann),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.danger),
+                        icon: const Icon(
+                          Icons.delete_outline,
+                          size: 18,
+                          color: AppColors.danger,
+                        ),
                         tooltip: 'Hapus Pengumuman',
                         onPressed: () => _deleteAnnouncement(ann),
                       ),
@@ -321,7 +396,8 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
         child: EmptyStateView(
           icon: Icons.event_available,
           title: 'Tidak Ada Kegiatan Terpublikasi',
-          message: 'Buka menu Kegiatan dan aktifkan tombol "Tampil di Portal Publik" untuk mempublikasikan agenda.',
+          message:
+              'Buka menu Kegiatan dan aktifkan tombol "Tampil di Portal Publik" untuk mempublikasikan agenda.',
         ),
       );
     }
@@ -352,11 +428,18 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
                   children: [
                     Text(
                       '${act.date.day}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.primary),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        color: AppColors.primary,
+                      ),
                     ),
                     Text(
                       DateFormatter.formatShortDate(act.date).split(' ')[1],
-                      style: const TextStyle(fontSize: 10, color: AppColors.primary),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ],
                 ),
@@ -370,21 +453,35 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
                       children: [
                         Text(
                           act.title,
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
                         ),
                         const SizedBox(width: 8),
-                        StatusBadge(label: act.category, type: BadgeType.info, isDense: true),
+                        StatusBadge(
+                          label: act.category,
+                          type: BadgeType.info,
+                          isDense: true,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 4),
                     Text(
                       '${act.time} • ${act.speaker} • ${act.location}',
-                      style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const StatusBadge(label: 'Tampil di Publik', type: BadgeType.success, isDense: true),
+              const StatusBadge(
+                label: 'Tampil di Publik',
+                type: BadgeType.success,
+                isDense: true,
+              ),
             ],
           ),
         );
@@ -395,7 +492,8 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
   Widget _buildPublicPreviewTab(mosque) {
     return CustomCard(
       title: 'Pratinjau Halaman Informasi Publik',
-      subtitle: 'Tampilan profil yang akan dilihat jemaah pada portal publik tanpa autentikasi login',
+      subtitle:
+          'Tampilan profil yang akan dilihat jemaah pada portal publik tanpa autentikasi login',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -411,18 +509,29 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.mosque, color: AppColors.primary, size: 28),
+                    const Icon(
+                      Icons.mosque,
+                      color: AppColors.primary,
+                      size: 28,
+                    ),
                     const SizedBox(width: 12),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           mosque.name,
-                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textPrimary,
+                          ),
                         ),
                         Text(
                           '${mosque.address}, ${mosque.city}',
-                          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                       ],
                     ),
@@ -431,18 +540,36 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
                 const SizedBox(height: 12),
                 Text(
                   mosque.description,
-                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.4),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                    height: 1.4,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    const Icon(Icons.phone, size: 14, color: AppColors.textMuted),
+                    const Icon(
+                      Icons.phone,
+                      size: 14,
+                      color: AppColors.textMuted,
+                    ),
                     const SizedBox(width: 4),
                     Text(mosque.phone, style: const TextStyle(fontSize: 12)),
                     const SizedBox(width: 16),
-                    const Icon(Icons.credit_card, size: 14, color: AppColors.textMuted),
+                    const Icon(
+                      Icons.credit_card,
+                      size: 14,
+                      color: AppColors.textMuted,
+                    ),
                     const SizedBox(width: 4),
-                    Text('${mosque.bankName}: ${mosque.bankAccount}', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500)),
+                    Text(
+                      '${mosque.bankName}: ${mosque.bankAccount}',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -452,7 +579,9 @@ class _PublicInfoManagementScreenState extends State<PublicInfoManagementScreen>
           Center(
             child: ElevatedButton.icon(
               onPressed: () {
-                widget.appState.setRole(UserRole.publicUser);
+                widget.appState.enterAsGuest(
+                  mosqueId: widget.appState.selectedMosqueId,
+                );
               },
               icon: const Icon(Icons.visibility, size: 18),
               label: const Text('Buka Halaman Publik Penuh'),

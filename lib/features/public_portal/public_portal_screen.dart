@@ -20,8 +20,10 @@ class PublicPortalScreen extends StatefulWidget {
 }
 
 class _PublicPortalScreenState extends State<PublicPortalScreen> {
-  int _activeTab = 0; // 0: Beranda, 1: Profil, 2: Kegiatan, 3: Pengumuman, 4: Kontak & Infaq
-  final TextEditingController _activitySearchController = TextEditingController();
+  int _activeTab =
+      0; // 0: Beranda, 1: Profil, 2: Kegiatan, 3: Pengumuman, 4: Kontak & Infaq
+  final TextEditingController _activitySearchController =
+      TextEditingController();
   String _activitySearchQuery = '';
 
   @override
@@ -58,7 +60,10 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
 
                   // Konten Tab
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 20,
+                    ),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 1100),
                       child: _buildTabContent(),
@@ -136,11 +141,18 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.place, size: 14, color: AppColors.primary),
+                        const Icon(
+                          Icons.place,
+                          size: 14,
+                          color: AppColors.primary,
+                        ),
                         const SizedBox(width: 6),
                         Text(
                           m.name,
-                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),
@@ -157,14 +169,23 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
 
           const SizedBox(width: 16),
 
-          // Tombol Beralih ke Dashboard Admin (Khusus Penguji / Demo)
+          // Tombol Kembali ke Beranda & Login Pengurus
+          OutlinedButton.icon(
+            onPressed: () => widget.appState.navigateTo(AppView.landing),
+            icon: const Icon(Icons.arrow_back, size: 15),
+            label: const Text('Beranda', style: TextStyle(fontSize: 12.5)),
+            style: OutlinedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ),
+          ),
+          const SizedBox(width: 8),
           ElevatedButton.icon(
-            onPressed: () {
-              widget.appState.setRole(UserRole.adminMasjid);
-              NotificationToast.showInfo(context, 'Beralih ke Dashboard Admin Takmir...');
-            },
-            icon: const Icon(Icons.dashboard, size: 16),
-            label: const Text('Login Pengurus'),
+            onPressed: () => widget.appState.openMosqueAdminLogin(),
+            icon: const Icon(Icons.lock_outline, size: 15),
+            label: const Text(
+              'Login Pengurus',
+              style: TextStyle(fontSize: 12.5),
+            ),
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             ),
@@ -191,14 +212,21 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
           child: Column(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.accent,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   mosque.type,
-                  style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
@@ -216,11 +244,18 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.location_on, size: 16, color: AppColors.accentLight),
+                  const Icon(
+                    Icons.location_on,
+                    size: 16,
+                    color: AppColors.accentLight,
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     '${mosque.address}, ${mosque.city}',
-                    style: const TextStyle(color: Color(0xFFE2E8F0), fontSize: 13),
+                    style: const TextStyle(
+                      color: Color(0xFFE2E8F0),
+                      fontSize: 13,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                 ],
@@ -230,7 +265,11 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                 constraints: const BoxConstraints(maxWidth: 700),
                 child: Text(
                   mosque.description,
-                  style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 13, height: 1.4),
+                  style: const TextStyle(
+                    color: Color(0xFFCBD5E1),
+                    fontSize: 13,
+                    height: 1.4,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -315,11 +354,16 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                 return InkWell(
                   onTap: () => setState(() => _activeTab = idx),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 16,
+                    ),
                     decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: isSelected ? AppColors.primary : Colors.transparent,
+                          color: isSelected
+                              ? AppColors.primary
+                              : Colors.transparent,
                           width: 3,
                         ),
                       ),
@@ -328,8 +372,12 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                       tabs[idx],
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                        color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                        fontWeight: isSelected
+                            ? FontWeight.bold
+                            : FontWeight.w500,
+                        color: isSelected
+                            ? AppColors.primary
+                            : AppColors.textSecondary,
                       ),
                     ),
                   ),
@@ -361,7 +409,9 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
 
   // --- Tab 1: Beranda ---
   Widget _buildHomeTab() {
-    final publicActivities = widget.appState.selectedMosqueActivities.where((a) => a.isPublic).toList();
+    final publicActivities = widget.appState.selectedMosqueActivities
+        .where((a) => a.isPublic)
+        .toList();
     final announcements = widget.appState.selectedMosqueAnnouncements;
 
     return Column(
@@ -371,7 +421,11 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
         if (announcements.isNotEmpty) ...[
           const Text(
             'Warta & Informasi Terkini',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+            ),
           ),
           const SizedBox(height: 12),
           ListView.separated(
@@ -397,7 +451,11 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                         color: AppColors.primaryContainer,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.campaign, color: AppColors.primary, size: 22),
+                      child: const Icon(
+                        Icons.campaign,
+                        color: AppColors.primary,
+                        size: 22,
+                      ),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -409,18 +467,28 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                             children: [
                               Text(
                                 ann.title,
-                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                ),
                               ),
                               Text(
                                 DateFormatter.formatShortDate(ann.date),
-                                style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  color: AppColors.textMuted,
+                                ),
                               ),
                             ],
                           ),
                           const SizedBox(height: 4),
                           Text(
                             ann.content,
-                            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.4),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                              height: 1.4,
+                            ),
                           ),
                         ],
                       ),
@@ -436,7 +504,11 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
         // Agenda Kajian Terdekat
         const Text(
           'Jadwal Kegiatan & Dakwah Terdekat',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: AppColors.textPrimary,
+          ),
         ),
         const SizedBox(height: 12),
 
@@ -445,7 +517,10 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
             child: Center(
               child: Padding(
                 padding: EdgeInsets.all(24.0),
-                child: Text('Belum ada agenda kajian terdekat.', style: TextStyle(color: AppColors.textMuted)),
+                child: Text(
+                  'Belum ada agenda kajian terdekat.',
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
               ),
             ),
           )
@@ -459,7 +534,9 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
               mainAxisSpacing: 16,
               mainAxisExtent: 170,
             ),
-            itemCount: publicActivities.length > 4 ? 4 : publicActivities.length,
+            itemCount: publicActivities.length > 4
+                ? 4
+                : publicActivities.length,
             itemBuilder: (context, index) {
               final act = publicActivities[index];
 
@@ -477,49 +554,82 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.primaryContainer,
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
                             act.category,
-                            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.primary),
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primary,
+                            ),
                           ),
                         ),
                         Text(
                           DateFormatter.formatShortDate(act.date),
-                          style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textMuted,
+                          ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 8),
                     Text(
                       act.title,
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 4),
                     Text(
                       'Penceramah: ${act.speaker}',
-                      style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const Spacer(),
                     Row(
                       children: [
-                        const Icon(Icons.access_time, size: 14, color: AppColors.textMuted),
+                        const Icon(
+                          Icons.access_time,
+                          size: 14,
+                          color: AppColors.textMuted,
+                        ),
                         const SizedBox(width: 4),
-                        Text(act.time, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text(
+                          act.time,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                         const SizedBox(width: 12),
-                        const Icon(Icons.place_outlined, size: 14, color: AppColors.textMuted),
+                        const Icon(
+                          Icons.place_outlined,
+                          size: 14,
+                          color: AppColors.textMuted,
+                        ),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
                             act.location,
-                            style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: AppColors.textSecondary,
+                            ),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -549,14 +659,21 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
             children: [
               Text(
                 mosque.description,
-                style: const TextStyle(fontSize: 14, color: AppColors.textSecondary, height: 1.6),
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: AppColors.textSecondary,
+                  height: 1.6,
+                ),
               ),
               const SizedBox(height: 16),
               const Divider(color: AppColors.border),
               const SizedBox(height: 12),
               _buildProfileDetailRow('Nama Lembaga', mosque.name),
               _buildProfileDetailRow('Klasifikasi', mosque.type),
-              _buildProfileDetailRow('Alamat', '${mosque.address}, ${mosque.city}, ${mosque.province}'),
+              _buildProfileDetailRow(
+                'Alamat',
+                '${mosque.address}, ${mosque.city}, ${mosque.province}',
+              ),
               _buildProfileDetailRow('Ketua Takmir', mosque.takmirLeader),
               _buildProfileDetailRow('Kontak Resmi', mosque.phone),
               _buildProfileDetailRow('Email Takmir', mosque.email),
@@ -570,10 +687,17 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
 
   // --- Tab 3: Jadwal & Daftar Kegiatan ---
   Widget _buildActivitiesTab() {
-    final activities = widget.appState.selectedMosqueActivities.where((a) => a.isPublic).where((a) {
-      return a.title.toLowerCase().contains(_activitySearchQuery.toLowerCase()) ||
-          a.speaker.toLowerCase().contains(_activitySearchQuery.toLowerCase());
-    }).toList();
+    final activities = widget.appState.selectedMosqueActivities
+        .where((a) => a.isPublic)
+        .where((a) {
+          return a.title.toLowerCase().contains(
+                _activitySearchQuery.toLowerCase(),
+              ) ||
+              a.speaker.toLowerCase().contains(
+                _activitySearchQuery.toLowerCase(),
+              );
+        })
+        .toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -598,7 +722,10 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
             child: Center(
               child: Padding(
                 padding: EdgeInsets.all(24.0),
-                child: Text('Tidak ada kegiatan yang ditemukan.', style: TextStyle(color: AppColors.textMuted)),
+                child: Text(
+                  'Tidak ada kegiatan yang ditemukan.',
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
               ),
             ),
           )
@@ -632,11 +759,20 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                         children: [
                           Text(
                             '${act.date.day}',
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.primary),
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primary,
+                            ),
                           ),
                           Text(
-                            DateFormatter.formatShortDate(act.date).split(' ')[1],
-                            style: const TextStyle(fontSize: 11, color: AppColors.primary),
+                            DateFormatter.formatShortDate(
+                              act.date,
+                            ).split(' ')[1],
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: AppColors.primary,
+                            ),
                           ),
                         ],
                       ),
@@ -650,27 +786,44 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                             children: [
                               Text(
                                 act.title,
-                                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.textPrimary,
+                                ),
                               ),
                               const SizedBox(width: 8),
-                              StatusBadge(label: act.category, type: BadgeType.info, isDense: true),
+                              StatusBadge(
+                                label: act.category,
+                                type: BadgeType.info,
+                                isDense: true,
+                              ),
                             ],
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Narasumber: ${act.speaker} • Sasaran: ${act.targetAudience}',
-                            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             '${act.time} • Bertempat di ${act.location}',
-                            style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textMuted,
+                            ),
                           ),
                           if (act.description.isNotEmpty) ...[
                             const SizedBox(height: 6),
                             Text(
                               act.description,
-                              style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                              ),
                             ),
                           ],
                         ],
@@ -694,7 +847,10 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
         child: Center(
           child: Padding(
             padding: EdgeInsets.all(24.0),
-            child: Text('Belum ada pengumuman jemaah saat ini.', style: TextStyle(color: AppColors.textMuted)),
+            child: Text(
+              'Belum ada pengumuman jemaah saat ini.',
+              style: TextStyle(color: AppColors.textMuted),
+            ),
           ),
         ),
       );
@@ -714,7 +870,9 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: ann.isPinned ? AppColors.warning.withValues(alpha: 0.5) : AppColors.border,
+              color: ann.isPinned
+                  ? AppColors.warning.withValues(alpha: 0.5)
+                  : AppColors.border,
             ),
           ),
           child: Column(
@@ -727,36 +885,61 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                     children: [
                       if (ann.isPinned) ...[
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
                           margin: const EdgeInsets.only(right: 6),
                           decoration: BoxDecoration(
                             color: AppColors.warningLight,
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const Text('DISEMATKAN', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.warning)),
+                          child: const Text(
+                            'DISEMATKAN',
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.warning,
+                            ),
+                          ),
                         ),
                       ],
                       Text(
                         ann.title,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                     ],
                   ),
                   Text(
                     DateFormatter.formatFullDate(ann.date),
-                    style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textMuted,
+                    ),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
               Text(
                 ann.content,
-                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.5),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.textSecondary,
+                  height: 1.5,
+                ),
               ),
               const SizedBox(height: 12),
               Text(
                 'Diterbitkan oleh: ${ann.author}',
-                style: const TextStyle(fontSize: 11, color: AppColors.textMuted, fontStyle: FontStyle.italic),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.textMuted,
+                  fontStyle: FontStyle.italic,
+                ),
               ),
             ],
           ),
@@ -773,17 +956,24 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
       children: [
         CustomCard(
           title: 'Rekening Resmi Donasi, Infaq & Sedekah',
-          subtitle: 'Salurkan kepedulian Anda untuk kemakmuran masjid dan dakwah umat',
+          subtitle:
+              'Salurkan kepedulian Anda untuk kemakmuran masjid dan dakwah umat',
           child: Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: AppColors.primaryContainer,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
+              border: Border.all(
+                color: AppColors.primary.withValues(alpha: 0.3),
+              ),
             ),
             child: Row(
               children: [
-                const Icon(Icons.account_balance, color: AppColors.primary, size: 36),
+                const Icon(
+                  Icons.account_balance,
+                  color: AppColors.primary,
+                  size: 36,
+                ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -791,23 +981,37 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                     children: [
                       Text(
                         mosque.bankName,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.primary),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'Nomor Rekening: ${mosque.bankAccount}',
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, letterSpacing: 1),
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1,
+                        ),
                       ),
                       Text(
                         'Atas Nama: Kas ${mosque.name}',
-                        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 ElevatedButton.icon(
                   onPressed: () {
-                    NotificationToast.showSuccess(context, 'Nomor rekening ${mosque.bankAccount} berhasil disalin!');
+                    NotificationToast.showSuccess(
+                      context,
+                      'Nomor rekening ${mosque.bankAccount} berhasil disalin!',
+                    );
                   },
                   icon: const Icon(Icons.copy, size: 16),
                   label: const Text('Salin Rekening'),
@@ -819,10 +1023,14 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
         const SizedBox(height: 20),
         CustomCard(
           title: 'Sekretariat Takmir & Layanan Jemaah',
-          subtitle: 'Kunjungi atau hubungi pengurus masjid untuk informasi lebih lanjut',
+          subtitle:
+              'Kunjungi atau hubungi pengurus masjid untuk informasi lebih lanjut',
           child: Column(
             children: [
-              _buildProfileDetailRow('Alamat Sekretariat', '${mosque.address}, ${mosque.city}'),
+              _buildProfileDetailRow(
+                'Alamat Sekretariat',
+                '${mosque.address}, ${mosque.city}',
+              ),
               _buildProfileDetailRow('Telepon / WhatsApp', mosque.phone),
               _buildProfileDetailRow('Email', mosque.email),
               _buildProfileDetailRow('Ketua Takmir', mosque.takmirLeader),
@@ -849,7 +1057,11 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
           Expanded(
             child: Text(
               value.isNotEmpty ? value : '-',
-              style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500),
+              style: const TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ],
@@ -869,7 +1081,11 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
             children: [
               Text(
                 '${mosque.name} • Didukung oleh ${AppConstants.appName}',
-                style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 6),
               const Text(
@@ -882,7 +1098,10 @@ class _PublicPortalScreenState extends State<PublicPortalScreen> {
                 onPressed: () {
                   widget.appState.setRole(UserRole.adminPlatform);
                 },
-                child: const Text('Masuk sebagai Admin Platform', style: TextStyle(color: AppColors.accent, fontSize: 12)),
+                child: const Text(
+                  'Masuk sebagai Admin Platform',
+                  style: TextStyle(color: AppColors.accent, fontSize: 12),
+                ),
               ),
             ],
           ),

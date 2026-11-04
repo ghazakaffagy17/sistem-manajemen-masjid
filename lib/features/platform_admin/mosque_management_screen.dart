@@ -41,11 +41,13 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
 
   List<MosqueModel> get _filteredMosques {
     return widget.appState.mosques.where((m) {
-      final matchesSearch = m.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+      final matchesSearch =
+          m.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           m.city.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           m.takmirLeader.toLowerCase().contains(_searchQuery.toLowerCase());
-      
-      final matchesType = _selectedTypeFilter == 'Semua Tipe' || m.type == _selectedTypeFilter;
+
+      final matchesType =
+          _selectedTypeFilter == 'Semua Tipe' || m.type == _selectedTypeFilter;
 
       return matchesSearch && matchesType;
     }).toList();
@@ -56,7 +58,10 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
     if (result != null && mounted) {
       await widget.appState.addMosque(result);
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Masjid "${result.name}" berhasil didaftarkan ke sistem.');
+        NotificationToast.showSuccess(
+          context,
+          'Masjid "${result.name}" berhasil didaftarkan ke sistem.',
+        );
       }
     }
   }
@@ -66,7 +71,10 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
     if (result != null && mounted) {
       await widget.appState.updateMosque(result);
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Data masjid "${result.name}" berhasil diperbarui.');
+        NotificationToast.showSuccess(
+          context,
+          'Data masjid "${result.name}" berhasil diperbarui.',
+        );
       }
     }
   }
@@ -75,7 +83,8 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
     final confirm = await ConfirmationDialog.show(
       context,
       title: 'Hapus Data Masjid',
-      message: 'Apakah Anda yakin ingin menghapus "${mosque.name}"? Seluruh konfigurasi modul, agenda, dan transaksi dummy terkait akan dihapus.',
+      message:
+          'Apakah Anda yakin ingin menghapus "${mosque.name}"? Seluruh konfigurasi modul, agenda, dan transaksi dummy terkait akan dihapus.',
       confirmLabel: 'Hapus Masjid',
       isDestructive: true,
     );
@@ -83,7 +92,10 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
     if (confirm && mounted) {
       await widget.appState.deleteMosque(mosque.id);
       if (mounted) {
-        NotificationToast.showWarning(context, 'Masjid "${mosque.name}" telah dihapus.');
+        NotificationToast.showWarning(
+          context,
+          'Masjid "${mosque.name}" telah dihapus.',
+        );
       }
     }
   }
@@ -136,7 +148,8 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
           // Tabel Data Masjid
           DataTableWrapper(
             isLoading: widget.appState.isLoading,
-            emptyMessage: 'Tidak ada data masjid yang sesuai dengan kriteria pencarian.',
+            emptyMessage:
+                'Tidak ada data masjid yang sesuai dengan kriteria pencarian.',
             totalCount: filtered.length,
             columns: const [
               DataColumn(label: Text('NAMA MASJID')),
@@ -148,7 +161,9 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
               DataColumn(label: Text('AKSI')),
             ],
             rows: filtered.map((m) {
-              final activeModsCount = widget.appState.getActiveModulesForMosque(m.id).length;
+              final activeModsCount = widget.appState
+                  .getActiveModulesForMosque(m.id)
+                  .length;
 
               return DataRow(
                 cells: [
@@ -159,7 +174,11 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
                         CircleAvatar(
                           radius: 14,
                           backgroundColor: AppColors.primaryContainer,
-                          child: const Icon(Icons.mosque, color: AppColors.primary, size: 14),
+                          child: const Icon(
+                            Icons.mosque,
+                            color: AppColors.primary,
+                            size: 14,
+                          ),
                         ),
                         const SizedBox(width: 10),
                         Column(
@@ -168,11 +187,17 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
                           children: [
                             Text(
                               m.name,
-                              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 13,
+                              ),
                             ),
                             Text(
                               m.phone.isNotEmpty ? m.phone : m.email,
-                              style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppColors.textMuted,
+                              ),
                             ),
                           ],
                         ),
@@ -181,7 +206,10 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
                   ),
                   DataCell(
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(4),
@@ -189,21 +217,34 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
                       ),
                       child: Text(
                         m.type,
-                        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500),
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ),
                   DataCell(
-                    Text('${m.city}, ${m.province}', style: const TextStyle(fontSize: 12)),
+                    Text(
+                      '${m.city}, ${m.province}',
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ),
                   DataCell(
-                    Text(m.takmirLeader.isNotEmpty ? m.takmirLeader : '-', style: const TextStyle(fontSize: 12)),
+                    Text(
+                      m.takmirLeader.isNotEmpty ? m.takmirLeader : '-',
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ),
                   DataCell(
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.widgets_outlined, size: 14, color: AppColors.primary),
+                        const Icon(
+                          Icons.widgets_outlined,
+                          size: 14,
+                          color: AppColors.primary,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           '$activeModsCount Modul',
@@ -222,19 +263,35 @@ class _MosqueManagementScreenState extends State<MosqueManagementScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          icon: const Icon(Icons.visibility_outlined, size: 18, color: AppColors.info),
+                          icon: const Icon(
+                            Icons.visibility_outlined,
+                            size: 18,
+                            color: AppColors.info,
+                          ),
                           tooltip: 'Lihat Detail',
                           splashRadius: 16,
-                          onPressed: () => MosqueDetailDialog.show(context, m, widget.appState),
+                          onPressed: () => MosqueDetailDialog.show(
+                            context,
+                            m,
+                            widget.appState,
+                          ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.edit_outlined, size: 18, color: AppColors.warning),
+                          icon: const Icon(
+                            Icons.edit_outlined,
+                            size: 18,
+                            color: AppColors.warning,
+                          ),
                           tooltip: 'Edit Data',
                           splashRadius: 16,
                           onPressed: () => _openEditDialog(m),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.danger),
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            size: 18,
+                            color: AppColors.danger,
+                          ),
                           tooltip: 'Hapus Masjid',
                           splashRadius: 16,
                           onPressed: () => _deleteMosque(m),

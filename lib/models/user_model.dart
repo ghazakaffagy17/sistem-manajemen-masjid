@@ -53,7 +53,8 @@ class UserModel {
   final String? mosqueName;
   final String phone;
   final String? membershipNumber; // Khusus Jemaah Terdaftar
-  final List<String> registeredActivityIds; // Riwayat pendaftaran kegiatan jemaah
+  final List<String>
+  registeredActivityIds; // Riwayat pendaftaran kegiatan jemaah
   final bool isActive;
   final DateTime lastLogin;
 
@@ -80,10 +81,15 @@ class UserModel {
       password: json['password'] as String? ?? 'demo123',
       role: UserRole.fromString(json['role'] as String? ?? 'JEMAAH'),
       mosqueId: json['mosque_id'] as String? ?? json['mosqueId'] as String?,
-      mosqueName: json['mosque_name'] as String? ?? json['mosqueName'] as String?,
+      mosqueName:
+          json['mosque_name'] as String? ?? json['mosqueName'] as String?,
       phone: json['phone'] as String? ?? '',
-      membershipNumber: json['membership_number'] as String? ?? json['membershipNumber'] as String?,
-      registeredActivityIds: List<String>.from(json['registered_activity_ids'] ?? json['registeredActivityIds'] ?? []),
+      membershipNumber:
+          json['membership_number'] as String? ??
+          json['membershipNumber'] as String?,
+      registeredActivityIds: List<String>.from(
+        json['registered_activity_ids'] ?? json['registeredActivityIds'] ?? [],
+      ),
       isActive: json['is_active'] as bool? ?? json['isActive'] as bool? ?? true,
       lastLogin: json['last_login'] != null
           ? DateTime.parse(json['last_login'] as String)
@@ -131,7 +137,8 @@ class UserModel {
       mosqueName: mosqueName ?? this.mosqueName,
       phone: phone ?? this.phone,
       membershipNumber: membershipNumber ?? this.membershipNumber,
-      registeredActivityIds: registeredActivityIds ?? this.registeredActivityIds,
+      registeredActivityIds:
+          registeredActivityIds ?? this.registeredActivityIds,
       isActive: isActive ?? this.isActive,
       lastLogin: lastLogin ?? this.lastLogin,
     );

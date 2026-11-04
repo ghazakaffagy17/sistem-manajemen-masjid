@@ -17,10 +17,15 @@ class MosqueDetailDialog extends StatelessWidget {
     required this.appState,
   });
 
-  static void show(BuildContext context, MosqueModel mosque, AppState appState) {
+  static void show(
+    BuildContext context,
+    MosqueModel mosque,
+    AppState appState,
+  ) {
     showDialog(
       context: context,
-      builder: (context) => MosqueDetailDialog(mosque: mosque, appState: appState),
+      builder: (context) =>
+          MosqueDetailDialog(mosque: mosque, appState: appState),
     );
   }
 
@@ -43,7 +48,11 @@ class MosqueDetailDialog extends StatelessWidget {
                   color: AppColors.primaryContainer,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.mosque, color: AppColors.primary, size: 24),
+                child: const Icon(
+                  Icons.mosque,
+                  color: AppColors.primary,
+                  size: 24,
+                ),
               ),
               const SizedBox(width: 12),
               Column(
@@ -51,11 +60,17 @@ class MosqueDetailDialog extends StatelessWidget {
                 children: [
                   Text(
                     mosque.name,
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   Text(
                     mosque.type,
-                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -76,7 +91,11 @@ class MosqueDetailDialog extends StatelessWidget {
               // Deskripsi
               Text(
                 mosque.description,
-                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.4),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.textSecondary,
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 16),
 
@@ -84,15 +103,29 @@ class MosqueDetailDialog extends StatelessWidget {
               _buildSectionTitle('Informasi Legal & Lokasi'),
               const SizedBox(height: 8),
               _buildInfoRow('Alamat Lengkap', mosque.address),
-              _buildInfoRow('Kota / Provinsi', '${mosque.city}, ${mosque.province} (${mosque.postalCode})'),
+              _buildInfoRow(
+                'Kota / Provinsi',
+                '${mosque.city}, ${mosque.province} (${mosque.postalCode})',
+              ),
               _buildInfoRow('Tahun Berdiri', '${mosque.foundedYear}'),
               _buildInfoRow('Ketua Takmir', mosque.takmirLeader),
-              _buildInfoRow('Kontak & Email', '${mosque.phone} | ${mosque.email}'),
-              _buildInfoRow('Rekening Infaq', '${mosque.bankName} - ${mosque.bankAccount}'),
-              _buildInfoRow('Terdaftar Sejak', DateFormatter.formatFullDate(mosque.createdAt)),
+              _buildInfoRow(
+                'Kontak & Email',
+                '${mosque.phone} | ${mosque.email}',
+              ),
+              _buildInfoRow(
+                'Rekening Infaq',
+                '${mosque.bankName} - ${mosque.bankAccount}',
+              ),
+              _buildInfoRow(
+                'Terdaftar Sejak',
+                DateFormatter.formatFullDate(mosque.createdAt),
+              ),
 
               const SizedBox(height: 16),
-              _buildSectionTitle('Modul Sistem yang Aktif (${activeModules.length})'),
+              _buildSectionTitle(
+                'Modul Sistem yang Aktif (${activeModules.length})',
+              ),
               const SizedBox(height: 8),
 
               if (activeModules.isEmpty)
@@ -106,7 +139,10 @@ class MosqueDetailDialog extends StatelessWidget {
                   runSpacing: 8,
                   children: activeModules.map((mod) {
                     return Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(6),
@@ -119,7 +155,10 @@ class MosqueDetailDialog extends StatelessWidget {
                           const SizedBox(width: 6),
                           Text(
                             mod.name,
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ],
                       ),

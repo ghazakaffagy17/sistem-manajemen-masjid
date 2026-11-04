@@ -26,17 +26,25 @@ class SystemModulesScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Katalog Modul Ekosistem Sistem',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                   SizedBox(height: 4),
                   Text(
                     'Modul-modul independen yang dapat diaktifkan oleh setiap masjid tanpa batasan tier/paket berbayar.',
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
               ElevatedButton.icon(
-                onPressed: () => appState.setNavIndex(4), // Pindah ke menu Konfigurasi Modul
+                onPressed: () =>
+                    appState.setNavIndex(4), // Pindah ke menu Konfigurasi Modul
                 icon: const Icon(Icons.tune, size: 18),
                 label: const Text('Konfigurasi per Masjid'),
               ),
@@ -64,7 +72,9 @@ class SystemModulesScreen extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final mod = modules[index];
                   // Hitung berapa masjid yang mengaktifkan modul ini
-                  final activeMosquesCount = appState.mosques.where((m) => appState.isModuleActive(m.id, mod.id)).length;
+                  final activeMosquesCount = appState.mosques
+                      .where((m) => appState.isModuleActive(m.id, mod.id))
+                      .length;
 
                   return _buildModuleCard(context, mod, activeMosquesCount);
                 },
@@ -76,7 +86,11 @@ class SystemModulesScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildModuleCard(BuildContext context, SystemModuleModel mod, int activeMosquesCount) {
+  Widget _buildModuleCard(
+    BuildContext context,
+    SystemModuleModel mod,
+    int activeMosquesCount,
+  ) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -109,7 +123,10 @@ class SystemModulesScreen extends StatelessWidget {
                 children: [
                   if (mod.isSystemCore)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       margin: const EdgeInsets.only(right: 6),
                       decoration: BoxDecoration(
                         color: AppColors.successLight,
@@ -117,18 +134,29 @@ class SystemModulesScreen extends StatelessWidget {
                       ),
                       child: const Text(
                         'Core Modul',
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.success),
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.success,
+                        ),
                       ),
                     ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
                       mod.category,
-                      style: const TextStyle(fontSize: 10, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ],
@@ -138,14 +166,22 @@ class SystemModulesScreen extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             mod.name,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 6),
           Text(
             mod.description,
-            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.3),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary,
+              height: 1.3,
+            ),
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
           ),
@@ -154,26 +190,39 @@ class SystemModulesScreen extends StatelessWidget {
           const SizedBox(height: 10),
           const Text(
             'Fitur yang Terbuka:',
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+            ),
           ),
           const SizedBox(height: 4),
           Expanded(
             child: ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: mod.featuresIncluded.length > 2 ? 2 : mod.featuresIncluded.length,
+              itemCount: mod.featuresIncluded.length > 2
+                  ? 2
+                  : mod.featuresIncluded.length,
               itemBuilder: (context, idx) {
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 2.0),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.check, size: 12, color: AppColors.success),
+                      const Icon(
+                        Icons.check,
+                        size: 12,
+                        color: AppColors.success,
+                      ),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
                           mod.featuresIncluded[idx],
-                          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -190,7 +239,11 @@ class SystemModulesScreen extends StatelessWidget {
             children: [
               Text(
                 'Digunakan oleh $activeMosquesCount masjid',
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.primary),
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                ),
               ),
               InkWell(
                 onTap: () {
@@ -198,8 +251,19 @@ class SystemModulesScreen extends StatelessWidget {
                 },
                 child: const Row(
                   children: [
-                    Text('Kelola', style: TextStyle(fontSize: 11, color: AppColors.accentDark, fontWeight: FontWeight.bold)),
-                    Icon(Icons.chevron_right, size: 14, color: AppColors.accentDark),
+                    Text(
+                      'Kelola',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: AppColors.accentDark,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right,
+                      size: 14,
+                      color: AppColors.accentDark,
+                    ),
                   ],
                 ),
               ),

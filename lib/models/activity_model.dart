@@ -37,13 +37,15 @@ class ActivityModel {
   final String id;
   final String mosqueId;
   final String title;
-  final String category; // 'Kajian Rutin', 'Tabligh Akbar', 'Peringatan Hari Besar', 'Bakti Sosial', 'Remaja Masjid', 'Tahsin/Tahfidz'
+  final String
+  category; // 'Kajian Rutin', 'Tabligh Akbar', 'Peringatan Hari Besar', 'Bakti Sosial', 'Remaja Masjid', 'Tahsin/Tahfidz'
   final DateTime date;
   final String time; // e.g. "18:30 - 20:00 WIB"
   final String location; // e.g. "Ruang Utama Masjid"
   final String speaker; // e.g. "Ust. Dr. Ahmad Fauzi, M.Ag"
   final String description;
-  final String targetAudience; // 'Umum', 'Ikhwan', 'Akhwat', 'Remaja', 'Anak-anak'
+  final String
+  targetAudience; // 'Umum', 'Ikhwan', 'Akhwat', 'Remaja', 'Anak-anak'
   final bool isPublic;
   final ActivityStatus status;
 
@@ -73,9 +75,14 @@ class ActivityModel {
       location: json['location'] as String? ?? 'Ruang Utama',
       speaker: json['speaker'] as String? ?? '-',
       description: json['description'] as String? ?? '',
-      targetAudience: json['target_audience'] as String? ?? json['targetAudience'] as String? ?? 'Umum',
+      targetAudience:
+          json['target_audience'] as String? ??
+          json['targetAudience'] as String? ??
+          'Umum',
       isPublic: json['is_public'] as bool? ?? json['isPublic'] as bool? ?? true,
-      status: ActivityStatus.fromString(json['status'] as String? ?? 'terencana'),
+      status: ActivityStatus.fromString(
+        json['status'] as String? ?? 'terencana',
+      ),
     );
   }
 

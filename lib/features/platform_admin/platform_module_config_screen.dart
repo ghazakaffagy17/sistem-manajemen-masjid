@@ -14,10 +14,12 @@ class PlatformModuleConfigScreen extends StatefulWidget {
   const PlatformModuleConfigScreen({super.key, required this.appState});
 
   @override
-  State<PlatformModuleConfigScreen> createState() => _PlatformModuleConfigScreenState();
+  State<PlatformModuleConfigScreen> createState() =>
+      _PlatformModuleConfigScreenState();
 }
 
-class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen> {
+class _PlatformModuleConfigScreenState
+    extends State<PlatformModuleConfigScreen> {
   late String _targetMosqueId;
 
   @override
@@ -28,14 +30,17 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
 
   void _toggleModule(SystemModuleModel mod, bool currentState) async {
     final newState = !currentState;
-    final mosque = widget.appState.mosques.firstWhere((m) => m.id == _targetMosqueId);
+    final mosque = widget.appState.mosques.firstWhere(
+      (m) => m.id == _targetMosqueId,
+    );
 
     // Konfirmasi jika menonaktifkan modul
     if (!newState) {
       final confirm = await ConfirmationDialog.show(
         context,
         title: 'Nonaktifkan Modul',
-        message: 'Apakah Anda yakin ingin menonaktifkan modul "${mod.name}" untuk "${mosque.name}"? Pengurus masjid tidak akan dapat mengakses fitur terkait selama dinonaktifkan.',
+        message:
+            'Apakah Anda yakin ingin menonaktifkan modul "${mod.name}" untuk "${mosque.name}"? Pengurus masjid tidak akan dapat mengakses fitur terkait selama dinonaktifkan.',
         confirmLabel: 'Nonaktifkan',
         isDestructive: true,
       );
@@ -56,7 +61,9 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
   Widget build(BuildContext context) {
     final mosques = widget.appState.mosques;
     final modules = widget.appState.systemModules;
-    final activeModules = widget.appState.getActiveModulesForMosque(_targetMosqueId);
+    final activeModules = widget.appState.getActiveModulesForMosque(
+      _targetMosqueId,
+    );
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -65,7 +72,11 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
         children: [
           const Text(
             'Konfigurasi Modul per Masjid',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+            ),
           ),
           const SizedBox(height: 4),
           const Text(
@@ -85,7 +96,11 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
                     color: AppColors.primaryContainer,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.mosque, color: AppColors.primary, size: 24),
+                  child: const Icon(
+                    Icons.mosque,
+                    color: AppColors.primary,
+                    size: 24,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -94,7 +109,11 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
                     children: [
                       const Text(
                         'PILIH MASJID YANG DIKONFIGURASI',
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.textMuted),
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textMuted,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       DropdownButtonHideUnderline(
@@ -124,7 +143,10 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceMuted,
                     borderRadius: BorderRadius.circular(8),
@@ -132,11 +154,19 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.tune, size: 16, color: AppColors.primary),
+                      const Icon(
+                        Icons.tune,
+                        size: 16,
+                        color: AppColors.primary,
+                      ),
                       const SizedBox(width: 6),
                       Text(
                         '${activeModules.length} dari ${modules.length} Modul Aktif',
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary,
+                        ),
                       ),
                     ],
                   ),
@@ -155,7 +185,10 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
             separatorBuilder: (context, index) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final mod = modules[index];
-              final isEnabled = widget.appState.isModuleActive(_targetMosqueId, mod.id);
+              final isEnabled = widget.appState.isModuleActive(
+                _targetMosqueId,
+                mod.id,
+              );
 
               return Container(
                 padding: const EdgeInsets.all(18),
@@ -163,7 +196,9 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                    color: isEnabled ? AppColors.accent.withValues(alpha: 0.5) : AppColors.border,
+                    color: isEnabled
+                        ? AppColors.accent.withValues(alpha: 0.5)
+                        : AppColors.border,
                     width: isEnabled ? 1.5 : 1.0,
                   ),
                   boxShadow: [
@@ -179,12 +214,16 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: isEnabled ? AppColors.primaryContainer : AppColors.surfaceMuted,
+                        color: isEnabled
+                            ? AppColors.primaryContainer
+                            : AppColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
                         mod.icon,
-                        color: isEnabled ? AppColors.primary : AppColors.textMuted,
+                        color: isEnabled
+                            ? AppColors.primary
+                            : AppColors.textMuted,
                         size: 26,
                       ),
                     ),
@@ -208,14 +247,21 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
                               if (mod.isSystemCore) ...[
                                 const SizedBox(width: 6),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: AppColors.primaryContainer,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: const Text(
                                     'Disarankan Selalu Aktif',
-                                    style: TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.bold),
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      color: AppColors.primary,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -224,7 +270,10 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
                           const SizedBox(height: 4),
                           Text(
                             mod.description,
-                            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                           const SizedBox(height: 6),
                           Wrap(
@@ -232,14 +281,20 @@ class _PlatformModuleConfigScreenState extends State<PlatformModuleConfigScreen>
                             runSpacing: 4,
                             children: mod.featuresIncluded.map((feat) {
                               return Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppColors.surfaceMuted,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
                                   '• $feat',
-                                  style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    color: AppColors.textSecondary,
+                                  ),
                                 ),
                               );
                             }).toList(),

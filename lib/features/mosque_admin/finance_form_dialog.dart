@@ -23,7 +23,8 @@ class FinanceFormDialog extends StatefulWidget {
     return showDialog<FinanceModel>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => FinanceFormDialog(mosqueId: mosqueId, initialType: initialType),
+      builder: (context) =>
+          FinanceFormDialog(mosqueId: mosqueId, initialType: initialType),
     );
   }
 
@@ -38,7 +39,10 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
   late TextEditingController _amountController;
   late TextEditingController _descController;
   late TextEditingController _recordedByController;
-  
+  late TextEditingController _customCategoryController;
+
+  bool _isCustomCategory = false;
+
   DateTime _selectedDate = DateTime.now();
   String _selectedCategory = 'Infaq Kotak Jumat';
 
@@ -70,6 +74,7 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
     _amountController = TextEditingController();
     _descController = TextEditingController();
     _recordedByController = TextEditingController(text: 'Bendahara');
+    _customCategoryController = TextEditingController();
     _selectedCategory = _currentCategories.first;
   }
 
@@ -78,6 +83,7 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
     _amountController.dispose();
     _descController.dispose();
     _recordedByController.dispose();
+    _customCategoryController.dispose();
     super.dispose();
   }
 
@@ -88,14 +94,23 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
         return;
       }
 
+      final chosenCategory = _isCustomCategory
+          ? _customCategoryController.text.trim()
+          : _selectedCategory;
+
+      if (chosenCategory.isEmpty) {
+        return;
+      }
+
       final codePrefix = _type == FinanceType.income ? 'IN' : 'OUT';
-      final receipt = '$codePrefix-${DateFormatter.toIsoDateString(_selectedDate).replaceAll("-", "").substring(0, 6)}-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}';
+      final receipt =
+          '$codePrefix-${DateFormatter.toIsoDateString(_selectedDate).replaceAll("-", "").substring(0, 6)}-${DateTime.now().millisecondsSinceEpoch.toString().substring(8)}';
 
       final result = FinanceModel(
         id: 'fin_${DateTime.now().millisecondsSinceEpoch}',
         mosqueId: widget.mosqueId,
         type: _type,
-        category: _selectedCategory,
+        category: chosenCategory,
         amount: amount,
         date: _selectedDate,
         description: _descController.text.trim(),
@@ -110,7 +125,9 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
   @override
   Widget build(BuildContext context) {
     final isIncome = _type == FinanceType.income;
-    final currentAmount = CurrencyFormatter.parseToDouble(_amountController.text);
+    final currentAmount = CurrencyFormatter.parseToDouble(
+      _amountController.text,
+    );
 
     return AlertDialog(
       titlePadding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
@@ -125,7 +142,9 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
           ),
           const SizedBox(width: 10),
           Text(
-            isIncome ? 'Catat Kas Masuk (Pemasukan)' : 'Catat Kas Keluar (Pengeluaran)',
+            isIncome
+                ? 'Catat Kas Masuk (Pemasukan)'
+                : 'Catat Kas Keluar (Pengeluaran)',
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ],
@@ -145,7 +164,10 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
                     ButtonSegment(
                       value: FinanceType.income,
                       label: Text('Pemasukan Kas'),
-                      icon: Icon(Icons.arrow_downward, color: AppColors.success),
+                      icon: Icon(
+                        Icons.arrow_downward,
+                        color: AppColors.success,
+                      ),
                     ),
                     ButtonSegment(
                       value: FinanceType.expense,
@@ -157,26 +179,158 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
                   onSelectionChanged: (set) {
                     setState(() {
                       _type = set.first;
-                      _selectedCategory = _currentCategories.first;
+                      if (!_isCustomCategory) {
+                        _selectedCategory = _currentCategories.first;
+                      }
                     });
                   },
                 ),
                 const SizedBox(height: 16),
 
                 // Kategori
-                DropdownButtonFormField<String>(
-                  initialValue: _selectedCategory,
-                  decoration: const InputDecoration(
-                    labelText: 'Kategori Transaksi',
-                    prefixIcon: Icon(Icons.category_outlined, size: 20),
-                  ),
-                  items: _currentCategories.map((c) {
-                    return DropdownMenuItem<String>(value: c, child: Text(c));
-                  }).toList(),
-                  onChanged: (val) {
-                    if (val != null) setState(() => _selectedCategory = val);
-                  },
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Kategori Transaksi *',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: () {
+                        setState(() {
+                          _isCustomCategory = !_isCustomCategory;
+                          if (!_isCustomCategory &&
+                              !_currentCategories.contains(_selectedCategory)) {
+                            _selectedCategory = _currentCategories.first;
+                          }
+                        });
+                      },
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      icon: Icon(
+                        _isCustomCategory
+                            ? Icons.format_list_bulleted
+                            : Icons.edit_note,
+                        size: 16,
+                        color: AppColors.primary,
+                      ),
+                      label: Text(
+                        _isCustomCategory
+                            ? 'Pilih dari Daftar'
+                            : '+ Ketik Manual',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 6),
+
+                if (!_isCustomCategory)
+                  DropdownButtonFormField<String>(
+                    key: ValueKey('dropdown_${_type.name}'),
+                    value: _currentCategories.contains(_selectedCategory)
+                        ? _selectedCategory
+                        : _currentCategories.first,
+                    decoration: const InputDecoration(
+                      labelText: 'Pilih Kategori Standar',
+                      prefixIcon: Icon(Icons.category_outlined, size: 20),
+                      helperText:
+                          'Pilih kategori dari daftar, atau klik "+ Ketik Manual" untuk mengetik sendiri.',
+                    ),
+                    items: [
+                      ..._currentCategories.map((c) {
+                        return DropdownMenuItem<String>(
+                          value: c,
+                          child: Text(c),
+                        );
+                      }),
+                      const DropdownMenuItem<String>(
+                        value: '__CUSTOM__',
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.edit_note,
+                              size: 18,
+                              color: AppColors.primary,
+                            ),
+                            SizedBox(width: 8),
+                            Text(
+                              '+ Ketik Kategori Manual Lainnya...',
+                              style: TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                    onChanged: (val) {
+                      if (val == '__CUSTOM__') {
+                        setState(() {
+                          _isCustomCategory = true;
+                        });
+                      } else if (val != null) {
+                        setState(() => _selectedCategory = val);
+                      }
+                    },
+                  )
+                else
+                  TextFormField(
+                    key: const ValueKey('custom_category_field'),
+                    controller: _customCategoryController,
+                    autofocus: true,
+                    decoration: InputDecoration(
+                      labelText: 'Kategori Transaksi (Ketik Manual) *',
+                      hintText: isIncome
+                          ? 'Contoh: Donasi Karpet, Wakaf Quran, Sewa Gedung...'
+                          : 'Contoh: Perbaikan Pompa Air, Konsumsi Pengajian...',
+                      prefixIcon: const Icon(
+                        Icons.edit_note,
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
+                      suffixIcon: Tooltip(
+                        message: 'Kembali ke pilihan dropdown',
+                        child: IconButton(
+                          icon: const Icon(Icons.close, size: 18),
+                          onPressed: () {
+                            setState(() {
+                              _isCustomCategory = false;
+                              if (!_currentCategories.contains(
+                                _selectedCategory,
+                              )) {
+                                _selectedCategory = _currentCategories.first;
+                              }
+                            });
+                          },
+                        ),
+                      ),
+                      helperText:
+                          'Admin dapat mengetik nama kategori bebas sesuai transaksi yang dilakukan.',
+                    ),
+                    validator: (val) {
+                      if (_isCustomCategory &&
+                          (val == null || val.trim().isEmpty)) {
+                        return 'Nama kategori manual wajib diisi';
+                      }
+                      return null;
+                    },
+                  ),
                 const SizedBox(height: 14),
 
                 // Nominal Uang (Rupiah)
@@ -228,12 +382,17 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
                             firstDate: DateTime(2024),
                             lastDate: DateTime(2030),
                           );
-                          if (picked != null) setState(() => _selectedDate = picked);
+                          if (picked != null) {
+                            setState(() => _selectedDate = picked);
+                          }
                         },
                         child: InputDecorator(
                           decoration: const InputDecoration(
                             labelText: 'Tanggal Transaksi',
-                            prefixIcon: Icon(Icons.calendar_today_outlined, size: 20),
+                            prefixIcon: Icon(
+                              Icons.calendar_today_outlined,
+                              size: 20,
+                            ),
                           ),
                           child: Text(
                             DateFormatter.formatShortDate(_selectedDate),
@@ -262,9 +421,12 @@ class _FinanceFormDialogState extends State<FinanceFormDialog> {
                   maxLines: 2,
                   decoration: const InputDecoration(
                     labelText: 'Keterangan Transaksi *',
-                    hintText: 'Contoh: Perolehan infaq shalat jumat pekan ketiga...',
+                    hintText:
+                        'Contoh: Perolehan infaq shalat jumat pekan ketiga...',
                   ),
-                  validator: (val) => val == null || val.trim().isEmpty ? 'Keterangan wajib diisi' : null,
+                  validator: (val) => val == null || val.trim().isEmpty
+                      ? 'Keterangan wajib diisi'
+                      : null,
                 ),
               ],
             ),

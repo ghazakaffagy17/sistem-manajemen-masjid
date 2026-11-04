@@ -58,7 +58,10 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       await widget.appState.updateUser(updated);
 
       if (mounted) {
-        NotificationToast.showSuccess(context, 'Data profil akun berhasil disimpan.');
+        NotificationToast.showSuccess(
+          context,
+          'Data profil akun berhasil disimpan.',
+        );
       }
     }
   }
@@ -66,7 +69,10 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
   void _changePassword() {
     if (_passwordFormKey.currentState?.validate() ?? false) {
       if (_newPassController.text != _confirmPassController.text) {
-        NotificationToast.showError(context, 'Konfirmasi kata sandi baru tidak cocok.');
+        NotificationToast.showError(
+          context,
+          'Konfirmasi kata sandi baru tidak cocok.',
+        );
         return;
       }
 
@@ -74,7 +80,10 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       _newPassController.clear();
       _confirmPassController.clear();
 
-      NotificationToast.showSuccess(context, 'Kata sandi berhasil diperbarui (Simulasi).');
+      NotificationToast.showSuccess(
+        context,
+        'Kata sandi berhasil diperbarui (Simulasi).',
+      );
     }
   }
 
@@ -90,7 +99,11 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
         children: [
           const Text(
             'Pengaturan Akun Takmir',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+            ),
           ),
           const SizedBox(height: 4),
           const Text(
@@ -110,7 +123,11 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                   backgroundColor: AppColors.primary,
                   child: Text(
                     user.name.isNotEmpty ? user.name[0].toUpperCase() : 'U',
-                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -120,17 +137,28 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                     children: [
                       Text(
                         user.name,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         '${user.role.displayName} • Ditugaskan di: ${mosque.name}',
-                        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'Status: Akun Terverifikasi Aktif (Frontend Demo Session)',
-                        style: const TextStyle(fontSize: 11, color: AppColors.success, fontWeight: FontWeight.w500),
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.success,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                   ),
@@ -163,7 +191,9 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                             labelText: 'Nama Lengkap *',
                             prefixIcon: Icon(Icons.person_outline, size: 20),
                           ),
-                          validator: (val) => val == null || val.isEmpty ? 'Nama wajib diisi' : null,
+                          validator: (val) => val == null || val.isEmpty
+                              ? 'Nama wajib diisi'
+                              : null,
                         ),
                       ),
                       const SizedBox(width: 14),
@@ -185,7 +215,9 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
                       labelText: 'Alamat Email *',
                       prefixIcon: Icon(Icons.email_outlined, size: 20),
                     ),
-                    validator: (val) => val == null || !val.contains('@') ? 'Email tidak valid' : null,
+                    validator: (val) => val == null || !val.contains('@')
+                        ? 'Email tidak valid'
+                        : null,
                   ),
                 ],
               ),

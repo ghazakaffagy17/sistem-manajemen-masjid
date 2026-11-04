@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 
-enum BadgeType { success, warning, danger, info, neutral }
+enum BadgeType { success, warning, danger, info, neutral, primary }
+
+typedef StatusBadgeColor = BadgeType;
 
 /// Badge status pill untuk menampilkan status modul, kegiatan, transaksi, atau masjid
 class StatusBadge extends StatelessWidget {
@@ -12,14 +14,21 @@ class StatusBadge extends StatelessWidget {
 
   const StatusBadge({
     super.key,
-    required this.label,
-    this.type = BadgeType.neutral,
+    String? label,
+    String? text,
+    BadgeType? type,
+    BadgeType? color,
     this.icon,
     this.isDense = false,
-  });
+  }) : label = label ?? text ?? '',
+       type = type ?? color ?? BadgeType.neutral;
 
   /// Factory untuk status aktif/nonaktif modul atau entitas
-  factory StatusBadge.active(bool isActive, {String activeText = 'Aktif', String inactiveText = 'Nonaktif'}) {
+  factory StatusBadge.active(
+    bool isActive, {
+    String activeText = 'Aktif',
+    String inactiveText = 'Nonaktif',
+  }) {
     return StatusBadge(
       label: isActive ? activeText : inactiveText,
       type: isActive ? BadgeType.success : BadgeType.neutral,
@@ -62,6 +71,11 @@ class StatusBadge extends StatelessWidget {
         bg = AppColors.infoLight;
         text = AppColors.info;
         border = AppColors.info.withValues(alpha: 0.3);
+        break;
+      case BadgeType.primary:
+        bg = AppColors.primaryContainer;
+        text = AppColors.primary;
+        border = AppColors.primary.withValues(alpha: 0.3);
         break;
       case BadgeType.neutral:
         bg = AppColors.surfaceMuted;

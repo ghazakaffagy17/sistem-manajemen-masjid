@@ -7,7 +7,11 @@ class AnnouncementFormDialog extends StatefulWidget {
   final AnnouncementModel? announcement;
   final String mosqueId;
 
-  const AnnouncementFormDialog({super.key, this.announcement, required this.mosqueId});
+  const AnnouncementFormDialog({
+    super.key,
+    this.announcement,
+    required this.mosqueId,
+  });
 
   static Future<AnnouncementModel?> show(
     BuildContext context, {
@@ -17,7 +21,10 @@ class AnnouncementFormDialog extends StatefulWidget {
     return showDialog<AnnouncementModel>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => AnnouncementFormDialog(announcement: announcement, mosqueId: mosqueId),
+      builder: (context) => AnnouncementFormDialog(
+        announcement: announcement,
+        mosqueId: mosqueId,
+      ),
     );
   }
 
@@ -31,7 +38,7 @@ class _AnnouncementFormDialogState extends State<AnnouncementFormDialog> {
   late TextEditingController _titleController;
   late TextEditingController _contentController;
   late TextEditingController _authorController;
-  
+
   String _selectedCategory = 'Informasi Umum';
   bool _isPinned = false;
   bool _isPublic = true;
@@ -50,7 +57,9 @@ class _AnnouncementFormDialogState extends State<AnnouncementFormDialog> {
     final a = widget.announcement;
     _titleController = TextEditingController(text: a?.title ?? '');
     _contentController = TextEditingController(text: a?.content ?? '');
-    _authorController = TextEditingController(text: a?.author ?? 'Sekretariat Takmir');
+    _authorController = TextEditingController(
+      text: a?.author ?? 'Sekretariat Takmir',
+    );
 
     if (a != null) {
       _selectedCategory = a.category;
@@ -71,7 +80,9 @@ class _AnnouncementFormDialogState extends State<AnnouncementFormDialog> {
     if (_formKey.currentState?.validate() ?? false) {
       final isEdit = widget.announcement != null;
       final result = AnnouncementModel(
-        id: isEdit ? widget.announcement!.id : 'ann_${DateTime.now().millisecondsSinceEpoch}',
+        id: isEdit
+            ? widget.announcement!.id
+            : 'ann_${DateTime.now().millisecondsSinceEpoch}',
         mosqueId: widget.mosqueId,
         title: _titleController.text.trim(),
         content: _contentController.text.trim(),
@@ -145,10 +156,15 @@ class _AnnouncementFormDialogState extends State<AnnouncementFormDialog> {
                           prefixIcon: Icon(Icons.category_outlined, size: 20),
                         ),
                         items: _categoryOptions.map((c) {
-                          return DropdownMenuItem<String>(value: c, child: Text(c));
+                          return DropdownMenuItem<String>(
+                            value: c,
+                            child: Text(c),
+                          );
                         }).toList(),
                         onChanged: (val) {
-                          if (val != null) setState(() => _selectedCategory = val);
+                          if (val != null) {
+                            setState(() => _selectedCategory = val);
+                          }
                         },
                       ),
                     ),
@@ -172,7 +188,8 @@ class _AnnouncementFormDialogState extends State<AnnouncementFormDialog> {
                   maxLines: 4,
                   decoration: const InputDecoration(
                     labelText: 'Isi Pengumuman Lengkap *',
-                    hintText: 'Tuliskan informasi penting yang ingin disampaikan kepada jemaah...',
+                    hintText:
+                        'Tuliskan informasi penting yang ingin disampaikan kepada jemaah...',
                   ),
                   validator: (val) {
                     if (val == null || val.trim().isEmpty) {
@@ -188,7 +205,10 @@ class _AnnouncementFormDialogState extends State<AnnouncementFormDialog> {
                   children: [
                     Expanded(
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.surfaceMuted,
                           borderRadius: BorderRadius.circular(8),
@@ -197,11 +217,15 @@ class _AnnouncementFormDialogState extends State<AnnouncementFormDialog> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('Sematkan (Pin)', style: TextStyle(fontSize: 12)),
+                            const Text(
+                              'Sematkan (Pin)',
+                              style: TextStyle(fontSize: 12),
+                            ),
                             Switch(
                               value: _isPinned,
                               activeThumbColor: AppColors.warning,
-                              onChanged: (val) => setState(() => _isPinned = val),
+                              onChanged: (val) =>
+                                  setState(() => _isPinned = val),
                             ),
                           ],
                         ),
@@ -210,7 +234,10 @@ class _AnnouncementFormDialogState extends State<AnnouncementFormDialog> {
                     const SizedBox(width: 14),
                     Expanded(
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.surfaceMuted,
                           borderRadius: BorderRadius.circular(8),
@@ -219,11 +246,15 @@ class _AnnouncementFormDialogState extends State<AnnouncementFormDialog> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('Tampil Publik', style: TextStyle(fontSize: 12)),
+                            const Text(
+                              'Tampil Publik',
+                              style: TextStyle(fontSize: 12),
+                            ),
                             Switch(
                               value: _isPublic,
                               activeThumbColor: AppColors.primary,
-                              onChanged: (val) => setState(() => _isPublic = val),
+                              onChanged: (val) =>
+                                  setState(() => _isPublic = val),
                             ),
                           ],
                         ),

@@ -40,8 +40,12 @@ class ConfirmationDialog extends StatelessWidget {
         message: message,
         confirmLabel: confirmLabel,
         cancelLabel: cancelLabel,
-        confirmColor: confirmColor ?? (isDestructive ? AppColors.danger : AppColors.primary),
-        icon: icon ?? (isDestructive ? Icons.warning_amber_rounded : Icons.help_outline),
+        confirmColor:
+            confirmColor ??
+            (isDestructive ? AppColors.danger : AppColors.primary),
+        icon:
+            icon ??
+            (isDestructive ? Icons.warning_amber_rounded : Icons.help_outline),
         isDestructive: isDestructive,
       ),
     );
@@ -60,7 +64,8 @@ class ConfirmationDialog extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: (isDestructive ? AppColors.danger : confirmColor).withValues(alpha: 0.1),
+                color: (isDestructive ? AppColors.danger : confirmColor)
+                    .withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: Icon(

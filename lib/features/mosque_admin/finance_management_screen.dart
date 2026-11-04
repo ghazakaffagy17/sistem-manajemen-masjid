@@ -20,7 +20,8 @@ class FinanceManagementScreen extends StatefulWidget {
   const FinanceManagementScreen({super.key, required this.appState});
 
   @override
-  State<FinanceManagementScreen> createState() => _FinanceManagementScreenState();
+  State<FinanceManagementScreen> createState() =>
+      _FinanceManagementScreenState();
 }
 
 class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
@@ -42,7 +43,8 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
 
   List<FinanceModel> get _filteredFinances {
     return widget.appState.selectedMosqueFinances.where((f) {
-      final matchesSearch = f.category.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+      final matchesSearch =
+          f.category.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           f.description.toLowerCase().contains(_searchQuery.toLowerCase()) ||
           f.receiptNumber.toLowerCase().contains(_searchQuery.toLowerCase());
 
@@ -79,7 +81,8 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
     final confirm = await ConfirmationDialog.show(
       context,
       title: 'Hapus Catatan Transaksi',
-      message: 'Apakah Anda yakin ingin membatalkan transaksi ${fin.receiptNumber} (${CurrencyFormatter.formatRupiah(fin.amount)})?',
+      message:
+          'Apakah Anda yakin ingin membatalkan transaksi ${fin.receiptNumber} (${CurrencyFormatter.formatRupiah(fin.amount)})?',
       confirmLabel: 'Hapus Transaksi',
       isDestructive: true,
     );
@@ -87,7 +90,10 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
     if (confirm && mounted) {
       await widget.appState.deleteFinance(fin.id);
       if (mounted) {
-        NotificationToast.showWarning(context, 'Catatan transaksi telah dihapus dari buku kas.');
+        NotificationToast.showWarning(
+          context,
+          'Catatan transaksi telah dihapus dari buku kas.',
+        );
       }
     }
   }
@@ -113,12 +119,19 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
                 children: [
                   Text(
                     'Buku Kas & Manajemen Keuangan (${mosque.name})',
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
                     'Pencatatan kas masuk dan keluar, laporan saldo kas terkini, dan riwayat mutasi keuangan.',
-                    style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -126,9 +139,18 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
                 children: [
                   OutlinedButton.icon(
                     onPressed: () => _openAddTransaction(FinanceType.expense),
-                    icon: const Icon(Icons.arrow_upward, size: 16, color: AppColors.danger),
-                    label: const Text('Catat Kas Keluar', style: TextStyle(color: AppColors.danger)),
-                    style: OutlinedButton.styleFrom(side: const BorderSide(color: AppColors.danger)),
+                    icon: const Icon(
+                      Icons.arrow_upward,
+                      size: 16,
+                      color: AppColors.danger,
+                    ),
+                    label: const Text(
+                      'Catat Kas Keluar',
+                      style: TextStyle(color: AppColors.danger),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      side: const BorderSide(color: AppColors.danger),
+                    ),
                   ),
                   const SizedBox(width: 10),
                   ElevatedButton.icon(
@@ -219,7 +241,8 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
           CustomCard(
             padding: const EdgeInsets.all(16),
             child: SearchFilterBar(
-              searchHint: 'Cari transaksi berdasarkan kategori, no bukti, atau keterangan...',
+              searchHint:
+                  'Cari transaksi berdasarkan kategori, no bukti, atau keterangan...',
               searchController: _searchController,
               onSearchChanged: (val) => setState(() => _searchQuery = val),
               filterValue: _selectedTypeFilter,
@@ -253,7 +276,10 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
                 cells: [
                   DataCell(
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(4),
@@ -261,12 +287,19 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
                       ),
                       child: Text(
                         fin.receiptNumber,
-                        style: const TextStyle(fontSize: 11, fontFamily: 'monospace', fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontFamily: 'monospace',
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),
                   DataCell(
-                    Text(DateFormatter.formatShortDate(fin.date), style: const TextStyle(fontSize: 12)),
+                    Text(
+                      DateFormatter.formatShortDate(fin.date),
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ),
                   DataCell(
                     Column(
@@ -275,11 +308,17 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
                       children: [
                         Text(
                           fin.category,
-                          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
+                          ),
                         ),
                         Text(
                           fin.description,
-                          style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textMuted,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -302,7 +341,11 @@ class _FinanceManagementScreenState extends State<FinanceManagementScreen> {
                   ),
                   DataCell(
                     IconButton(
-                      icon: const Icon(Icons.delete_outline, size: 18, color: AppColors.danger),
+                      icon: const Icon(
+                        Icons.delete_outline,
+                        size: 18,
+                        color: AppColors.danger,
+                      ),
                       tooltip: 'Hapus Transaksi',
                       splashRadius: 16,
                       onPressed: () => _deleteTransaction(fin),

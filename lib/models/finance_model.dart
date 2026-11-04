@@ -28,7 +28,8 @@ class FinanceModel {
   final String id;
   final String mosqueId;
   final FinanceType type;
-  final String category; // 'Infaq Kotak Jumat', 'Sedekah Subuh', 'Donasi Pembangunan', 'Operasional Listrik/Air', 'Honor Marbot & Imam', 'Kegiatan Pengajian', 'Pemeliharaan Fasilitas', 'Zakat Maal'
+  final String
+  category; // 'Infaq Kotak Jumat', 'Sedekah Subuh', 'Donasi Pembangunan', 'Operasional Listrik/Air', 'Honor Marbot & Imam', 'Kegiatan Pengajian', 'Pemeliharaan Fasilitas', 'Zakat Maal'
   final double amount;
   final DateTime date;
   final String description;
@@ -56,8 +57,14 @@ class FinanceModel {
       amount: (json['amount'] as num).toDouble(),
       date: DateTime.parse(json['date'] as String),
       description: json['description'] as String? ?? '',
-      recordedBy: json['recorded_by'] as String? ?? json['recordedBy'] as String? ?? 'Bendahara',
-      receiptNumber: json['receipt_number'] as String? ?? json['receiptNumber'] as String? ?? '',
+      recordedBy:
+          json['recorded_by'] as String? ??
+          json['recordedBy'] as String? ??
+          'Bendahara',
+      receiptNumber:
+          json['receipt_number'] as String? ??
+          json['receiptNumber'] as String? ??
+          '',
     );
   }
 

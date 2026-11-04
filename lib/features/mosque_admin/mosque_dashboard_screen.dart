@@ -26,7 +26,11 @@ class MosqueDashboardScreen extends StatelessWidget {
     final totalExpense = appState.getMosqueExpense(mosque.id);
 
     final upcomingActivities = activities
-        .where((a) => a.status == ActivityStatus.terencana || a.status == ActivityStatus.berlangsung)
+        .where(
+          (a) =>
+              a.status == ActivityStatus.terencana ||
+              a.status == ActivityStatus.berlangsung,
+        )
         .toList();
 
     return SingleChildScrollView(
@@ -60,7 +64,11 @@ class MosqueDashboardScreen extends StatelessWidget {
                     color: Colors.white.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.mosque, color: Colors.white, size: 36),
+                  child: const Icon(
+                    Icons.mosque,
+                    color: Colors.white,
+                    size: 36,
+                  ),
                 ),
                 const SizedBox(width: 18),
                 Expanded(
@@ -70,20 +78,30 @@ class MosqueDashboardScreen extends StatelessWidget {
                       Row(
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.accent,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
                               mosque.type,
-                              style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 8),
                           Text(
                             'Takmir: ${mosque.takmirLeader}',
-                            style: const TextStyle(color: Colors.white70, fontSize: 11),
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 11,
+                            ),
                           ),
                         ],
                       ),
@@ -100,7 +118,10 @@ class MosqueDashboardScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         '${mosque.address}, ${mosque.city}',
-                        style: const TextStyle(color: Color(0xFFE2E8F0), fontSize: 12),
+                        style: const TextStyle(
+                          color: Color(0xFFE2E8F0),
+                          fontSize: 12,
+                        ),
                       ),
                     ],
                   ),
@@ -108,8 +129,15 @@ class MosqueDashboardScreen extends StatelessWidget {
                 // Tombol aksi cepat
                 OutlinedButton.icon(
                   onPressed: () => appState.setNavIndex(1), // Profil Masjid
-                  icon: const Icon(Icons.edit_outlined, size: 16, color: Colors.white),
-                  label: const Text('Edit Profil', style: TextStyle(color: Colors.white)),
+                  icon: const Icon(
+                    Icons.edit_outlined,
+                    size: 16,
+                    color: Colors.white,
+                  ),
+                  label: const Text(
+                    'Edit Profil',
+                    style: TextStyle(color: Colors.white),
+                  ),
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: Colors.white60),
                   ),
@@ -185,7 +213,10 @@ class MosqueDashboardScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       flex: 5,
-                      child: _buildUpcomingActivitiesCard(context, upcomingActivities),
+                      child: _buildUpcomingActivitiesCard(
+                        context,
+                        upcomingActivities,
+                      ),
                     ),
                     const SizedBox(width: 20),
                     Expanded(
@@ -221,14 +252,20 @@ class MosqueDashboardScreen extends StatelessWidget {
                 ? const Center(
                     child: Padding(
                       padding: EdgeInsets.all(16.0),
-                      child: Text('Belum ada pengumuman untuk masjid ini.', style: TextStyle(color: AppColors.textMuted)),
+                      child: Text(
+                        'Belum ada pengumuman untuk masjid ini.',
+                        style: TextStyle(color: AppColors.textMuted),
+                      ),
                     ),
                   )
                 : ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: announcements.length > 2 ? 2 : announcements.length,
-                    separatorBuilder: (context, index) => const Divider(height: 16, color: AppColors.border),
+                    itemCount: announcements.length > 2
+                        ? 2
+                        : announcements.length,
+                    separatorBuilder: (context, index) =>
+                        const Divider(height: 16, color: AppColors.border),
                     itemBuilder: (context, index) {
                       final ann = announcements[index];
                       return Row(
@@ -240,7 +277,11 @@ class MosqueDashboardScreen extends StatelessWidget {
                               color: AppColors.primaryContainer,
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Icon(Icons.campaign, color: AppColors.primary, size: 20),
+                            child: const Icon(
+                              Icons.campaign,
+                              color: AppColors.primary,
+                              size: 20,
+                            ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -251,33 +292,55 @@ class MosqueDashboardScreen extends StatelessWidget {
                                   children: [
                                     if (ann.isPinned) ...[
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                          vertical: 2,
+                                        ),
                                         margin: const EdgeInsets.only(right: 6),
                                         decoration: BoxDecoration(
                                           color: AppColors.warningLight,
-                                          borderRadius: BorderRadius.circular(4),
+                                          borderRadius: BorderRadius.circular(
+                                            4,
+                                          ),
                                         ),
-                                        child: const Text('PINNED', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.warning)),
+                                        child: const Text(
+                                          'PINNED',
+                                          style: TextStyle(
+                                            fontSize: 9,
+                                            fontWeight: FontWeight.bold,
+                                            color: AppColors.warning,
+                                          ),
+                                        ),
                                       ),
                                     ],
                                     Expanded(
                                       child: Text(
                                         ann.title,
-                                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppColors.textPrimary),
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 13,
+                                          color: AppColors.textPrimary,
+                                        ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                     Text(
                                       DateFormatter.formatShortDate(ann.date),
-                                      style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        color: AppColors.textMuted,
+                                      ),
                                     ),
                                   ],
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
                                   ann.content,
-                                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.textSecondary,
+                                  ),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -294,7 +357,10 @@ class MosqueDashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildUpcomingActivitiesCard(BuildContext context, List<ActivityModel> activities) {
+  Widget _buildUpcomingActivitiesCard(
+    BuildContext context,
+    List<ActivityModel> activities,
+  ) {
     return CustomCard(
       title: 'Agenda Kegiatan Mendatang',
       subtitle: 'Kajian rutin dan tabligh akbar terdekat',
@@ -307,17 +373,26 @@ class MosqueDashboardScreen extends StatelessWidget {
       child: activities.isEmpty
           ? const Padding(
               padding: EdgeInsets.all(24.0),
-              child: Center(child: Text('Belum ada agenda kegiatan terdekat.', style: TextStyle(color: AppColors.textMuted))),
+              child: Center(
+                child: Text(
+                  'Belum ada agenda kegiatan terdekat.',
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
+              ),
             )
           : ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: activities.length > 3 ? 3 : activities.length,
-              separatorBuilder: (context, index) => const Divider(height: 1, color: AppColors.border),
+              separatorBuilder: (context, index) =>
+                  const Divider(height: 1, color: AppColors.border),
               itemBuilder: (context, index) {
                 final act = activities[index];
                 return ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
                   leading: Container(
                     width: 44,
                     height: 44,
@@ -331,36 +406,56 @@ class MosqueDashboardScreen extends StatelessWidget {
                       children: [
                         Text(
                           '${act.date.day}',
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.primary),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: AppColors.primary,
+                          ),
                         ),
                         Text(
                           DateFormatter.formatShortDate(act.date).split(' ')[1],
-                          style: const TextStyle(fontSize: 9, color: AppColors.textSecondary),
+                          style: const TextStyle(
+                            fontSize: 9,
+                            color: AppColors.textSecondary,
+                          ),
                         ),
                       ],
                     ),
                   ),
                   title: Text(
                     act.title,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   subtitle: Text(
                     '${act.time} • ${act.speaker}',
-                    style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textSecondary,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   trailing: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.primaryContainer,
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
                       act.category,
-                      style: const TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.w600),
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 );
@@ -369,7 +464,10 @@ class MosqueDashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRecentTransactionsCard(BuildContext context, List<FinanceModel> finances) {
+  Widget _buildRecentTransactionsCard(
+    BuildContext context,
+    List<FinanceModel> finances,
+  ) {
     return CustomCard(
       title: 'Transaksi Kas Terbaru',
       subtitle: 'Arus kas masuk dan keluar terakhir',
@@ -382,22 +480,33 @@ class MosqueDashboardScreen extends StatelessWidget {
       child: finances.isEmpty
           ? const Padding(
               padding: EdgeInsets.all(24.0),
-              child: Center(child: Text('Belum ada transaksi kas tercatat.', style: TextStyle(color: AppColors.textMuted))),
+              child: Center(
+                child: Text(
+                  'Belum ada transaksi kas tercatat.',
+                  style: TextStyle(color: AppColors.textMuted),
+                ),
+              ),
             )
           : ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: finances.length > 3 ? 3 : finances.length,
-              separatorBuilder: (context, index) => const Divider(height: 1, color: AppColors.border),
+              separatorBuilder: (context, index) =>
+                  const Divider(height: 1, color: AppColors.border),
               itemBuilder: (context, index) {
                 final fin = finances[index];
                 final isIncome = fin.type == FinanceType.income;
 
                 return ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 6,
+                  ),
                   leading: CircleAvatar(
                     radius: 16,
-                    backgroundColor: isIncome ? AppColors.successLight : AppColors.dangerLight,
+                    backgroundColor: isIncome
+                        ? AppColors.successLight
+                        : AppColors.dangerLight,
                     child: Icon(
                       isIncome ? Icons.arrow_downward : Icons.arrow_upward,
                       color: isIncome ? AppColors.success : AppColors.danger,
@@ -406,13 +515,19 @@ class MosqueDashboardScreen extends StatelessWidget {
                   ),
                   title: Text(
                     fin.category,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   subtitle: Text(
                     '${DateFormatter.formatShortDate(fin.date)} • ${fin.receiptNumber}',
-                    style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textMuted,
+                    ),
                   ),
                   trailing: Text(
                     '${isIncome ? "+" : "-"} ${CurrencyFormatter.formatRupiah(fin.amount)}',

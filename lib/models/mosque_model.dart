@@ -47,14 +47,23 @@ class MosqueModel {
       address: json['address'] as String? ?? '',
       city: json['city'] as String? ?? '',
       province: json['province'] as String? ?? '',
-      postalCode: json['postal_code'] as String? ?? json['postalCode'] as String? ?? '',
+      postalCode:
+          json['postal_code'] as String? ?? json['postalCode'] as String? ?? '',
       phone: json['phone'] as String? ?? '',
       email: json['email'] as String? ?? '',
       website: json['website'] as String? ?? '',
-      foundedYear: json['founded_year'] as int? ?? json['foundedYear'] as int? ?? 2000,
-      takmirLeader: json['takmir_leader'] as String? ?? json['takmirLeader'] as String? ?? '',
-      bankAccount: json['bank_account'] as String? ?? json['bankAccount'] as String? ?? '',
-      bankName: json['bank_name'] as String? ?? json['bankName'] as String? ?? 'BSI',
+      foundedYear:
+          json['founded_year'] as int? ?? json['foundedYear'] as int? ?? 2000,
+      takmirLeader:
+          json['takmir_leader'] as String? ??
+          json['takmirLeader'] as String? ??
+          '',
+      bankAccount:
+          json['bank_account'] as String? ??
+          json['bankAccount'] as String? ??
+          '',
+      bankName:
+          json['bank_name'] as String? ?? json['bankName'] as String? ?? 'BSI',
       description: json['description'] as String? ?? '',
       isActive: json['is_active'] as bool? ?? json['isActive'] as bool? ?? true,
       createdAt: json['created_at'] != null

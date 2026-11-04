@@ -65,7 +65,9 @@ class DataTableWrapper extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minWidth: 700),
                 child: DataTable(
-                  headingRowColor: WidgetStateProperty.all(AppColors.surfaceMuted),
+                  headingRowColor: WidgetStateProperty.all(
+                    AppColors.surfaceMuted,
+                  ),
                   dataRowMinHeight: 48,
                   dataRowMaxHeight: 56,
                   columnSpacing: 20,
@@ -102,7 +104,10 @@ class DataTableWrapper extends StatelessWidget {
                         splashRadius: 18,
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.primaryContainer,
                           borderRadius: BorderRadius.circular(4),

@@ -18,7 +18,8 @@ class ActivityFormDialog extends StatefulWidget {
     return showDialog<ActivityModel>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => ActivityFormDialog(activity: activity, mosqueId: mosqueId),
+      builder: (context) =>
+          ActivityFormDialog(activity: activity, mosqueId: mosqueId),
     );
   }
 
@@ -34,7 +35,7 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
   late TextEditingController _timeController;
   late TextEditingController _locationController;
   late TextEditingController _descController;
-  
+
   DateTime _selectedDate = DateTime.now().add(const Duration(days: 2));
   String _selectedCategory = 'Kajian Rutin';
   String _selectedAudience = 'Umum';
@@ -65,8 +66,12 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
     final a = widget.activity;
     _titleController = TextEditingController(text: a?.title ?? '');
     _speakerController = TextEditingController(text: a?.speaker ?? '');
-    _timeController = TextEditingController(text: a?.time ?? '18:30 - 20:00 WIB');
-    _locationController = TextEditingController(text: a?.location ?? 'Ruang Utama Masjid');
+    _timeController = TextEditingController(
+      text: a?.time ?? '18:30 - 20:00 WIB',
+    );
+    _locationController = TextEditingController(
+      text: a?.location ?? 'Ruang Utama Masjid',
+    );
     _descController = TextEditingController(text: a?.description ?? '');
 
     if (a != null) {
@@ -116,7 +121,9 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
     if (_formKey.currentState?.validate() ?? false) {
       final isEdit = widget.activity != null;
       final result = ActivityModel(
-        id: isEdit ? widget.activity!.id : 'act_${DateTime.now().millisecondsSinceEpoch}',
+        id: isEdit
+            ? widget.activity!.id
+            : 'act_${DateTime.now().millisecondsSinceEpoch}',
         mosqueId: widget.mosqueId,
         title: _titleController.text.trim(),
         category: _selectedCategory,
@@ -193,10 +200,15 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
                           prefixIcon: Icon(Icons.category_outlined, size: 20),
                         ),
                         items: _categoryOptions.map((c) {
-                          return DropdownMenuItem<String>(value: c, child: Text(c));
+                          return DropdownMenuItem<String>(
+                            value: c,
+                            child: Text(c),
+                          );
                         }).toList(),
                         onChanged: (val) {
-                          if (val != null) setState(() => _selectedCategory = val);
+                          if (val != null) {
+                            setState(() => _selectedCategory = val);
+                          }
                         },
                       ),
                     ),
@@ -209,10 +221,15 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
                           prefixIcon: Icon(Icons.group_outlined, size: 20),
                         ),
                         items: _audienceOptions.map((a) {
-                          return DropdownMenuItem<String>(value: a, child: Text(a));
+                          return DropdownMenuItem<String>(
+                            value: a,
+                            child: Text(a),
+                          );
                         }).toList(),
                         onChanged: (val) {
-                          if (val != null) setState(() => _selectedAudience = val);
+                          if (val != null) {
+                            setState(() => _selectedAudience = val);
+                          }
                         },
                       ),
                     ),
@@ -230,11 +247,17 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
                         child: InputDecorator(
                           decoration: const InputDecoration(
                             labelText: 'Tanggal Pelaksanaan *',
-                            prefixIcon: Icon(Icons.calendar_today_outlined, size: 20),
+                            prefixIcon: Icon(
+                              Icons.calendar_today_outlined,
+                              size: 20,
+                            ),
                           ),
                           child: Text(
                             DateFormatter.formatFullDate(_selectedDate),
-                            style: const TextStyle(fontSize: 13, color: AppColors.textPrimary),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: AppColors.textPrimary,
+                            ),
                           ),
                         ),
                       ),
@@ -248,7 +271,9 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
                           hintText: '18:30 - 20:00 WIB',
                           prefixIcon: Icon(Icons.access_time, size: 20),
                         ),
-                        validator: (val) => val == null || val.isEmpty ? 'Waktu wajib diisi' : null,
+                        validator: (val) => val == null || val.isEmpty
+                            ? 'Waktu wajib diisi'
+                            : null,
                       ),
                     ),
                   ],
@@ -264,9 +289,14 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
                         decoration: const InputDecoration(
                           labelText: 'Penceramah / Narasumber *',
                           hintText: 'Ust. Fulan, Lc., M.A.',
-                          prefixIcon: Icon(Icons.record_voice_over_outlined, size: 20),
+                          prefixIcon: Icon(
+                            Icons.record_voice_over_outlined,
+                            size: 20,
+                          ),
                         ),
-                        validator: (val) => val == null || val.isEmpty ? 'Narasumber wajib diisi' : null,
+                        validator: (val) => val == null || val.isEmpty
+                            ? 'Narasumber wajib diisi'
+                            : null,
                       ),
                     ),
                     const SizedBox(width: 14),
@@ -278,7 +308,9 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
                           hintText: 'Ruang Utama Masjid',
                           prefixIcon: Icon(Icons.place_outlined, size: 20),
                         ),
-                        validator: (val) => val == null || val.isEmpty ? 'Lokasi wajib diisi' : null,
+                        validator: (val) => val == null || val.isEmpty
+                            ? 'Lokasi wajib diisi'
+                            : null,
                       ),
                     ),
                   ],
@@ -302,14 +334,19 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
                           );
                         }).toList(),
                         onChanged: (val) {
-                          if (val != null) setState(() => _selectedStatus = val);
+                          if (val != null) {
+                            setState(() => _selectedStatus = val);
+                          }
                         },
                       ),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.surfaceMuted,
                           borderRadius: BorderRadius.circular(8),
@@ -318,11 +355,15 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text('Tampil di Portal Publik', style: TextStyle(fontSize: 12)),
+                            const Text(
+                              'Tampil di Portal Publik',
+                              style: TextStyle(fontSize: 12),
+                            ),
                             Switch(
                               value: _isPublic,
                               activeThumbColor: AppColors.primary,
-                              onChanged: (val) => setState(() => _isPublic = val),
+                              onChanged: (val) =>
+                                  setState(() => _isPublic = val),
                             ),
                           ],
                         ),
@@ -338,7 +379,8 @@ class _ActivityFormDialogState extends State<ActivityFormDialog> {
                   maxLines: 2,
                   decoration: const InputDecoration(
                     labelText: 'Deskripsi & Catatan Kegiatan',
-                    hintText: 'Materi kajian, kitab yang dibahas, fasilitas konsumsi, dll.',
+                    hintText:
+                        'Materi kajian, kitab yang dibahas, fasilitas konsumsi, dll.',
                   ),
                 ),
               ],

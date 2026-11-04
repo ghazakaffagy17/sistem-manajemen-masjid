@@ -77,10 +77,7 @@ class CustomCard extends StatelessWidget {
             ),
             const Divider(height: 1, color: AppColors.border),
           ],
-          Padding(
-            padding: padding,
-            child: child,
-          ),
+          Padding(padding: padding, child: child),
         ],
       ),
     );
