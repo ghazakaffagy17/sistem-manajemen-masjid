@@ -1,0 +1,434 @@
+{
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "id": "cf8d5edc9f271df9460e3bafb5e93be7",
+        "groups": [],
+        "checks": [
+            {
+              "name": "status 200",
+              "path": "::1. GET Daftar Masjid (Publik)::status 200",
+              "id": "62c31c5de2569c6295b7f824dc851599",
+              "passes": 1145,
+              "fails": 0
+            },
+            {
+              "passes": 1145,
+              "fails": 0,
+              "name": "data array",
+              "path": "::1. GET Daftar Masjid (Publik)::data array",
+              "id": "db4e2047f40f66dd2eae444923d552c5"
+            }
+          ],
+        "name": "1. GET Daftar Masjid (Publik)",
+        "path": "::1. GET Daftar Masjid (Publik)"
+      },
+      {
+        "name": "2. GET Profil & Konten Masjid (Publik)",
+        "path": "::2. GET Profil & Konten Masjid (Publik)",
+        "id": "b08e661f46245e931a3ce0f65f7b4af3",
+        "groups": [],
+        "checks": [
+            {
+              "path": "::2. GET Profil & Konten Masjid (Publik)::profil masjid OK",
+              "id": "efb7a81ab5659b78a66d4b598448159b",
+              "passes": 1145,
+              "fails": 0,
+              "name": "profil masjid OK"
+            },
+            {
+              "name": "kegiatan publik OK",
+              "path": "::2. GET Profil & Konten Masjid (Publik)::kegiatan publik OK",
+              "id": "ea491bdce8df6e7a6da3cd39b436659d",
+              "passes": 1145,
+              "fails": 0
+            },
+            {
+              "name": "pengumuman publik OK",
+              "path": "::2. GET Profil & Konten Masjid (Publik)::pengumuman publik OK",
+              "id": "74b852f6543cc7882b269a704e024a34",
+              "passes": 1145,
+              "fails": 0
+            },
+            {
+              "name": "jadwal imam publik OK",
+              "path": "::2. GET Profil & Konten Masjid (Publik)::jadwal imam publik OK",
+              "id": "2dae34f87997c37bce0d56e46f74901c",
+              "passes": 1145,
+              "fails": 0
+            },
+            {
+              "name": "jadwal kajian publik OK",
+              "path": "::2. GET Profil & Konten Masjid (Publik)::jadwal kajian publik OK",
+              "id": "97df8946a1d5f045a52fb8b2aeb2a229",
+              "passes": 1145,
+              "fails": 0
+            }
+          ]
+      },
+      {
+        "groups": [],
+        "checks": [
+            {
+              "name": "notifikasi OK",
+              "path": "::3. Jemaah — Feed & Notifikasi (Autentikasi)::notifikasi OK",
+              "id": "2e5063f192264bcda852243963aef767",
+              "passes": 1145,
+              "fails": 0
+            },
+            {
+              "name": "my-mosques OK",
+              "path": "::3. Jemaah — Feed & Notifikasi (Autentikasi)::my-mosques OK",
+              "id": "b5335084d06b2ff355db6b308d17c59d",
+              "passes": 1145,
+              "fails": 0
+            },
+            {
+              "name": "feed OK",
+              "path": "::3. Jemaah — Feed & Notifikasi (Autentikasi)::feed OK",
+              "id": "9411db6032744b4121b11f831975f64e",
+              "passes": 1145,
+              "fails": 0
+            }
+          ],
+        "name": "3. Jemaah — Feed & Notifikasi (Autentikasi)",
+        "path": "::3. Jemaah — Feed & Notifikasi (Autentikasi)",
+        "id": "ac281585b2e0dd66b987b1d27433b114"
+      },
+      {
+        "name": "4. Admin Masjid — Dashboard & Keuangan (Autentikasi)",
+        "path": "::4. Admin Masjid — Dashboard & Keuangan (Autentikasi)",
+        "id": "e06ab0fb0f9ce6053a29410b8001d6a5",
+        "groups": [],
+        "checks": [
+            {
+              "name": "dashboard masjid OK",
+              "path": "::4. Admin Masjid — Dashboard & Keuangan (Autentikasi)::dashboard masjid OK",
+              "id": "c4545bd3250d702127ee29587d085217",
+              "passes": 1145,
+              "fails": 0
+            },
+            {
+              "name": "ringkasan keuangan OK",
+              "path": "::4. Admin Masjid — Dashboard & Keuangan (Autentikasi)::ringkasan keuangan OK",
+              "id": "2094d512385bafa1ab19ce23d582c70e",
+              "passes": 1145,
+              "fails": 0
+            },
+            {
+              "name": "daftar kegiatan admin OK",
+              "path": "::4. Admin Masjid — Dashboard & Keuangan (Autentikasi)::daftar kegiatan admin OK",
+              "id": "3847fda12eed921a0be21ef5b1941dad",
+              "passes": 1145,
+              "fails": 0
+            },
+            {
+              "name": "daftar pengumuman admin OK",
+              "path": "::4. Admin Masjid — Dashboard & Keuangan (Autentikasi)::daftar pengumuman admin OK",
+              "id": "ccae625fa02c6c5967fe767d011a8eee",
+              "passes": 1145,
+              "fails": 0
+            }
+          ]
+      },
+      {
+        "groups": [],
+        "checks": [
+            {
+              "name": "login status 200",
+              "path": "::5. Auth — Login Simulasi (1/10 iterasi)::login status 200",
+              "id": "a9b87498436beaa4643ae7e021bb20d4",
+              "passes": 115,
+              "fails": 0
+            },
+            {
+              "name": "token diterima",
+              "path": "::5. Auth — Login Simulasi (1/10 iterasi)::token diterima",
+              "id": "c998cabfd7886d8568f513a6a6301e1b",
+              "passes": 115,
+              "fails": 0
+            }
+          ],
+        "name": "5. Auth — Login Simulasi (1/10 iterasi)",
+        "path": "::5. Auth — Login Simulasi (1/10 iterasi)",
+        "id": "e2a1fded0c9b56e75d52c268070ccbee"
+      }
+    ],
+    "checks": []
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 182761.48
+  },
+  "metrics": {
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.011,
+        "med": 0.026,
+        "max": 40.219,
+        "p(90)": 0.079,
+        "p(95)": 0.108,
+        "avg": 0.04632240218622983
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.001073385322935413,
+        "min": 0,
+        "med": 0,
+        "max": 0.828,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "mosque_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 155.93677030567707,
+        "min": 0.433,
+        "med": 3.2794999999999996,
+        "max": 2721.844,
+        "p(90)": 436.9875000000001,
+        "p(95)": 857.1123999999998
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 50,
+        "value": 1,
+        "min": 1
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 4037.942,
+        "p(90)": 138.1706000000001,
+        "p(95)": 360.5916999999999,
+        "avg": 61.726097780444,
+        "min": 0.381,
+        "med": 4.393
+      }
+    },
+    "error_rate": {
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 13855
+      },
+      "thresholds": {
+        "rate<0.05": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "iterations": {
+      "contains": "default",
+      "values": {
+        "count": 1145,
+        "rate": 6.264996321982072
+      },
+      "type": "counter"
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 138.21080000000006,
+        "p(95)": 360.62979999999993,
+        "avg": 61.78729680730493,
+        "min": 0.402,
+        "med": 4.454,
+        "max": 4038.038
+      },
+      "thresholds": {
+        "p(95)<2000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "max": 0,
+        "p(90)": 0
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 0.021,
+        "p(95)": 0.031,
+        "avg": 0.01487662467506338,
+        "min": 0.001,
+        "med": 0.007,
+        "max": 10.703
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 4822793,
+        "rate": 26388.454503651425
+      }
+    },
+    "http_req_blocked": {
+      "values": {
+        "max": 4.623,
+        "p(90)": 0.006,
+        "p(95)": 0.009,
+        "avg": 0.005530027327868019,
+        "min": 0,
+        "med": 0.002
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 29214107,
+        "rate": 159848.27327946786
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "contains": "time",
+      "values": {
+        "p(90)": 138.21080000000006,
+        "p(95)": 360.62979999999993,
+        "avg": 61.78729680730493,
+        "min": 0.402,
+        "med": 4.454,
+        "max": 4038.038
+      },
+      "type": "trend"
+    },
+    "auth_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 1226.6882136752135,
+        "min": 451.043,
+        "med": 765.011,
+        "max": 4038.038,
+        "p(90)": 2735.9794,
+        "p(95)": 3780.9112
+      }
+    },
+    "feed_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 14.082459388646274,
+        "min": 1.529,
+        "med": 6.868,
+        "max": 471.178,
+        "p(90)": 21.7302,
+        "p(95)": 25.36179999999998
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 9189.044125,
+        "p(90)": 4666.0419666,
+        "p(95)": 5268.967625599999,
+        "avg": 3413.6169681187785,
+        "min": 2620.20225,
+        "med": 3099.808625
+      }
+    },
+    "http_req_failed": {
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 15003
+      },
+      "thresholds": {
+        "rate<0.05": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 15003,
+        "rate": 82.09060246174413
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 50,
+        "value": 50,
+        "min": 50
+      }
+    },
+    "checks": {
+      "values": {
+        "rate": 1,
+        "passes": 16260,
+        "fails": 0
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "group_duration": {
+      "values": {
+        "med": 15.332625,
+        "max": 4038.350917,
+        "p(90)": 467.63370019999996,
+        "p(95)": 874.056266999999,
+        "avg": 162.02495776838447,
+        "min": 0.001916
+      },
+      "type": "trend",
+      "contains": "time"
+    }
+  },
+  "setup_data": {
+    "jemaahToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InNlZWQtdXNlci1qZW1hYWgtZmFyaGFuLTAwMDUiLCJuYW1lIjoiRmFyaGFuIFJhbWFkaGFuIiwiZW1haWwiOiJqZW1hYWhAbWFzamlkaHViLmlkIiwicm9sZSI6IkpFTUFBSCIsIm1vc3F1ZV9pZCI6InNlZWQtbW9zcXVlLWFsZmFsYWgtMDAwMSIsImlhdCI6MTc5Mzg3NjkzMCwiZXhwIjoxNzk0NDgxNzMwfQ.xmnG7mzM6QEfZ1KjBqGNj4uoa7UbxTJQUE3Af-8ZN7s",
+    "adminMosqueId": "seed-mosque-alfalah-0001",
+    "adminToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InNlZWQtdXNlci1hZG1pbi1hbGZhbGFoLTAyIiwibmFtZSI6IlVzdC4gSC4gQmFtYmFuZyBTdWxpc3R5byIsImVtYWlsIjoidGFrbWlyLmFsZmFsYWhAZ21haWwuY29tIiwicm9sZSI6IkFETUlOX01BU0pJRCIsIm1vc3F1ZV9pZCI6InNlZWQtbW9zcXVlLWFsZmFsYWgtMDAwMSIsImlhdCI6MTc5Mzg3NjkzMSwiZXhwIjoxNzk0NDgxNzMxfQ.NFBjxmtPP2fChLCj_mJrAUxcU4hM1KJv5QLCHLkvwNY"
+  }
+}
