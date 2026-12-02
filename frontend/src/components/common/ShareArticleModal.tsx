@@ -172,7 +172,7 @@ export const ShareArticleModal: React.FC<ShareArticleModalProps> = ({
               {article.title}
             </div>
             <div className="mt-2 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-2">
-              <Link2 className="h-3.5 w-3.5 shrink-0 text-[#0F6B48]" aria-hidden="true" />
+              <Link2 className="h-3.5 w-3.5 shrink-0 text-[#0B5137]" aria-hidden="true" />
               <span className="truncate font-mono text-[11px] text-[#475569]">
                 {permanentUrl}
               </span>
@@ -183,7 +183,7 @@ export const ShareArticleModal: React.FC<ShareArticleModalProps> = ({
             <button
               type="button"
               onClick={() => void handleCopyLink()}
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0F6B48] px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[#0b5035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F6B48]"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0B5137] px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[#073B28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5137]"
             >
               {copyStatus === 'copied' ? (
                 <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -194,7 +194,7 @@ export const ShareArticleModal: React.FC<ShareArticleModalProps> = ({
                 {copyStatus === 'copied' ? 'Link Artikel Tersalin' : 'Salin Link Artikel'}
               </span>
             </button>
-            <div role="status" className="min-h-4 text-center text-xs font-semibold text-[#0F6B48]">
+            <div role="status" className="min-h-4 text-center text-xs font-semibold text-[#0B5137]">
               {liveMessage}
             </div>
           </div>

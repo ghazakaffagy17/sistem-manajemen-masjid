@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { QrCode, Upload } from 'lucide-react';
 import { BankSelectorField } from '@/components/common/BankSelectorField';
+import { MosqueLocationPicker } from '@/components/common/MosqueLocationPicker';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Switch } from '@/components/ui/Switch';
@@ -85,6 +86,12 @@ export const MosqueFormFields: React.FC<MosqueFormFieldsProps> = ({
           error={errors.city}
         />
         <Input
+          label="Kecamatan"
+          value={form.district ?? ''}
+          onChange={(e) => onChange('district', e.target.value)}
+          error={errors.district}
+        />
+        <Input
           label="Provinsi *"
           value={form.province}
           onChange={(e) => onChange('province', e.target.value)}
@@ -97,6 +104,23 @@ export const MosqueFormFields: React.FC<MosqueFormFieldsProps> = ({
           onChange={(e) => onChange('postal_code', e.target.value)}
           error={errors.postal_code}
         />
+        <div className="sm:col-span-2">
+          <MosqueLocationPicker
+            googleMapsUrl={form.google_maps_url ?? ''}
+            latitude={form.latitude ?? null}
+            longitude={form.longitude ?? null}
+            timezone={form.timezone ?? null}
+            cityHint={form.city}
+            provinceHint={form.province}
+            mosqueLabel={form.name || 'Masjid'}
+            onChange={(next) => {
+              onChange('google_maps_url', next.google_maps_url);
+              onChange('latitude', next.latitude);
+              onChange('longitude', next.longitude);
+              onChange('timezone', next.timezone);
+            }}
+          />
+        </div>
         <Select
           label="Tipe Masjid"
           value={form.type}
@@ -163,10 +187,10 @@ export const MosqueFormFields: React.FC<MosqueFormFieldsProps> = ({
       <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold text-[#172033]">
-            <QrCode className="h-4 w-4 text-[#0F6B48]" />
+            <QrCode className="h-4 w-4 text-[#0B5137]" />
             Barcode QRIS Donasi Masjid
           </div>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#0F6B48]/30 bg-white px-3 py-1.5 text-xs font-bold text-[#0F6B48] hover:bg-[#E8F4ED]">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#0B5137]/30 bg-white px-3 py-1.5 text-xs font-bold text-[#0B5137] hover:bg-[#E8F4ED]">
             <Upload className="h-3.5 w-3.5" />
             Unggah Gambar QRIS
             <input

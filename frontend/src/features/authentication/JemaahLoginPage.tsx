@@ -15,7 +15,7 @@ export const JemaahLoginPage: React.FC = () => {
         <div className="space-y-2">
           <p>
             Belum memiliki akun Jamaah/Publik IMARUNA?{' '}
-            <Link to="/register/jamaah" className="font-bold text-[#0F6B48] hover:underline">
+            <Link to="/register/jamaah" className="font-bold text-[#0B5137] hover:underline">
               Daftar sebagai Jamaah/Publik
             </Link>
           </p>

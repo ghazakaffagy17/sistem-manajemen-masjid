@@ -100,13 +100,17 @@ describe('Komponen UI & Kepatuhan Web Modern', () => {
     expect(screen.getByText('QRIS Donasi — Masjid Uji')).toBeInTheDocument();
   });
 
-  it('resolveBankInfo memetakan 5 bank pembayaran dan BankSelectorField memungkinkan pemilihan bank via logo', () => {
-    expect(SUPPORTED_BANKS).toHaveLength(5);
+  it('resolveBankInfo memetakan metode pembayaran populer (Bank Jatim, DANA, GoPay, BCA, BSI, dll.) dan BankSelectorField memungkinkan pemilihan via logo', () => {
+    expect(SUPPORTED_BANKS).toHaveLength(16);
     expect(resolveBankInfo('BNI')?.logoUrl).toBe('/images/banks/bni.png');
     expect(resolveBankInfo('Bank Mandiri')?.logoUrl).toBe('/images/banks/mandiri.png');
     expect(resolveBankInfo('CIMB Niaga')?.logoUrl).toBe('/images/banks/cimb-niaga.png');
     expect(resolveBankInfo('Bank BRI')?.logoUrl).toBe('/images/banks/bri.png');
     expect(resolveBankInfo('BSI')?.logoUrl).toBe('/images/banks/bsi.png');
+    expect(resolveBankInfo('Bank Jatim')?.logoUrl).toBe('/images/banks/bank-jatim.jpg');
+    expect(resolveBankInfo('DANA')?.logoUrl).toBe('/images/banks/dana.png');
+    expect(resolveBankInfo('GoPay')?.logoUrl).toBe('/images/banks/gopay.png');
+    expect(resolveBankInfo('BCA')?.logoUrl).toBe('/images/banks/bca.svg');
 
     const handleChange = vi.fn();
     render(

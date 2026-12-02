@@ -43,7 +43,7 @@ export const RequestList: React.FC<RequestListProps> = ({
         className: 'min-w-[190px]',
         render: (r) => (
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0F6B48]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0B5137]">
               <Building2 className="h-4 w-4" />
             </div>
             <div className="min-w-0">

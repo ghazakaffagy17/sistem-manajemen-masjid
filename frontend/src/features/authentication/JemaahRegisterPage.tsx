@@ -89,7 +89,7 @@ export const JemaahRegisterPage: React.FC = () => {
             className="imaruna-reveal flex items-center gap-3"
             style={{ animationDelay: '0.3s' }}
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0F6B48]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0B5137]">
               <UserPlus className="h-6 w-6" />
             </div>
             <div>
@@ -196,7 +196,7 @@ export const JemaahRegisterPage: React.FC = () => {
             style={{ animationDelay: '0.7s' }}
           >
             Sudah punya akun Jamaah/Publik?{' '}
-            <Link to="/login/jamaah" className="font-bold text-[#0F6B48] hover:underline">
+            <Link to="/login/jamaah" className="font-bold text-[#0B5137] hover:underline">
               Masuk di sini
             </Link>
           </div>

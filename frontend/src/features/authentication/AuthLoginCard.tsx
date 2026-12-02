@@ -208,7 +208,7 @@ export const AuthLoginCard: React.FC<AuthLoginCardProps> = ({
             className="imaruna-reveal flex items-center gap-3"
             style={{ animationDelay: '0.3s' }}
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0F6B48]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0B5137]">
               {icon}
             </div>
             <div>
@@ -282,7 +282,7 @@ export const AuthLoginCard: React.FC<AuthLoginCardProps> = ({
                   <button
                     type="button"
                     onClick={openResetModal}
-                    className="text-xs font-bold text-[#0F6B48] hover:underline"
+                    className="text-xs font-bold text-[#0B5137] hover:underline"
                   >
                     Lupa Kata Sandi?
                   </button>
@@ -344,7 +344,7 @@ export const AuthLoginCard: React.FC<AuthLoginCardProps> = ({
               noValidate
               className="space-y-4"
             >
-              <div className="flex items-start gap-3 rounded-xl border border-[#0F6B48]/20 bg-[#E8F4ED] p-3.5 text-xs text-[#0B5137]">
+              <div className="flex items-start gap-3 rounded-xl border border-[#0B5137]/20 bg-[#E8F4ED] p-3.5 text-xs text-[#0B5137]">
                 <KeyRound className="mt-0.5 h-4 w-4 shrink-0" />
                 <p className="leading-relaxed">
                   Masukkan alamat email yang telah Anda daftarkan sebagai{' '}
@@ -379,7 +379,7 @@ export const AuthLoginCard: React.FC<AuthLoginCardProps> = ({
               noValidate
               className="space-y-4"
             >
-              <div className="rounded-xl border border-[#0F6B48]/25 bg-[#E8F4ED] p-3.5 text-xs text-[#0B5137]">
+              <div className="rounded-xl border border-[#0B5137]/25 bg-[#E8F4ED] p-3.5 text-xs text-[#0B5137]">
                 <div className="flex items-center gap-2 font-bold">
                   <MailCheck className="h-4 w-4 shrink-0" />
                   <span>Email Terdaftar Terkonfirmasi ({resetData?.masked_email})</span>
@@ -389,7 +389,7 @@ export const AuthLoginCard: React.FC<AuthLoginCardProps> = ({
                   {resetData?.expires_in_minutes ?? 15} menit ke depan.
                 </p>
                 {resetData?.verification_code_preview && (
-                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#0F6B48]/20 bg-white px-3 py-2">
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#0B5137]/20 bg-white px-3 py-2">
                     <div>
                       <span className="block text-[10px] font-semibold uppercase tracking-wide text-[#64748B]">
                         Kode Verifikasi Email (Preview sebelum SMTP aktif)
@@ -470,7 +470,7 @@ export const AuthLoginCard: React.FC<AuthLoginCardProps> = ({
                     setResetStep('request');
                     setResetError(null);
                   }}
-                  className="text-xs font-bold text-[#0F6B48] hover:underline"
+                  className="text-xs font-bold text-[#0B5137] hover:underline"
                 >
                   Kirim Ulang Kode / Ganti Email
                 </button>

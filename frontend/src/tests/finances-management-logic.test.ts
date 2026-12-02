@@ -4,7 +4,9 @@ import {
   computeFinanceStats,
   filterFinanceByPeriod,
   filterFinanceRecords,
+  filterInfaqSedekahRecords,
   getFinancePeriodLabel,
+  isAutoRecordedFinance,
   paginateFinanceRecords,
   parseFinanceTab,
 } from '@/app/masjid/finances/_components/formatters';
@@ -72,11 +74,31 @@ const sampleRecords: FinanceRecord[] = [
 ];
 
 describe('finances formatters pure logic', () => {
-  it('parses tab query parameter respecting inventory module availability', () => {
+  it('parses tab query parameter respecting infaq and inventory module availability', () => {
+    expect(parseFinanceTab('infaq', true)).toBe('infaq');
+    expect(parseFinanceTab('infaq', false)).toBe('infaq');
     expect(parseFinanceTab('inventory', true)).toBe('inventory');
     expect(parseFinanceTab('inventory', false)).toBe('cash');
     expect(parseFinanceTab('cash', true)).toBe('cash');
     expect(parseFinanceTab(null, true)).toBe('cash');
+  });
+
+  it('filters infaq/sedekah records and detects auto-recorded QRIS/transfer entries', () => {
+    const autoSample: FinanceRecord = {
+      id: 'f-auto',
+      mosque_id: 'm-1',
+      type: 'income',
+      category: 'Sedekah Subuh',
+      amount: 100000,
+      date: '2026-11-29',
+      description: '[Otomatis via Bank Jatim] Sedekah subuh',
+      recorded_by: 'Otomatis (Bank Jatim)',
+      receipt_number: 'AUTO-INF-202611-12345',
+    };
+    const combined = [...sampleRecords, autoSample];
+    expect(filterInfaqSedekahRecords(combined).every((r) => r.type === 'income')).toBe(true);
+    expect(isAutoRecordedFinance(autoSample)).toBe(true);
+    expect(isAutoRecordedFinance(sampleRecords[0])).toBe(false);
   });
 
   it('filters records accurately across all period modes', () => {

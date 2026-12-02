@@ -3,7 +3,12 @@ import { mapActivity } from '@/services/endpoints/activityService';
 import { mapAnnouncement } from '@/services/endpoints/announcementService';
 import { mapMosque } from '@/services/endpoints/mosqueService';
 import { mapLoginHistory } from '@/services/endpoints/userService';
-import type { ApiEnvelope, MosqueDashboardStats, PlatformDashboardStats } from '@/types';
+import type {
+  ApiEnvelope,
+  MosqueDashboardStats,
+  PlatformDashboardStats,
+  PlatformPerformanceReport,
+} from '@/types';
 import { toNumber } from '@/utils/formatters';
 
 export const dashboardService = {
@@ -56,6 +61,24 @@ export const dashboardService = {
       total_study_sessions: toNumber(stats.total_study_sessions, 0),
       upcoming_activities: (d.upcoming_activities ?? []).map(mapActivity),
       recent_announcements: (d.recent_announcements ?? []).map(mapAnnouncement),
+    };
+  },
+
+  async getPlatformPerformance(): Promise<PlatformPerformanceReport> {
+    const res = await axiosClient.get<ApiEnvelope<PlatformPerformanceReport>>(
+      '/dashboard/platform/performance',
+    );
+    return res.data.data;
+  },
+
+  async pingHealth(): Promise<{ status: string; rttMs: number; uptimeSeconds: number }> {
+    const start = performance.now();
+    const res = await axiosClient.get<{ status?: string; uptime_seconds?: number }>('/health');
+    const rttMs = Number(Math.max(0, performance.now() - start).toFixed(1));
+    return {
+      status: res.data?.status || 'OK',
+      rttMs,
+      uptimeSeconds: Number(res.data?.uptime_seconds || 0),
     };
   },
 };

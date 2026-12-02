@@ -6,6 +6,7 @@ const config = require('../../config');
 const { query } = require('../../database/db');
 const { successResponse, errorResponse } = require('../../utils/response');
 const { sendOtpEmail } = require('../../services/email.service');
+const { resolveIndonesiaTimezone } = require('../../utils/indonesia-locations');
 
 const MOSQUE_ALIASES = {
   'msq_01': 'seed-mosque-alfalah-0001',
@@ -279,8 +280,9 @@ async function register(req, res) {
 async function registerMosque(req, res) {
   try {
     const {
-      mosque_name, mosque_type, address, city, province,
+      mosque_name, mosque_type, address, city, district, province,
       postal_code, contact_phone, contact_email,
+      google_maps_url, latitude, longitude, timezone,
       admin_name, admin_email, admin_password, admin_phone,
     } = req.body;
 
@@ -304,21 +306,39 @@ async function registerMosque(req, res) {
     const requestId = uuidv4();
     const passwordHash = await bcrypt.hash(admin_password, config.bcrypt.rounds);
 
+    const parsedLat =
+      latitude !== undefined && latitude !== null && latitude !== '' ? Number(latitude) : null;
+    const parsedLng =
+      longitude !== undefined && longitude !== null && longitude !== '' ? Number(longitude) : null;
+    const hasCoords = Number.isFinite(parsedLat) && Number.isFinite(parsedLng);
+    const resolvedTz = resolveIndonesiaTimezone({
+      latitude: hasCoords ? parsedLat : null,
+      longitude: hasCoords ? parsedLng : null,
+      province: province.trim(),
+      explicitTimezone: timezone || null,
+    });
+
     await query(
       `INSERT INTO mosque_registration_requests
-       (id, mosque_name, mosque_type, address, city, province, postal_code, contact_phone, contact_email,
+       (id, mosque_name, mosque_type, address, city, district, province, postal_code, contact_phone, contact_email,
+        google_maps_url, latitude, longitude, timezone,
         admin_name, admin_phone, admin_email, admin_password_hash, status)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')`,
       [
         requestId,
         mosque_name.trim(),
         mosque_type || 'Masjid Umum',
         address.trim(),
         city.trim(),
+        district ? district.trim() : null,
         province.trim(),
         postal_code ? postal_code.trim() : null,
         contact_phone ? contact_phone.trim() : null,
         contact_email ? contact_email.trim().toLowerCase() : null,
+        google_maps_url ? google_maps_url.trim() : null,
+        hasCoords ? Number(parsedLat.toFixed(7)) : null,
+        hasCoords ? Number(parsedLng.toFixed(7)) : null,
+        resolvedTz.iana,
         admin_name.trim(),
         admin_phone ? admin_phone.trim() : null,
         cleanAdminEmail,
@@ -331,6 +351,10 @@ async function registerMosque(req, res) {
       mosque_name: mosque_name.trim(),
       admin_name: admin_name.trim(),
       admin_email: cleanAdminEmail,
+      latitude: hasCoords ? Number(parsedLat.toFixed(7)) : null,
+      longitude: hasCoords ? Number(parsedLng.toFixed(7)) : null,
+      timezone: resolvedTz.iana,
+      timezone_code: resolvedTz.code,
       status: 'PENDING',
     }, `Pendaftaran masjid "${mosque_name}" berhasil diajukan dan sedang menunggu persetujuan Admin Platform. Setelah disetujui, akun Admin Masjid dapat langsung login.`, 201);
 

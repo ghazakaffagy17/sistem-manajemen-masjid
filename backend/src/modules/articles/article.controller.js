@@ -42,8 +42,24 @@ async function generateUniqueSlug(title, excludeArticleId = null) {
 async function ensureArticleSlugReady() {
   if (!slugReadyPromise) {
     slugReadyPromise = (async () => {
-      await query('ALTER TABLE mosque_articles ADD COLUMN IF NOT EXISTS slug VARCHAR(280) NULL AFTER title');
-      await query('CREATE UNIQUE INDEX IF NOT EXISTS idx_ma_slug ON mosque_articles (slug)');
+      const [colRows] = await query(
+        `SELECT 1 FROM information_schema.COLUMNS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'mosque_articles' AND COLUMN_NAME = 'slug'
+         LIMIT 1`
+      );
+      if (colRows.length === 0) {
+        await query('ALTER TABLE mosque_articles ADD COLUMN slug VARCHAR(280) NULL AFTER title');
+      }
+
+      const [idxRows] = await query(
+        `SELECT 1 FROM information_schema.STATISTICS
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'mosque_articles' AND INDEX_NAME = 'idx_ma_slug'
+         LIMIT 1`
+      );
+      if (idxRows.length === 0) {
+        await query('CREATE UNIQUE INDEX idx_ma_slug ON mosque_articles (slug)');
+      }
+
       const [missingRows] = await query(
         "SELECT id, title FROM mosque_articles WHERE slug IS NULL OR slug = '' ORDER BY created_at ASC"
       );

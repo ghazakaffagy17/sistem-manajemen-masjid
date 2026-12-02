@@ -7,6 +7,7 @@ import {
   Building2,
   CalendarClock,
   CalendarDays,
+  HeartHandshake,
   Mail,
   MapPin,
   Megaphone,
@@ -14,7 +15,6 @@ import {
   Pin,
   Radio,
   Search,
-  Sparkles,
   User,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/common/BrandLogo';
@@ -23,6 +23,8 @@ import { DataTableWrapper, type DataTableColumn } from '@/components/common/Data
 import { EmptyStateView } from '@/components/common/EmptyStateView';
 import { QrisDisplayWidget } from '@/components/common/QrisDisplayWidget';
 import { StatusBadge, getStatusTone } from '@/components/common/StatusBadge';
+import { ZakatPaymentContent, ZakatPaymentModal } from '@/components/common/ZakatPaymentModal';
+import { MosquePrayerScheduleCard } from '@/features/prayer-times/MosquePrayerScheduleCard';
 import { publicService } from '@/services/endpoints/publicService';
 import type { Activity, Announcement, Mosque, PrayerSchedule } from '@/types';
 import {
@@ -33,13 +35,14 @@ import {
   resolveActivityStatusByTime,
 } from '@/utils/formatters';
 
-type PublicTab = 'profil' | 'jadwal' | 'kegiatan' | 'pengumuman';
+type PublicTab = 'profil' | 'zakat' | 'jadwal' | 'kegiatan' | 'pengumuman';
 
 export const PublicPortalPage: React.FC = () => {
   const [selectedMosqueId, setSelectedMosqueId] = useState<string>('');
   const [mosqueSearch, setMosqueSearch] = useState('');
   const [activeTab, setActiveTab] = useState<PublicTab>('profil');
   const [prayerFilter, setPrayerFilter] = useState<string>('all');
+  const [zakatModalOpen, setZakatModalOpen] = useState(false);
 
   const { data: mosques = [], isLoading: loadingMosques } = useQuery({
     queryKey: ['public-mosques'],
@@ -239,7 +242,8 @@ export const PublicPortalPage: React.FC = () => {
   ];
 
   const tabs: Array<{ id: PublicTab; label: string; icon: React.ReactNode }> = [
-    { id: 'profil', label: 'Profil Masjid & QRIS', icon: <Building2 className="h-4 w-4" /> },
+    { id: 'profil', label: 'Profil Masjid & QRIS Infaq', icon: <Building2 className="h-4 w-4" /> },
+    { id: 'zakat', label: 'Zakat & Wakaf', icon: <HeartHandshake className="h-4 w-4" /> },
     { id: 'jadwal', label: 'Jadwal Imam & Muazin', icon: <CalendarClock className="h-4 w-4" /> },
     { id: 'kegiatan', label: 'Agenda Kegiatan & Kajian', icon: <CalendarDays className="h-4 w-4" /> },
     { id: 'pengumuman', label: 'Pengumuman Publik', icon: <Megaphone className="h-4 w-4" /> },
@@ -259,7 +263,7 @@ export const PublicPortalPage: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               to="/login/jamaah"
-              className="rounded-lg border border-[#0F6B48]/25 bg-[#E8F4ED] px-3.5 py-2 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
+              className="rounded-lg border border-[#0B5137]/25 bg-[#E8F4ED] px-3.5 py-2 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
             >
               Masuk KTA Jamaah/Publik
             </Link>
@@ -303,14 +307,14 @@ export const PublicPortalPage: React.FC = () => {
                   value={mosqueSearch}
                   onChange={(e) => setMosqueSearch(e.target.value)}
                   placeholder="Cari nama masjid / kota..."
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm focus:border-[#0F6B48] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm focus:border-[#0B5137] focus:bg-white focus:outline-none"
                 />
               </div>
               <select
                 value={effectiveId}
                 onChange={(e) => setSelectedMosqueId(e.target.value)}
                 aria-label="Pilih masjid yang ditampilkan"
-                className="min-w-[260px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#172033] focus:border-[#0F6B48] focus:outline-none"
+                className="min-w-[260px] rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#172033] focus:border-[#0B5137] focus:outline-none"
               >
                 {filteredMosques.length === 0 ? (
                   <option value="">Tidak ada masjid ditemukan</option>
@@ -336,7 +340,7 @@ export const PublicPortalPage: React.FC = () => {
         ) : (
           <>
             {/* Banner Header Masjid Aktif */}
-            <section className="w-full rounded-2xl bg-gradient-to-r from-[#0B5137] via-[#0F6B48] to-[#168354] p-6 text-white shadow-sm">
+            <section className="w-full rounded-2xl bg-gradient-to-r from-[#052B1E] via-[#0B5137] to-[#0E5E40] p-6 text-white shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-extrabold">{mosque.name}</h2>
@@ -353,7 +357,15 @@ export const PublicPortalPage: React.FC = () => {
                     )}
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setZakatModalOpen(true)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-[#0B5137] shadow-sm transition hover:bg-emerald-50"
+                  >
+                    <HeartHandshake className="h-4 w-4 text-[#0B5137]" />
+                    Zakat &amp; Wakaf (QRIS)
+                  </button>
                   <div className="rounded-xl bg-white/10 px-4 py-2.5 text-center backdrop-blur-xs">
                     <div className="text-lg font-extrabold">{activities.length}</div>
                     <div className="text-[11px] text-emerald-100">Kegiatan &amp; Kajian</div>
@@ -361,6 +373,9 @@ export const PublicPortalPage: React.FC = () => {
                 </div>
               </div>
             </section>
+
+            {/* Jadwal Waktu Salat Lokasi Masjid Terdaftar */}
+            <MosquePrayerScheduleCard mosque={mosque} />
 
             {/* Notifikasi Otomatis Terjadwal Kajian Rutin untuk Jamaah & Tamu Portal */}
             {activeRoutineKajian && (
@@ -377,7 +392,7 @@ export const PublicPortalPage: React.FC = () => {
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-xs ${
                         activeRoutineKajian.status === 'berlangsung'
                           ? 'bg-red-600 animate-pulse'
-                          : 'bg-[#0F6B48]'
+                          : 'bg-[#0B5137]'
                       }`}
                     >
                       {activeRoutineKajian.status === 'berlangsung' ? (
@@ -392,15 +407,15 @@ export const PublicPortalPage: React.FC = () => {
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide ${
                             activeRoutineKajian.status === 'berlangsung'
                               ? 'bg-red-600 text-white'
-                              : 'bg-emerald-600 text-white'
+                              : 'bg-[#0B5137] text-white'
                           }`}
                         >
                           {activeRoutineKajian.status === 'berlangsung'
-                            ? '🔴 Sedang Berlangsung Sekarang'
-                            : '🔔 Pengumuman Terjadwal: Kajian Rutin'}
+                            ? 'Sedang Berlangsung Sekarang'
+                            : 'Pengumuman Terjadwal: Kajian Rutin'}
                         </span>
                         <span className="inline-flex items-center gap-1 text-[11px] font-bold opacity-80">
-                          <Sparkles className="h-3 w-3" />
+                          <CalendarClock className="h-3 w-3" />
                           Live Otomatis
                         </span>
                       </div>
@@ -423,7 +438,7 @@ export const PublicPortalPage: React.FC = () => {
                       className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition shadow-xs ${
                         activeRoutineKajian.status === 'berlangsung'
                           ? 'bg-red-600 text-white hover:bg-red-700'
-                          : 'bg-[#0F6B48] text-white hover:bg-[#0b5035]'
+                          : 'bg-[#0B5137] text-white hover:bg-[#073B28]'
                       }`}
                     >
                       Lihat Agenda Kajian
@@ -442,7 +457,7 @@ export const PublicPortalPage: React.FC = () => {
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-xs font-bold whitespace-nowrap transition sm:text-sm ${
                     activeTab === tab.id
-                      ? 'bg-[#0F6B48] text-white shadow-xs'
+                      ? 'bg-[#0B5137] text-white shadow-xs'
                       : 'text-[#64748B] hover:bg-slate-50 hover:text-[#172033]'
                   }`}
                 >
@@ -464,21 +479,21 @@ export const PublicPortalPage: React.FC = () => {
                   </p>
                   <div className="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 text-sm sm:grid-cols-2">
                     <div className="flex items-start gap-2.5">
-                      <User className="mt-0.5 h-4 w-4 text-[#0F6B48]" />
+                      <User className="mt-0.5 h-4 w-4 text-[#0B5137]" />
                       <div>
                         <div className="text-xs text-[#64748B]">Ketua Takmir</div>
                         <div className="font-semibold">{mosque.takmir_leader || '-'}</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-2.5">
-                      <Phone className="mt-0.5 h-4 w-4 text-[#0F6B48]" />
+                      <Phone className="mt-0.5 h-4 w-4 text-[#0B5137]" />
                       <div>
                         <div className="text-xs text-[#64748B]">Telepon</div>
                         <div className="font-semibold">{mosque.phone || '-'}</div>
                       </div>
                     </div>
                     <div className="flex items-start gap-2.5 sm:col-span-2">
-                      <Mail className="mt-0.5 h-4 w-4 text-[#0F6B48]" />
+                      <Mail className="mt-0.5 h-4 w-4 text-[#0B5137]" />
                       <div>
                         <div className="text-xs text-[#64748B]">Email Resmi</div>
                         <div className="font-semibold break-all">{mosque.email || '-'}</div>
@@ -489,13 +504,41 @@ export const PublicPortalPage: React.FC = () => {
 
                 <div className="lg:col-span-6">
                   <QrisDisplayWidget
+                    mosqueId={mosque.id}
                     mosqueName={mosque.name}
                     qrisImage={mosque.qris_image}
                     bankName={mosque.bank_name}
                     bankAccount={mosque.bank_account}
+                    onOpenZakatModal={() => setZakatModalOpen(true)}
                   />
                 </div>
               </div>
+            )}
+
+            {/* Tab Zakat & Wakaf (QRIS Zakat Terpisah + Konfirmasi WA Masjid) */}
+            {activeTab === 'zakat' && (
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0B5137]">
+                      <HeartHandshake className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="text-base font-extrabold text-[#172033]">
+                        Zakat &amp; Wakaf — {mosque.name}
+                      </h3>
+                      <p className="text-xs text-[#64748B]">
+                        Salurkan Zakat Fitrah, Zakat Mal, Fidyah, atau Wakaf melalui QRIS khusus Zakat masjid yang bersangkutan.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <ZakatPaymentContent
+                  mosque={mosque}
+                  onOpenPopupModal={() => setZakatModalOpen(true)}
+                />
+              </section>
             )}
 
             {/* Tab 2: Jadwal Imam & Muazin */}
@@ -510,7 +553,7 @@ export const PublicPortalPage: React.FC = () => {
                       onClick={() => setPrayerFilter(pt)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                         prayerFilter === pt
-                          ? 'bg-[#0F6B48] text-white'
+                          ? 'bg-[#0B5137] text-white'
                           : 'bg-slate-100 text-[#64748B] hover:bg-slate-200'
                       }`}
                     >
@@ -559,7 +602,7 @@ export const PublicPortalPage: React.FC = () => {
                       <article
                         key={item.id}
                         className={`w-full rounded-xl border bg-white p-5 shadow-xs ${
-                          item.is_pinned ? 'border-[#0F6B48]/40 ring-1 ring-[#0F6B48]/15' : 'border-slate-200'
+                          item.is_pinned ? 'border-[#0B5137]/40 ring-1 ring-[#0B5137]/15' : 'border-slate-200'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -593,6 +636,12 @@ export const PublicPortalPage: React.FC = () => {
           </>
         )}
       </main>
+
+      <ZakatPaymentModal
+        open={zakatModalOpen}
+        mosque={mosque ?? null}
+        onClose={() => setZakatModalOpen(false)}
+      />
     </div>
   );
 };

@@ -6,6 +6,9 @@ const ctrl = require('./dashboard.controller');
 router.get('/platform',
   authenticate, authorize('ADMIN_PLATFORM'), ctrl.getPlatformDashboard);
 
+router.get('/platform/performance',
+  authenticate, authorize('ADMIN_PLATFORM'), ctrl.getPlatformPerformance);
+
 router.get('/mosque/:mosqueId',
   authenticate, authorize('ADMIN_MASJID', 'ADMIN_PLATFORM'), tenantIsolation, ctrl.getMosqueDashboard);
 

@@ -10,11 +10,11 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-[#0F6B48] text-white hover:bg-[#168354] focus-visible:ring-[#0F6B48] border border-transparent shadow-sm',
+    'bg-[#0B5137] text-white hover:bg-[#073B28] focus-visible:ring-[#0B5137] border border-transparent shadow-sm',
   secondary:
-    'bg-[#E8F4ED] text-[#0B5137] hover:bg-[#d7ecdf] focus-visible:ring-[#0F6B48] border border-[#0F6B48]/20',
+    'bg-[#E8F4ED] text-[#0B5137] hover:bg-[#d7ecdf] focus-visible:ring-[#0B5137] border border-[#0B5137]/20',
   outline:
-    'bg-white text-[#172033] hover:bg-slate-50 border border-slate-200 focus-visible:ring-[#0F6B48]',
+    'bg-white text-[#172033] hover:bg-slate-50 border border-slate-200 focus-visible:ring-[#0B5137]',
   ghost:
     'bg-transparent text-[#64748B] hover:text-[#172033] hover:bg-slate-100 border border-transparent focus-visible:ring-slate-400',
   danger:

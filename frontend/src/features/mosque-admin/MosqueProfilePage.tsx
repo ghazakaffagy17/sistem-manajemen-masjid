@@ -1,17 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  Building2,
-  CheckCircle2,
-  QrCode,
-  Save,
-  Sparkles,
-  Trash2,
-  Upload,
-} from 'lucide-react';
-import { BankSelectorField } from '@/components/common/BankSelectorField';
-import { ModalDialog } from '@/components/common/ModalDialog';
-import { QrisDisplayWidget } from '@/components/common/QrisDisplayWidget';
+import { Building2, HeartHandshake, Save, UserCheck, Wallet } from 'lucide-react';
+import { MosqueLocationPicker } from '@/components/common/MosqueLocationPicker';
+import { MosquePrayerScheduleCard } from '@/features/prayer-times/MosquePrayerScheduleCard';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -20,7 +12,6 @@ import { extractErrorMessage } from '@/services/api/axiosClient';
 import { mosqueService } from '@/services/endpoints/mosqueService';
 import { useAppStore } from '@/stores/useAppStore';
 import { useAuthStore } from '@/stores/useAuthStore';
-import { DEMO_QRIS_URL } from '@/utils/formatters';
 
 export const MosqueProfilePage: React.FC = () => {
   const user = useAuthStore((s) => s.user);
@@ -43,20 +34,17 @@ export const MosqueProfilePage: React.FC = () => {
   const [description, setDescription] = useState('');
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
+  const [district, setDistrict] = useState('');
   const [province, setProvince] = useState('');
   const [postalCode, setPostalCode] = useState('');
+  const [googleMapsUrl, setGoogleMapsUrl] = useState('');
+  const [latitude, setLatitude] = useState<number | null>(null);
+  const [longitude, setLongitude] = useState<number | null>(null);
+  const [timezone, setTimezone] = useState<string | null>(null);
   const [takmirLeader, setTakmirLeader] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
-  const [bankName, setBankName] = useState('');
-  const [bankAccount, setBankAccount] = useState('');
-  const [qrisImage, setQrisImage] = useState<string>('');
-
-  // Modal editor Barcode / QRIS
-  const [qrisModalOpen, setQrisModalOpen] = useState(false);
-  const [draftQris, setDraftQris] = useState('');
-  const [urlInput, setUrlInput] = useState('');
 
   useEffect(() => {
     if (!mosque) return;
@@ -64,15 +52,17 @@ export const MosqueProfilePage: React.FC = () => {
     setDescription(mosque.description);
     setAddress(mosque.address);
     setCity(mosque.city);
+    setDistrict(mosque.district ?? '');
     setProvince(mosque.province);
     setPostalCode(mosque.postal_code);
+    setGoogleMapsUrl(mosque.google_maps_url ?? '');
+    setLatitude(mosque.latitude ?? null);
+    setLongitude(mosque.longitude ?? null);
+    setTimezone(mosque.timezone ?? null);
     setTakmirLeader(mosque.takmir_leader);
     setPhone(mosque.phone);
     setEmail(mosque.email);
     setWebsite(mosque.website);
-    setBankName(mosque.bank_name);
-    setBankAccount(mosque.bank_account);
-    setQrisImage(mosque.qris_image ?? '');
   }, [mosque]);
 
   const updateMutation = useMutation({
@@ -82,15 +72,17 @@ export const MosqueProfilePage: React.FC = () => {
         description: description.trim(),
         address: address.trim(),
         city: city.trim(),
+        district: district.trim() || null,
         province: province.trim(),
         postal_code: postalCode.trim(),
+        google_maps_url: googleMapsUrl.trim() || null,
+        latitude,
+        longitude,
+        timezone,
         takmir_leader: takmirLeader.trim(),
         phone: phone.trim(),
         email: email.trim(),
         website: website.trim(),
-        bank_name: bankName.trim(),
-        bank_account: bankAccount.trim(),
-        qris_image: qrisImage.trim() || null,
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['mosque', mosqueId] });
@@ -98,40 +90,12 @@ export const MosqueProfilePage: React.FC = () => {
       queryClient.invalidateQueries({ queryKey: ['public-mosques'] });
       queryClient.invalidateQueries({ queryKey: ['public-mosque-detail', mosqueId] });
       queryClient.invalidateQueries({ queryKey: ['my-followed-mosques'] });
-      pushToast('Profil, Rekening Bank & QRIS masjid berhasil disimpan!', 'success');
+      pushToast('Profil & identitas resmi masjid berhasil disimpan!', 'success');
     },
     onError: (err) => {
       pushToast(extractErrorMessage(err, 'Gagal memperbarui profil masjid.'), 'error');
     },
   });
-
-  const openQrisModal = () => {
-    setDraftQris(qrisImage);
-    setUrlInput(qrisImage.startsWith('http') ? qrisImage : '');
-    setQrisModalOpen(true);
-  };
-
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      pushToast('Ukuran berkas gambar maksimal 5 MB.', 'error');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setDraftQris(reader.result);
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const applyDraftQris = () => {
-    setQrisImage(draftQris);
-    setQrisModalOpen(false);
-    pushToast('Barcode QRIS diperbarui. Klik "Simpan Perubahan" untuk menyimpan permanen.', 'info');
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -148,14 +112,14 @@ export const MosqueProfilePage: React.FC = () => {
 
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-6">
-      {/* Header Sticky Bar */}
+      {/* Header Bar */}
       <div className="flex w-full flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-extrabold text-[#172033]">
             Profil & Legalitas {mosque?.name ?? 'Masjid'}
           </h2>
           <p className="mt-0.5 text-sm text-[#64748B]">
-            Perbarui identitas resmi, alamat, kontak takmir, rekening infaq, dan barcode QRIS.
+            Perbarui identitas resmi, deskripsi, alamat fisik, serta kontak penanggung jawab takmir masjid.
           </p>
         </div>
         <Button type="submit" size="lg" isLoading={updateMutation.isPending}>
@@ -168,7 +132,7 @@ export const MosqueProfilePage: React.FC = () => {
       <Card
         title="Identitas Resmi Masjid"
         subtitle="Informasi dasar yang terdaftar pada platform IMARUNA"
-        action={<Building2 className="h-5 w-5 text-[#0F6B48]" />}
+        action={<Building2 className="h-5 w-5 text-[#0B5137]" />}
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="sm:col-span-3">
@@ -192,42 +156,84 @@ export const MosqueProfilePage: React.FC = () => {
       </Card>
 
       {/* Card 2: Alamat & Lokasi */}
-      <Card title="Alamat & Lokasi Fisik" subtitle="Informasi navigasi dan lokasi bagi jamaah">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="sm:col-span-3">
+      <Card title="Alamat & Lokasi Fisik" subtitle="Informasi navigasi, koordinat Google Maps, dan zona waktu masjid">
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+            <div className="sm:col-span-4">
+              <Input
+                label="Alamat Lengkap *"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                required
+              />
+            </div>
             <Input
-              label="Alamat Lengkap *"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
+              label="Kota / Kabupaten *"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
               required
             />
+            <Input
+              label="Kecamatan"
+              value={district}
+              onChange={(e) => setDistrict(e.target.value)}
+              placeholder="Contoh: Lowokwaru"
+            />
+            <Input
+              label="Provinsi *"
+              value={province}
+              onChange={(e) => setProvince(e.target.value)}
+              required
+            />
+            <Input
+              label="Kode Pos (Opsional)"
+              value={postalCode}
+              onChange={(e) => setPostalCode(e.target.value)}
+            />
           </div>
-          <Input
-            label="Kota / Kabupaten *"
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-            required
-          />
-          <Input
-            label="Provinsi *"
-            value={province}
-            onChange={(e) => setProvince(e.target.value)}
-            required
-          />
-          <Input
-            label="Kode Pos (Opsional)"
-            value={postalCode}
-            onChange={(e) => setPostalCode(e.target.value)}
+
+          <MosqueLocationPicker
+            googleMapsUrl={googleMapsUrl}
+            latitude={latitude}
+            longitude={longitude}
+            timezone={timezone}
+            cityHint={city}
+            provinceHint={province}
+            mosqueLabel={name.trim() || mosque?.name || 'Lokasi Masjid'}
+            onChange={(next) => {
+              setGoogleMapsUrl(next.google_maps_url);
+              setLatitude(next.latitude);
+              setLongitude(next.longitude);
+              setTimezone(next.timezone);
+            }}
           />
         </div>
       </Card>
 
-      {/* Card 3: Takmir & Rekening Infaq */}
+      {mosque && (
+        <MosquePrayerScheduleCard
+          mosque={{
+            ...mosque,
+            name: name.trim() || mosque.name,
+            city: city.trim() || mosque.city,
+            district: district.trim() || mosque.district,
+            province: province.trim() || mosque.province,
+            google_maps_url: googleMapsUrl.trim() || mosque.google_maps_url,
+            latitude,
+            longitude,
+            timezone,
+          }}
+          compact
+        />
+      )}
+
+      {/* Card 3: Kontak & Pengurus Takmir */}
       <Card
-        title="Takmir & Rekening Infaq / Sedekah"
-        subtitle="Penanggung jawab operasional dan kanal donasi transfer bank"
+        title="Kontak & Pengurus Takmir Masjid"
+        subtitle="Informasi ketua takmir serta kontak resmi masjid untuk portal publik"
+        action={<UserCheck className="h-5 w-5 text-[#0B5137]" />}
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Input
             label="Ketua Takmir / Pengurus Inti *"
             value={takmirLeader}
@@ -235,164 +241,43 @@ export const MosqueProfilePage: React.FC = () => {
             required
           />
           <Input
-            label="Telepon / WhatsApp Takmir"
+            label="Telepon / WhatsApp Resmi Masjid"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
+            placeholder="Contoh: 081188821818"
+            hint="Digunakan sebagai nomor kontak masjid serta konfirmasi pembayaran zakat."
           />
-          <div className="sm:col-span-2">
-            <Input
-              label="Email Resmi"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-          <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-4">
-            <BankSelectorField
-              value={bankName}
-              onChange={setBankName}
-              label="Pilih Bank Pembayaran (BNI, Mandiri, CIMB Niaga, BRI, BSI)"
-            />
-            <Input
-              label="Nomor Rekening Kas / Infaq"
-              value={bankAccount}
-              onChange={(e) => setBankAccount(e.target.value)}
-              placeholder="Contoh: 7001234567"
-              hint="Nomor rekening dan logo bank terpilih akan otomatis ditampilkan di Portal Publik & Portal Jamaah."
-            />
-          </div>
+          <Input
+            label="Email Resmi"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
         </div>
       </Card>
 
-      {/* Card 4: Barcode QRIS Donasi */}
-      <Card
-        title="Barcode / QRIS Infaq & Sedekah Masjid"
-        subtitle="Unggah gambar QRIS masjid agar jamaah dan tamu publik dapat memindai donasi langsung"
-        action={
-          <div className="flex flex-wrap gap-2">
-            {qrisImage && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setQrisImage('')}
-                className="text-red-600 hover:bg-red-50"
-              >
-                <Trash2 className="h-3.5 w-3.5" /> Hapus Barcode
-              </Button>
-            )}
-            <Button variant="secondary" size="sm" onClick={openQrisModal}>
-              <QrCode className="h-3.5 w-3.5" />
-              {qrisImage ? 'Ubah Barcode QRIS' : 'Unggah Barcode QRIS'}
-            </Button>
-          </div>
-        }
-      >
-        <QrisDisplayWidget
-          mosqueName={name || mosque?.name || 'Masjid'}
-          qrisImage={qrisImage}
-          bankName={bankName}
-          bankAccount={bankAccount}
-        />
-      </Card>
-
-      {/* Dialog Upload / Kelola Barcode QRIS */}
-      <ModalDialog
-        open={qrisModalOpen}
-        onClose={() => setQrisModalOpen(false)}
-        title="Unggah / Atur Barcode QRIS Donasi"
-        subtitle="Pilih berkas PNG/JPG dari perangkat Anda, masukkan URL gambar, atau gunakan contoh preset."
-        size="md"
-        footer={
-          <>
-            <Button variant="outline" onClick={() => setQrisModalOpen(false)}>
-              Batal
-            </Button>
-            <Button onClick={applyDraftQris}>
-              <CheckCircle2 className="h-4 w-4" />
-              Terapkan ke Profil
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-5">
-          <div className="rounded-xl border border-dashed border-[#0F6B48]/40 bg-[#E8F4ED]/50 p-5 text-center">
-            <QrCode className="mx-auto mb-2 h-8 w-8 text-[#0F6B48]" />
-            <p className="text-xs font-semibold text-[#172033]">
-              Unggah gambar barcode QRIS resmi masjid (PNG / JPG / WebP)
-            </p>
-            <label className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0F6B48] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#168354]">
-              <Upload className="h-4 w-4" />
-              Pilih File dari Komputer / HP
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleFileUpload}
-                className="hidden"
-              />
-            </label>
-          </div>
-
-          <div className="flex items-end gap-2">
-            <Input
-              label="Atau Masukkan URL Gambar Barcode QRIS"
-              value={urlInput}
-              onChange={(e) => setUrlInput(e.target.value)}
-              placeholder="https://domain.com/qris.png"
-            />
-            <Button
-              variant="secondary"
-              onClick={() => {
-                if (urlInput.trim()) {
-                  setDraftQris(urlInput.trim());
-                }
-              }}
-            >
-              Terapkan URL
-            </Button>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setUrlInput(DEMO_QRIS_URL);
-                setDraftQris(DEMO_QRIS_URL);
-              }}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F6B48] hover:underline"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              Gunakan Contoh Barcode QRIS Standar (Demo)
-            </button>
-
-            {draftQris && (
-              <button
-                type="button"
-                onClick={() => {
-                  setDraftQris('');
-                  setUrlInput('');
-                }}
-                className="text-xs font-semibold text-red-600 hover:underline"
-              >
-                Kosongkan Pratinjau
-              </button>
-            )}
-          </div>
-
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-            <div className="mb-3 text-xs font-bold text-[#64748B]">Pratinjau Barcode / QRIS</div>
-            {draftQris ? (
-              <img
-                src={draftQris}
-                alt="Pratinjau QRIS"
-                className="mx-auto h-44 w-44 rounded-xl border border-slate-200 bg-white object-contain p-2"
-              />
-            ) : (
-              <p className="py-6 text-xs text-slate-400">Belum ada gambar barcode dipilih</p>
-            )}
-          </div>
+      {/* Informasi Pengelolaan Rekening & Barcode QRIS yang dipindahkan */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#0B5137]/20 bg-[#E8F4ED]/60 p-4 text-xs">
+        <div className="text-[#0B5137]">
+          <strong>Pengelolaan Rekening Bank, E-Wallet, dan Barcode QRIS</strong> kini terintegrasi di masing-masing modul operasional agar lebih terfokus.
         </div>
-      </ModalDialog>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/masjid/finances?tab=infaq"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B5137] px-3 py-1.5 font-bold text-white transition hover:bg-[#073B28]"
+          >
+            <Wallet className="h-3.5 w-3.5" />
+            Atur Rekening &amp; QRIS Infaq / Sedekah
+          </Link>
+          <Link
+            to="/masjid/zakat"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B5137]/30 bg-white px-3 py-1.5 font-bold text-[#0B5137] transition hover:bg-emerald-50"
+          >
+            <HeartHandshake className="h-3.5 w-3.5" />
+            Atur QRIS Zakat &amp; WA di Manajemen Zakat
+          </Link>
+        </div>
+      </div>
     </form>
   );
 };
-

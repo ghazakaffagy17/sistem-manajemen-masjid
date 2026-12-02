@@ -68,7 +68,7 @@ export const AccountSettingsPage: React.FC = () => {
         <Card
           title="Informasi Akun Pribadi"
           subtitle="Identitas login & kontak pengurus masjid"
-          action={<UserCog className="h-5 w-5 text-[#0F6B48]" />}
+          action={<UserCog className="h-5 w-5 text-[#0B5137]" />}
         >
           <form
             onSubmit={(e) => {
@@ -105,7 +105,7 @@ export const AccountSettingsPage: React.FC = () => {
         <Card
           title="Keamanan Kata Sandi"
           subtitle="Ubah kata sandi login Admin Masjid"
-          action={<KeyRound className="h-5 w-5 text-[#0F6B48]" />}
+          action={<KeyRound className="h-5 w-5 text-[#0B5137]" />}
         >
           <form
             onSubmit={(e) => {

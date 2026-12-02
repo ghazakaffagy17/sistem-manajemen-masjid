@@ -31,7 +31,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           aria-invalid={showError ? true : undefined}
           aria-describedby={showError ? errorId : undefined}
           className={cn(
-            'imaruna-field w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#172033] transition focus:border-[#0F6B48] focus:outline-none focus:ring-2 focus:ring-[#0F6B48]/20 disabled:bg-slate-50 disabled:text-slate-500',
+            'imaruna-field w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#172033] transition focus:border-[#0B5137] focus:outline-none focus:ring-2 focus:ring-[#0B5137]/20 disabled:bg-slate-50 disabled:text-slate-500',
             showError ? 'user-invalid-fallback border-red-500' : '',
             className,
           )}

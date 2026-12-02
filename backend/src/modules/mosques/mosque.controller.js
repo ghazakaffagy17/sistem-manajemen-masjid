@@ -1,6 +1,7 @@
 const { v4: uuidv4 } = require('uuid');
 const { query, transaction } = require('../../database/db');
 const { successResponse, errorResponse, paginatedResponse } = require('../../utils/response');
+const { resolveIndonesiaTimezone } = require('../../utils/indonesia-locations');
 
 const MOSQUE_ALIASES = {
   'msq_01': 'seed-mosque-alfalah-0001',
@@ -70,16 +71,35 @@ async function getMosqueById(req, res) {
 /** POST /api/mosques — Tambah masjid baru (Admin Platform) */
 async function createMosque(req, res) {
   try {
-    const { name, type, address, city, province, postal_code, phone, email,
-            website, founded_year, takmir_leader, bank_account, bank_name, qris_image, description } = req.body;
+    const {
+      name, type, address, city, district, province, postal_code, phone, email,
+      website, google_maps_url, latitude, longitude, timezone,
+      founded_year, takmir_leader, bank_account, bank_name, qris_image, zakat_qris_image, description,
+    } = req.body;
+
+    const parsedLat = latitude !== undefined && latitude !== null && latitude !== '' ? Number(latitude) : null;
+    const parsedLng = longitude !== undefined && longitude !== null && longitude !== '' ? Number(longitude) : null;
+    const hasCoords = Number.isFinite(parsedLat) && Number.isFinite(parsedLng);
+    const resolvedTz = resolveIndonesiaTimezone({
+      latitude: hasCoords ? parsedLat : null,
+      longitude: hasCoords ? parsedLng : null,
+      province,
+      explicitTimezone: timezone || null,
+    });
 
     const id = uuidv4();
     await query(
-      `INSERT INTO mosques (id,name,type,address,city,province,postal_code,phone,email,website,founded_year,takmir_leader,bank_account,bank_name,qris_image,description,is_active,is_verified)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,1)`,
-      [id, name, type || 'Masjid Umum', address, city, province,
-       postal_code || '', phone || '', email || '', website || '',
-       founded_year || new Date().getFullYear(), takmir_leader || '', bank_account || '', bank_name || 'BSI', qris_image || null, description || '']
+      `INSERT INTO mosques (id,name,type,address,city,district,province,postal_code,phone,email,website,google_maps_url,latitude,longitude,timezone,founded_year,takmir_leader,bank_account,bank_name,qris_image,zakat_qris_image,description,is_active,is_verified)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,1)`,
+      [
+        id, name, type || 'Masjid Umum', address, city, district || null, province,
+        postal_code || '', phone || '', email || '', website || '',
+        google_maps_url || null,
+        hasCoords ? Number(parsedLat.toFixed(7)) : null,
+        hasCoords ? Number(parsedLng.toFixed(7)) : null,
+        resolvedTz.iana,
+        founded_year || new Date().getFullYear(), takmir_leader || '', bank_account || '', bank_name || 'BSI', qris_image || null, zakat_qris_image || null, description || '',
+      ]
     );
 
     // Aktifkan modul inti secara otomatis
@@ -102,19 +122,64 @@ async function updateMosque(req, res) {
   try {
     let mosqueId = req.params.mosqueId;
     if (MOSQUE_ALIASES[mosqueId]) mosqueId = MOSQUE_ALIASES[mosqueId];
-    const fields = ['name','type','address','city','province','postal_code','phone','email',
-                    'website','founded_year','takmir_leader','bank_account','bank_name','qris_image','description','is_active','is_verified'];
+
+    const [existingRows] = await query('SELECT * FROM mosques WHERE id = ? AND deleted_at IS NULL', [mosqueId]);
+    if (!existingRows.length) return errorResponse(res, 'Masjid tidak ditemukan.', 404);
+    const current = existingRows[0];
+
+    const fields = [
+      'name', 'type', 'address', 'city', 'district', 'province', 'postal_code', 'phone', 'email',
+      'website', 'google_maps_url', 'latitude', 'longitude', 'timezone',
+      'founded_year', 'takmir_leader', 'bank_account', 'bank_name', 'qris_image', 'zakat_qris_image',
+      'description', 'is_active', 'is_verified',
+    ];
     const updates = [];
     const values = [];
 
     for (const field of fields) {
       if (req.body[field] !== undefined) {
+        let val = req.body[field];
+        if (field === 'latitude' || field === 'longitude') {
+          if (val === null || val === '') {
+            val = null;
+          } else {
+            const num = Number(val);
+            if (!Number.isFinite(num)) {
+              return errorResponse(res, `Nilai ${field} tidak valid.`, 400);
+            }
+            val = Number(num.toFixed(7));
+          }
+        }
         updates.push(`${field} = ?`);
-        values.push(req.body[field]);
+        values.push(val);
       }
     }
 
     if (!updates.length) return errorResponse(res, 'Tidak ada data yang diubah.', 400);
+
+    // Sinkronkan zona waktu otomatis jika koordinat atau provinsi berubah dan timezone tidak dipaksa khusus
+    const hasGeoChange =
+      req.body.latitude !== undefined ||
+      req.body.longitude !== undefined ||
+      req.body.province !== undefined;
+    if (hasGeoChange) {
+      const nextLat = req.body.latitude !== undefined ? req.body.latitude : current.latitude;
+      const nextLng = req.body.longitude !== undefined ? req.body.longitude : current.longitude;
+      const nextProvince = req.body.province !== undefined ? req.body.province : current.province;
+      const computedTz = resolveIndonesiaTimezone({
+        latitude: nextLat,
+        longitude: nextLng,
+        province: nextProvince,
+        explicitTimezone: req.body.timezone !== undefined ? req.body.timezone : current.timezone,
+      });
+      const tzIdx = updates.findIndex((u) => u.startsWith('timezone ='));
+      if (tzIdx >= 0) {
+        values[tzIdx] = computedTz.iana;
+      } else {
+        updates.push('timezone = ?');
+        values.push(computedTz.iana);
+      }
+    }
 
     values.push(mosqueId);
     await query(`UPDATE mosques SET ${updates.join(', ')} WHERE id = ? AND deleted_at IS NULL`, values);
@@ -174,6 +239,7 @@ async function getMosqueModules(req, res) {
       `SELECT sm.*, COALESCE(mmc.is_enabled, 0) AS is_enabled, mmc.updated_at, mmc.updated_by
        FROM system_modules sm
        LEFT JOIN mosque_module_configs mmc ON mmc.module_id = sm.id AND mmc.mosque_id = ?
+       WHERE sm.id != 'mod_study' AND sm.code != 'STUDY'
        ORDER BY sm.sort_order`,
       [mosqueId]
     );
@@ -208,8 +274,9 @@ async function updateMosqueModule(req, res) {
 async function getRegistrationRequests(req, res) {
   try {
     const [rows] = await query(
-      `SELECT id, mosque_name, mosque_type, address, city, province,
-              postal_code, contact_phone, contact_email, admin_name,
+      `SELECT id, mosque_name, mosque_type, address, city, district, province,
+              postal_code, contact_phone, contact_email, google_maps_url,
+              latitude, longitude, timezone, admin_name,
               admin_phone, admin_email, status, reviewed_by, reviewed_at,
               reject_reason, created_mosque_id, created_admin_id, created_at
        FROM mosque_registration_requests
@@ -252,20 +319,32 @@ async function approveRegistrationRequest(req, res) {
     const adminId = uuidv4();
 
     await transaction(async (conn) => {
+      const resolvedTz = resolveIndonesiaTimezone({
+        latitude: regRow.latitude,
+        longitude: regRow.longitude,
+        province: regRow.province,
+        explicitTimezone: regRow.timezone,
+      });
+
       // 1. Buat masjid aktif & terverifikasi
       await conn.execute(
-        `INSERT INTO mosques (id, name, type, address, city, province, postal_code, phone, email, takmir_leader, description, is_active, is_verified)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1)`,
+        `INSERT INTO mosques (id, name, type, address, city, district, province, postal_code, phone, email, google_maps_url, latitude, longitude, timezone, takmir_leader, description, is_active, is_verified)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1)`,
         [
           mosqueId,
           regRow.mosque_name.trim(),
           regRow.mosque_type || 'Masjid Umum',
           regRow.address.trim(),
           regRow.city.trim(),
+          regRow.district || null,
           regRow.province.trim(),
           regRow.postal_code || null,
           regRow.contact_phone || null,
           regRow.contact_email || null,
+          regRow.google_maps_url || null,
+          regRow.latitude !== null && regRow.latitude !== undefined ? regRow.latitude : null,
+          regRow.longitude !== null && regRow.longitude !== undefined ? regRow.longitude : null,
+          resolvedTz.iana,
           regRow.admin_name.trim(),
           `Masjid ${regRow.mosque_name} terdaftar melalui formulir pendaftaran dan telah diverifikasi oleh Admin Platform.`
         ]

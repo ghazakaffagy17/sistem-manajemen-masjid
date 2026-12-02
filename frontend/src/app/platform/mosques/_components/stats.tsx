@@ -56,7 +56,7 @@ export const Stats: React.FC<StatsProps> = ({
           onClick={() => onTabChange('mosques')}
           className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition ${
             activeTab === 'mosques'
-              ? 'bg-[#0F6B48] text-white shadow-xs'
+              ? 'bg-[#0B5137] text-white shadow-xs'
               : 'text-[#64748B] hover:bg-slate-50 hover:text-[#172033]'
           }`}
         >
@@ -78,7 +78,7 @@ export const Stats: React.FC<StatsProps> = ({
           onClick={() => onTabChange('requests')}
           className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition ${
             activeTab === 'requests'
-              ? 'bg-[#0F6B48] text-white shadow-xs'
+              ? 'bg-[#0B5137] text-white shadow-xs'
               : 'text-[#64748B] hover:bg-slate-50 hover:text-[#172033]'
           }`}
         >

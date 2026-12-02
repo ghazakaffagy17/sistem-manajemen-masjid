@@ -11,7 +11,7 @@ interface StatCardProps {
 }
 
 const toneClasses: Record<NonNullable<StatCardProps['tone']>, string> = {
-  green: 'bg-[#E8F4ED] text-[#0F6B48]',
+  green: 'bg-[#E8F4ED] text-[#0B5137]',
   amber: 'bg-amber-50 text-[#D97706]',
   blue: 'bg-sky-50 text-sky-700',
   slate: 'bg-slate-100 text-slate-700',

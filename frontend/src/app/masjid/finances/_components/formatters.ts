@@ -45,10 +45,23 @@ export function parseFinanceTab(
   rawTab: string | null | undefined,
   isInventoryEnabled: boolean,
 ): FinanceTab {
+  if (rawTab === 'infaq') {
+    return 'infaq';
+  }
   if (rawTab === 'inventory' && isInventoryEnabled) {
     return 'inventory';
   }
   return 'cash';
+}
+
+export function isAutoRecordedFinance(record: FinanceRecord): boolean {
+  const receipt = record.receipt_number.trim().toUpperCase();
+  const recorder = record.recorded_by.trim().toLowerCase();
+  return receipt.startsWith('AUTO-') || recorder.startsWith('otomatis');
+}
+
+export function filterInfaqSedekahRecords(records: FinanceRecord[]): FinanceRecord[] {
+  return records.filter((item) => item.type === 'income');
 }
 
 export function filterFinanceByPeriod(

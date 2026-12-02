@@ -29,7 +29,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
           value={roleFilter}
           onChange={(e) => onRoleFilterChange(e.target.value as UserRoleFilter)}
           aria-label="Filter peran pengguna"
-          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#172033] focus:border-[#0F6B48] focus:outline-none"
+          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#172033] focus:border-[#0B5137] focus:outline-none"
         >
           <option value="all">Semua Peran</option>
           <option value="ADMIN_PLATFORM">Admin Platform</option>

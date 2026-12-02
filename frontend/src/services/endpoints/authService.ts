@@ -19,10 +19,15 @@ export interface RegisterMosquePayload {
   mosque_type: string;
   address: string;
   city: string;
+  district?: string;
   province: string;
   postal_code?: string;
   contact_phone?: string;
   contact_email?: string;
+  google_maps_url?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  timezone?: string | null;
   admin_name: string;
   admin_email: string;
   admin_password: string;

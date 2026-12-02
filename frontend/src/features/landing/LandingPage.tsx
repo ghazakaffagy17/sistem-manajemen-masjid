@@ -15,6 +15,7 @@ import { StatusBadge } from '@/components/common/StatusBadge';
 import { AdminMasjidVisualPanel } from '@/features/landing/AdminMasjidVisualPanel';
 import { AnimatedWords } from '@/components/common/AnimatedWords';
 import { JamaahVisualPanel } from '@/features/landing/JamaahVisualPanel';
+import { LandingPrayerTimeSection } from '@/features/landing/LandingPrayerTimeSection';
 
 export const LandingPage: React.FC = () => {
   return (
@@ -29,16 +30,16 @@ export const LandingPage: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <Link
               to="/portal-publik"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#172033] shadow-xs transition hover:border-[#0F6B48] hover:bg-[#E8F4ED] hover:text-[#0B5137]"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#172033] shadow-xs transition hover:border-[#0B5137] hover:bg-[#E8F4ED] hover:text-[#0B5137]"
             >
-              <Compass className="h-4 w-4 text-[#0F6B48]" />
+              <Compass className="h-4 w-4 text-[#0B5137]" />
               <span>Portal Tamu</span>
             </Link>
             <Link
               to="/login/platform"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#172033] shadow-xs transition hover:border-[#0F6B48] hover:bg-[#E8F4ED] hover:text-[#0B5137]"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-[#172033] shadow-xs transition hover:border-[#0B5137] hover:bg-[#E8F4ED] hover:text-[#0B5137]"
             >
-              <ShieldCheck className="h-4 w-4 text-[#0F6B48]" />
+              <ShieldCheck className="h-4 w-4 text-[#0B5137]" />
               <span>Admin Platform</span>
             </Link>
           </div>
@@ -76,12 +77,15 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Smart Prayer Time: Public Visitor Context */}
+      <LandingPrayerTimeSection />
+
       {/* Dua Pintu Akses Pengguna Utama */}
       <section className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8">
         <div className="text-center">
           <AnimatedWords
             as="p"
-            className="text-xs font-bold uppercase tracking-widest text-[#0F6B48]"
+            className="text-xs font-bold uppercase tracking-widest text-[#0B5137]"
             text="SELAMAT DATANG DI IMARUNA"
             delay={1.0}
             step={0.08}
@@ -105,13 +109,13 @@ export const LandingPage: React.FC = () => {
         <div className="mx-auto mt-10 grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
           {/* Card 1: Admin Masjid */}
           <div
-            className="imaruna-reveal flex flex-col sm:flex-row items-stretch gap-5 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-md backdrop-blur-xs transition hover:border-[#0F6B48]/40 hover:shadow-lg"
+            className="imaruna-reveal flex flex-col sm:flex-row items-stretch gap-5 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-md backdrop-blur-xs transition hover:border-[#0B5137]/40 hover:shadow-lg"
             style={{ animationDelay: '1.5s' }}
           >
             <div className="flex flex-1 flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0F6B48]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0B5137]">
                     <Building2 className="h-6 w-6" />
                   </div>
                   <StatusBadge label="Pengurus Takmir" tone="success" />
@@ -125,7 +129,7 @@ export const LandingPage: React.FC = () => {
               <div className="mt-6 space-y-2.5">
                 <Link
                   to="/login/admin-masjid"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B5137] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0F6B48]"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B5137] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#073B28]"
                 >
                   <span>Masuk Admin Masjid</span>
                   <ArrowRight className="h-4 w-4" />
@@ -145,7 +149,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Card 2: Publik / Jamaah (Hanya Login Jamaah/Publik & Daftar Jamaah/Publik) */}
           <div
-            className="imaruna-reveal flex flex-col sm:flex-row items-stretch gap-5 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-md backdrop-blur-xs transition hover:border-[#0F6B48]/40 hover:shadow-lg"
+            className="imaruna-reveal flex flex-col sm:flex-row items-stretch gap-5 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-md backdrop-blur-xs transition hover:border-[#0B5137]/40 hover:shadow-lg"
             style={{ animationDelay: '1.65s' }}
           >
             <div className="flex flex-1 flex-col justify-between">
@@ -165,7 +169,7 @@ export const LandingPage: React.FC = () => {
               <div className="mt-6 space-y-2.5">
                 <Link
                   to="/login/jamaah"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B5137] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0F6B48]"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B5137] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#073B28]"
                 >
                   <span>Login Jamaah</span>
                   <ArrowRight className="h-4 w-4" />
@@ -190,7 +194,7 @@ export const LandingPage: React.FC = () => {
         <div className="mx-auto w-full max-w-7xl">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
             <div className="rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-xs backdrop-blur-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0F6B48]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0B5137]">
                 <Landmark className="h-5 w-5" />
               </div>
               <h3 className="mt-4 text-base font-bold text-[#172033]">
@@ -203,7 +207,7 @@ export const LandingPage: React.FC = () => {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-xs backdrop-blur-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0F6B48]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0B5137]">
                 <Blocks className="h-5 w-5" />
               </div>
               <h3 className="mt-4 text-base font-bold text-[#172033]">
@@ -216,7 +220,7 @@ export const LandingPage: React.FC = () => {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-xs backdrop-blur-xs">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0F6B48]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0B5137]">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
               <h3 className="mt-4 text-base font-bold text-[#172033]">

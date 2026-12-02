@@ -48,6 +48,7 @@ describe('mosques-api mappers & HTTP calls', () => {
       type: 'Masjid Umum',
       bank_name: 'Bank Syariah Indonesia (BSI)',
       qris_image: 'https://cdn.example.com/qris.png',
+      zakat_qris_image: null,
       is_active: true,
       is_verified: true,
       follower_count: 42,

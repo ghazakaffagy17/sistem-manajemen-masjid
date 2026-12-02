@@ -12,7 +12,7 @@ interface BankSelectorFieldProps {
 export const BankSelectorField: React.FC<BankSelectorFieldProps> = ({
   value,
   onChange,
-  label = 'Pilih Bank Pembayaran *',
+  label = 'Pilih Metode Pembayaran (Bank & E-Wallet Populer) *',
 }) => {
   const matched = resolveBankInfo(value);
   const selectedId = matched?.id ?? '';
@@ -21,7 +21,7 @@ export const BankSelectorField: React.FC<BankSelectorFieldProps> = ({
     <div className="space-y-3">
       <div>
         <div className="mb-2 text-xs font-semibold text-[#172033]">{label}</div>
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
           {SUPPORTED_BANKS.map((bank) => {
             const isSelected = selectedId === bank.id;
             return (
@@ -30,22 +30,22 @@ export const BankSelectorField: React.FC<BankSelectorFieldProps> = ({
                 type="button"
                 onClick={() => onChange(bank.name)}
                 aria-pressed={isSelected}
-                className={`group relative flex flex-col items-center justify-center gap-1.5 rounded-xl border bg-white p-2.5 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F6B48] ${
+                className={`group relative flex flex-col items-center justify-center gap-1.5 rounded-xl border bg-white p-2.5 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5137] ${
                   isSelected
-                    ? 'border-[#0F6B48] ring-2 ring-[#0F6B48]/20 shadow-xs'
-                    : 'border-slate-200 hover:border-[#0F6B48]/40 hover:bg-slate-50/70'
+                    ? 'border-[#0B5137] ring-2 ring-[#0B5137]/20 shadow-xs'
+                    : 'border-slate-200 hover:border-[#0B5137]/40 hover:bg-slate-50/70'
                 }`}
               >
                 {isSelected && (
-                  <CheckCircle2 className="absolute right-1.5 top-1.5 h-3.5 w-3.5 text-[#0F6B48]" />
+                  <CheckCircle2 className="absolute right-1.5 top-1.5 h-3.5 w-3.5 text-[#0B5137]" />
                 )}
                 <img
                   src={bank.logoUrl}
                   alt={`Logo ${bank.name}`}
-                  className="h-10 w-full object-contain"
+                  className="h-9 w-full object-contain"
                 />
                 <span
-                  className={`text-[11px] font-bold ${
+                  className={`line-clamp-1 text-[11px] font-bold ${
                     isSelected ? 'text-[#0B5137]' : 'text-[#64748B]'
                   }`}
                 >
@@ -58,18 +58,26 @@ export const BankSelectorField: React.FC<BankSelectorFieldProps> = ({
       </div>
 
       <Select
-        label="Jenis Bank Terpilih"
+        label="Bank / Dompet Digital Terpilih"
         value={matched ? matched.name : value}
         onChange={(e) => onChange(e.target.value)}
       >
         {!matched && value.trim() && <option value={value}>{value}</option>}
-        {SUPPORTED_BANKS.map((bank) => (
-          <option key={bank.id} value={bank.name}>
-            {bank.name}
-          </option>
-        ))}
+        <optgroup label="Transfer Bank Nasional & Syariah">
+          {SUPPORTED_BANKS.filter((b) => b.channelKind === 'bank').map((bank) => (
+            <option key={bank.id} value={bank.name}>
+              {bank.name}
+            </option>
+          ))}
+        </optgroup>
+        <optgroup label="Dompet Digital (E-Wallet)">
+          {SUPPORTED_BANKS.filter((b) => b.channelKind === 'ewallet').map((bank) => (
+            <option key={bank.id} value={bank.name}>
+              {bank.name}
+            </option>
+          ))}
+        </optgroup>
       </Select>
     </div>
   );
 };
-

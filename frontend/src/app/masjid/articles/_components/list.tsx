@@ -42,7 +42,7 @@ export const List: React.FC<ArticleListProps> = ({
                 className="h-12 w-16 shrink-0 rounded-lg border border-slate-200 object-cover"
               />
             ) : (
-              <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0F6B48]">
+              <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0B5137]">
                 <Newspaper className="h-5 w-5" />
               </div>
             )}
@@ -102,7 +102,7 @@ export const List: React.FC<ArticleListProps> = ({
                 onClick={() => onShare(item)}
                 aria-label={`Bagikan ${item.title}`}
                 title="Bagikan Artikel"
-                className="rounded-lg p-2 text-[#0F6B48] hover:bg-[#E8F4ED]"
+                className="rounded-lg p-2 text-[#0B5137] hover:bg-[#E8F4ED]"
               >
                 <Share2 className="h-4 w-4" />
               </button>

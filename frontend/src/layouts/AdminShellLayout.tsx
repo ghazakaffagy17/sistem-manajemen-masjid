@@ -24,6 +24,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/masjid/schedules': 'Jadwal Imam & Muazin',
   '/masjid/news': 'Berita & Dakwah',
   '/masjid/finances': 'Manajemen Keuangan',
+  '/masjid/zakat': 'Manajemen Zakat',
   '/masjid/public-info': 'Informasi Publik',
   '/masjid/module-config': 'Konfigurasi Modul',
   '/masjid/account': 'Pengaturan Akun',
@@ -34,6 +35,7 @@ const ROUTE_MODULE_MAP: Record<string, string> = {
   '/masjid/schedules': 'SCHEDULES',
   '/masjid/news': 'NEWS',
   '/masjid/finances': 'FINANCE',
+  '/masjid/zakat': 'ZAKAT',
   '/masjid/public-info': 'PUBLIC_INFO',
 };
 
@@ -145,7 +147,7 @@ export const AdminShellLayout: React.FC = () => {
               </p>
               <Link
                 to="/masjid/module-config"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0F6B48] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#168354]"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0B5137] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#073B28]"
               >
                 <SlidersHorizontal className="h-4 w-4" /> Buka Konfigurasi Modul
               </Link>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" fill="none">
+  <rect width="200" height="64" rx="10" fill="#ffffff"/>
+  <polygon points="18,46 34,16 50,46" fill="#005BAA"/>
+  <polygon points="27,46 34,31 41,46" fill="#F59E0B"/>
+  <text x="60" y="37" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="22" fill="#005BAA">BTN</text>
+  <text x="110" y="37" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="18" fill="#0F6B48">Syariah</text>
+</svg>
+

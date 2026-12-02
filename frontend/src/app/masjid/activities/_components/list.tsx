@@ -40,7 +40,7 @@ export const List: React.FC<ListProps> = ({
       header: 'Kegiatan',
       render: (item) => (
         <div className="flex items-start gap-2.5">
-          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0F6B48]">
+          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0B5137]">
             <CalendarDays className="h-4 w-4" />
           </div>
           <div>
@@ -49,7 +49,7 @@ export const List: React.FC<ListProps> = ({
               <span>{item.category}</span>
               {isAutoScheduledKajian(item) && (
                 <span className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-[#0B5137]">
-                  <Radio className="h-2.5 w-2.5 animate-pulse text-emerald-600" />
+                  <Radio className="h-2.5 w-2.5 animate-pulse text-[#0B5137]" />
                   Otomatis Terjadwal
                 </span>
               )}
@@ -122,7 +122,7 @@ export const List: React.FC<ListProps> = ({
               disabled={restoringId === item.id}
               aria-label={`Pulihkan ${item.title}`}
               title="Pulihkan Kegiatan"
-              className="rounded-lg p-2 text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+              className="rounded-lg p-2 text-[#0B5137] hover:bg-emerald-50 disabled:opacity-50"
             >
               <RotateCcw className="h-4 w-4" />
             </button>

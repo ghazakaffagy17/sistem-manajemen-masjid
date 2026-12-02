@@ -15,7 +15,7 @@ export const MosqueAdminLoginPage: React.FC = () => {
         <div className="space-y-2">
           <p>
             Masjid Anda belum terdaftar di IMARUNA?{' '}
-            <Link to="/register/masjid" className="font-bold text-[#0F6B48] hover:underline">
+            <Link to="/register/masjid" className="font-bold text-[#0B5137] hover:underline">
               Daftarkan Masjid Sekarang
             </Link>
           </p>

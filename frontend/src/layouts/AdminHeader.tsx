@@ -42,7 +42,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         </button>
         <div>
           <div className="text-xs font-medium text-[#64748B]">
-            {breadcrumbSection} / <span className="text-[#0F6B48]">{pageTitle}</span>
+            {breadcrumbSection} / <span className="text-[#0B5137]">{pageTitle}</span>
           </div>
           <h1 className="text-base font-extrabold text-[#172033] sm:text-lg">
             {pageTitle}
@@ -53,7 +53,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
       <div className="flex flex-wrap items-center gap-2.5">
         {isPlatformAdmin ? (
           <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
-            <Building2 className="h-4 w-4 text-[#0F6B48]" />
+            <Building2 className="h-4 w-4 text-[#0B5137]" />
             <label htmlFor="platform-mosque-switcher" className="sr-only">
               Pilih konteks masjid aktif
             </label>
@@ -76,7 +76,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           </div>
         ) : (
           <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#172033]">
-            <Building2 className="h-3.5 w-3.5 text-[#0F6B48]" />
+            <Building2 className="h-3.5 w-3.5 text-[#0B5137]" />
             <span className="max-w-[160px] truncate">
               {currentMosque?.name ?? user.mosque_name ?? 'Masjid Saya'}
             </span>
@@ -86,7 +86,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           </div>
         )}
 
-        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#0F6B48]/20 bg-[#E8F4ED] px-3 py-1.5 text-xs font-bold text-[#0B5137]">
+        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B5137]/20 bg-[#E8F4ED] px-3 py-1.5 text-xs font-bold text-[#0B5137]">
           <ShieldCheck className="h-3.5 w-3.5" />
           <span>{isPlatformAdmin ? 'Admin Platform' : 'Admin Masjid'}</span>
         </div>

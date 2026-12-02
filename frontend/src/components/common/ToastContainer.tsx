@@ -21,7 +21,7 @@ export const ToastContainer: React.FC = () => {
               ? 'border-amber-200 bg-amber-50 text-amber-900'
               : toast.variant === 'info'
                 ? 'border-sky-200 bg-sky-50 text-sky-900'
-                : 'border-[#0F6B48]/25 bg-[#E8F4ED] text-[#0B5137]';
+                : 'border-[#0B5137]/25 bg-[#E8F4ED] text-[#0B5137]';
 
         return (
           <div

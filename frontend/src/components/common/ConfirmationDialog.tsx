@@ -57,7 +57,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
             variant === 'danger'
               ? 'bg-red-50 text-red-600'
-              : 'bg-[#E8F4ED] text-[#0F6B48]'
+              : 'bg-[#E8F4ED] text-[#0B5137]'
           }`}
         >
           <AlertTriangle className="h-5 w-5" />

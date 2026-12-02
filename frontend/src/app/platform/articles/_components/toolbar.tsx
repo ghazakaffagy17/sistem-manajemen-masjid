@@ -34,7 +34,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             value={mosqueFilter}
             onChange={(e) => onMosqueFilterChange(e.target.value)}
             aria-label="Filter masjid asal"
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#172033] focus:border-[#0F6B48] focus:outline-none"
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#172033] focus:border-[#0B5137] focus:outline-none"
           >
             <option value="all">Semua Masjid</option>
             {mosques.map((m) => (
@@ -47,7 +47,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             value={categoryFilter}
             onChange={(e) => onCategoryFilterChange(e.target.value)}
             aria-label="Filter kategori artikel"
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#172033] focus:border-[#0F6B48] focus:outline-none"
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#172033] focus:border-[#0B5137] focus:outline-none"
           >
             <option value="all">Semua Kategori</option>
             {categories.map((cat) => (

@@ -13,7 +13,7 @@ export const PlatformAdminLoginPage: React.FC = () => {
       icon={<ShieldCheck className="h-6 w-6" />}
       footerLinks={
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link to="/login/admin-masjid" className="font-semibold text-[#0F6B48] hover:underline">
+          <Link to="/login/admin-masjid" className="font-semibold text-[#0B5137] hover:underline">
             Masuk sebagai Admin Masjid
           </Link>
           <span>•</span>

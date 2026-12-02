@@ -69,7 +69,7 @@ export const DetailDialog: React.FC<DetailInventoryDialogProps> = ({
               onClick={() => report && onPrintPdf(report)}
               className="inline-flex items-center gap-1.5"
             >
-              <Printer className="h-4 w-4 text-[#0F6B48]" />
+              <Printer className="h-4 w-4 text-[#0B5137]" />
               <span>Pratinjau / Cetak PDF</span>
             </Button>
             <Button size="sm" variant="primary" onClick={onClose}>
@@ -92,7 +92,7 @@ export const DetailDialog: React.FC<DetailInventoryDialogProps> = ({
                   onClick={() => setConditionFilter(cond)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                     conditionFilter === cond
-                      ? 'bg-[#0F6B48] text-white'
+                      ? 'bg-[#0B5137] text-white'
                       : 'bg-slate-100 text-[#64748B] hover:bg-slate-200'
                   }`}
                 >
@@ -138,7 +138,7 @@ export const DetailDialog: React.FC<DetailInventoryDialogProps> = ({
                         {idx + 1}
                       </td>
                       <td className="px-3 py-2.5 font-bold text-[#172033]">{it.item_name}</td>
-                      <td className="px-3 py-2.5 text-center font-bold text-[#0F6B48]">
+                      <td className="px-3 py-2.5 text-center font-bold text-[#0B5137]">
                         {it.quantity}
                       </td>
                       <td className="px-3 py-2.5 text-center">

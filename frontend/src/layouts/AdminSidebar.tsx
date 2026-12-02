@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { HeartHandshake } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import {
   Activity as ActivityIcon,
@@ -18,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/common/BrandLogo';
+import { moduleService } from '@/services/endpoints/moduleService';
 import type { Mosque, User } from '@/types';
 import { cn } from '@/utils/cn';
 
@@ -26,6 +28,7 @@ interface NavItem {
   label: string;
   icon: React.ReactNode;
   moduleCode?: string;
+  showPendingModuleBadge?: boolean;
 }
 
 const platformNavItems: NavItem[] = [
@@ -34,7 +37,7 @@ const platformNavItems: NavItem[] = [
   { to: '/platform/users', label: 'Pengguna Sistem', icon: <Users className="h-4 w-4" /> },
   { to: '/platform/articles', label: 'Rekap Berita & Dakwah', icon: <Newspaper className="h-4 w-4" /> },
   { to: '/platform/modules', label: 'Katalog Modul', icon: <Blocks className="h-4 w-4" /> },
-  { to: '/platform/module-config', label: 'Konfigurasi Modul', icon: <SlidersHorizontal className="h-4 w-4" /> },
+  { to: '/platform/module-config', label: 'Konfigurasi Modul', icon: <SlidersHorizontal className="h-4 w-4" />, showPendingModuleBadge: true },
   { to: '/platform/performance', label: 'Performa Sistem', icon: <ActivityIcon className="h-4 w-4" /> },
   { to: '/platform/settings', label: 'Pengaturan Platform', icon: <Settings className="h-4 w-4" /> },
 ];
@@ -46,6 +49,7 @@ const mosqueNavItems: NavItem[] = [
   { to: '/masjid/schedules', label: 'Jadwal Imam & Muazin', icon: <CalendarClock className="h-4 w-4" />, moduleCode: 'SCHEDULES' },
   { to: '/masjid/news', label: 'Berita & Dakwah', icon: <Newspaper className="h-4 w-4" />, moduleCode: 'NEWS' },
   { to: '/masjid/finances', label: 'Manajemen Keuangan', icon: <Wallet className="h-4 w-4" />, moduleCode: 'FINANCE' },
+  { to: '/masjid/zakat', label: 'Manajemen Zakat', icon: <HeartHandshake className="h-4 w-4" />, moduleCode: 'ZAKAT' },
   { to: '/masjid/public-info', label: 'Informasi Publik', icon: <Megaphone className="h-4 w-4" />, moduleCode: 'PUBLIC_INFO' },
   { to: '/masjid/module-config', label: 'Konfigurasi Modul', icon: <SlidersHorizontal className="h-4 w-4" /> },
   { to: '/masjid/account', label: 'Pengaturan Akun', icon: <Settings className="h-4 w-4" /> },
@@ -68,6 +72,37 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   onCloseMobile,
   onRequestLogout,
 }) => {
+  const [pendingModuleRequestsCount, setPendingModuleRequestsCount] = useState(0);
+
+  useEffect(() => {
+    if (user.role !== 'ADMIN_PLATFORM') {
+      setPendingModuleRequestsCount(0);
+      return;
+    }
+
+    let cancelled = false;
+    const fetchPendingCount = async () => {
+      try {
+        const res = await moduleService.listRequests('PENDING');
+        if (!cancelled) {
+          setPendingModuleRequestsCount(res.pending_count);
+        }
+      } catch {
+        // Abaikan kegagalan polling badge sidebar agar navigasi tetap stabil
+      }
+    };
+
+    void fetchPendingCount();
+    const handleChanged = () => {
+      void fetchPendingCount();
+    };
+    window.addEventListener('imaruna:module-requests-changed', handleChanged);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('imaruna:module-requests-changed', handleChanged);
+    };
+  }, [user.role]);
+
   const navItems =
     user.role === 'ADMIN_PLATFORM'
       ? platformNavItems
@@ -76,7 +111,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         );
 
   const sidebarBody = (
-    <div className="flex h-full w-72 flex-col bg-[#0B5137] text-white">
+    <div className="flex h-full w-72 flex-col bg-[#063827] text-white">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
         <BrandLogo variant="dark" compact />
         <button
@@ -118,13 +153,21 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               cn(
                 'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors',
                 isActive
-                  ? 'bg-[#168354] text-white shadow-xs font-semibold'
+                  ? 'bg-[#0B5137] text-white ring-1 ring-white/15 shadow-sm font-semibold'
                   : 'text-emerald-100/85 hover:bg-white/10 hover:text-white',
               )
             }
           >
             {item.icon}
-            <span className="truncate">{item.label}</span>
+            <span className="flex-1 truncate">{item.label}</span>
+            {item.showPendingModuleBadge && pendingModuleRequestsCount > 0 && (
+              <span
+                aria-label={`${pendingModuleRequestsCount} permintaan modul menunggu`}
+                className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-extrabold text-[#172033]"
+              >
+                {pendingModuleRequestsCount}
+              </span>
+            )}
           </NavLink>
         ))}
       </nav>
@@ -133,7 +176,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       <div className="border-t border-white/10 p-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#168354] text-xs font-bold uppercase text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0B5137] ring-1 ring-white/20 text-xs font-bold uppercase text-white">
               {user.name.slice(0, 1) || 'A'}
             </div>
             <div className="min-w-0">

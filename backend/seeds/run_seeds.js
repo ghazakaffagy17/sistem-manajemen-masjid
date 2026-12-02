@@ -139,19 +139,18 @@ async function seed() {
       INSERT IGNORE INTO system_modules (id,code,name,description,category,icon_name,is_system_core,sort_order)
       VALUES
       ('mod_finance',     'FINANCE',     'Manajemen Keuangan & Kas',          'Pencatatan kas masuk dan keluar, laporan saldo real-time.',    'Core Operasional',    'account_balance_wallet_outlined', 1, 1),
-      ('mod_activities',  'ACTIVITIES',  'Manajemen Kegiatan & Dakwah',       'Pengelolaan jadwal pengajian, tabligh akbar, dan acara.',      'Dakwah & Jamaah',     'event_note_outlined',             1, 2),
+      ('mod_activities',  'ACTIVITIES',  'Manajemen Kegiatan & Kajian',       'Pengelolaan agenda kegiatan masjid, jadwal kajian rutin/tematik, tabligh akbar, serta pendaftaran online jamaah.',      'Dakwah & Jamaah',     'event_note_outlined',             1, 2),
       ('mod_public_info', 'PUBLIC_INFO', 'Portal Informasi Publik',           'Publikasi profil, pengumuman, dan jadwal bagi publik.',         'Dakwah & Jamaah',     'campaign_outlined',               1, 3),
       ('mod_schedules',   'SCHEDULES',   'Jadwal Imam & Muazin',              'Manajemen petugas shalat 5 waktu.',                           'Core Operasional',    'schedule_outlined',               1, 4),
-      ('mod_study',       'STUDY',       'Jadwal Kajian & Pengisi Materi',    'Manajemen ustaz, jadwal kajian, dan materi.',                  'Dakwah & Jamaah',     'menu_book_outlined',              1, 5),
-      ('mod_zakat',       'ZAKAT',       'Pengelolaan Zakat & Infaq Tematik', 'Pencatatan amil zakat fitrah, zakat maal, fidyah.',            'Keuangan & Sosial',   'volunteer_activism_outlined',     0, 6),
-      ('mod_inventory',   'INVENTORY',   'Inventaris Sarana & Prasarana',     'Pendataan aset fisik masjid dan jadwal perawatan.',           'Core Operasional',    'inventory_2_outlined',            0, 7),
-      ('mod_quran_school','TPQ_QURAN',   'Pendidikan Al-Quran / TPQ',         'Manajemen santri TPQ, absensi, dan rekap SPP.',               'Edukasi',             'school_outlined',                 0, 8),
-      ('mod_library',     'LIBRARY',     'Perpustakaan & Kitab Klasik',       'Katalogisasi buku bacaan islami dan kitab kuning.',           'Edukasi',             'menu_book_outlined',              0, 9)
+      ('mod_zakat',       'ZAKAT',       'Manajemen Zakat (Fitrah, Mal, Fidyah & Penyaluran)', 'Sistem amil zakat terintegrasi: Zakat Fitrah, Zakat Mal, Fidyah, dan penyaluran 8 Asnaf.', 'Keuangan & Sosial', 'volunteer_activism_outlined', 0, 5),
+      ('mod_inventory',   'INVENTORY',   'Inventaris Sarana & Prasarana',     'Pendataan aset fisik masjid dan jadwal perawatan.',           'Core Operasional',    'inventory_2_outlined',            0, 6),
+      ('mod_quran_school','TPQ_QURAN',   'Pendidikan Al-Quran / TPQ',         'Manajemen santri TPQ, absensi, dan rekap SPP.',               'Edukasi',             'school_outlined',                 0, 7),
+      ('mod_library',     'LIBRARY',     'Perpustakaan & Kitab Klasik',       'Katalogisasi buku bacaan islami dan kitab kuning.',           'Edukasi',             'menu_book_outlined',              0, 8)
     `);
     console.log('✅ System modules seed selesai');
 
     // ── MODULE CONFIGS ────────────────────────────────────────
-    const moduleIds = ['mod_finance', 'mod_activities', 'mod_public_info', 'mod_schedules', 'mod_study', 'mod_zakat', 'mod_inventory', 'mod_quran_school', 'mod_library'];
+    const moduleIds = ['mod_finance', 'mod_activities', 'mod_public_info', 'mod_schedules', 'mod_zakat', 'mod_inventory', 'mod_quran_school', 'mod_library'];
     // Al-Falah: semua aktif
     for (const modId of moduleIds) {
       await conn.execute(`INSERT IGNORE INTO mosque_module_configs (mosque_id,module_id,is_enabled,updated_by) VALUES (?,?,1,'Seed')`,

@@ -50,7 +50,7 @@ export const List: React.FC<InventoryListProps> = ({
         className: 'min-w-[210px]',
         render: (r) => (
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0F6B48]">
+            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0B5137]">
               <Building className="h-4 w-4" />
             </div>
             <div>
@@ -78,7 +78,7 @@ export const List: React.FC<InventoryListProps> = ({
               {r.item_count}{' '}
               <span className="text-xs font-normal text-[#64748B]">jenis barang</span>
             </div>
-            <div className="text-xs font-semibold text-[#0F6B48]">
+            <div className="text-xs font-semibold text-[#0B5137]">
               Total {r.total_quantity} unit aset
             </div>
           </div>
@@ -92,7 +92,7 @@ export const List: React.FC<InventoryListProps> = ({
         render: (r) => (
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
-              <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+              <CheckCircle2 className="h-3 w-3 text-[#0B5137]" />
               Baik: {r.count_baik}
             </span>
             {r.count_rusak_ringan > 0 && (
@@ -143,7 +143,7 @@ export const List: React.FC<InventoryListProps> = ({
               onClick={() => onPreviewPdf(r)}
               title="Pratinjau & Unduh PDF"
               aria-label={`PDF ${r.location}`}
-              className="shrink-0 rounded-lg p-2 text-emerald-600 transition hover:bg-emerald-50"
+              className="shrink-0 rounded-lg p-2 text-[#0B5137] transition hover:bg-emerald-50"
             >
               <FileText className="h-4 w-4" />
             </button>

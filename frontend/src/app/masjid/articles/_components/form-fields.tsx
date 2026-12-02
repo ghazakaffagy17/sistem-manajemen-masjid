@@ -107,7 +107,7 @@ export const FormFields: React.FC<ArticleFormFieldsProps> = ({
                   next ? CUSTOM_ARTICLE_CATEGORY_VALUE : ARTICLE_CATEGORIES[0],
                 );
               }}
-              className="text-xs font-semibold text-[#0F6B48] hover:text-[#0b5035] hover:underline"
+              className="text-xs font-semibold text-[#0B5137] hover:text-[#073B28] hover:underline"
             >
               {values.is_custom_category ? '← Pilih dari Daftar' : '+ Ketik Kategori Manual'}
             </button>
@@ -186,7 +186,7 @@ export const FormFields: React.FC<ArticleFormFieldsProps> = ({
                   type="button"
                   disabled={isOptimizing}
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0F6B48] hover:underline disabled:opacity-50"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0B5137] hover:underline disabled:opacity-50"
                 >
                   <RefreshCw className="h-3.5 w-3.5" /> Ganti Foto
                 </button>
@@ -210,13 +210,13 @@ export const FormFields: React.FC<ArticleFormFieldsProps> = ({
             type="button"
             disabled={isOptimizing}
             onClick={() => fileInputRef.current?.click()}
-            className="flex w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-5 text-center text-xs font-semibold text-[#64748B] transition hover:border-[#0F6B48] hover:bg-[#E8F4ED]/40 hover:text-[#0B5137] disabled:opacity-60"
+            className="flex w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-5 text-center text-xs font-semibold text-[#64748B] transition hover:border-[#0B5137] hover:bg-[#E8F4ED]/40 hover:text-[#0B5137] disabled:opacity-60"
           >
             <div className="flex items-center gap-2">
               {isOptimizing ? (
-                <Loader2 className="h-5 w-5 animate-spin text-[#0F6B48]" />
+                <Loader2 className="h-5 w-5 animate-spin text-[#0B5137]" />
               ) : (
-                <ImagePlus className="h-5 w-5 text-[#0F6B48]" />
+                <ImagePlus className="h-5 w-5 text-[#0B5137]" />
               )}
               <span>
                 {isOptimizing

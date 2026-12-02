@@ -1,8 +1,10 @@
 import React from 'react';
 import { Check, XCircle } from 'lucide-react';
+import { InteractiveOsmMap } from '@/components/common/InteractiveOsmMap';
 import { ModalDialog } from '@/components/common/ModalDialog';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { Button } from '@/components/ui/Button';
+import { resolveIndonesiaTimezone } from '@/features/prayer-times/indonesiaCities';
 import type { MosqueRegistrationRequest } from '@/lib/types/mosques';
 import { formatDateTimeID } from '@/utils/formatters';
 import { getRegistrationStatusBadge } from '@/app/platform/mosques/_components/formatters';
@@ -78,10 +80,46 @@ export const RequestDetailDialog: React.FC<RequestDetailDialogProps> = ({
               <div className="sm:col-span-2">
                 <div className="text-xs text-[#64748B]">Alamat Lengkap</div>
                 <div className="font-semibold text-[#172033]">
-                  {request.address}, {request.city}, {request.province} (Kode Pos:{' '}
+                  {request.address}
+                  {request.district ? `, Kec. ${request.district}` : ''}, {request.city}, {request.province} (Kode Pos:{' '}
                   {request.postal_code || '-'})
                 </div>
               </div>
+              <div>
+                <div className="text-xs text-[#64748B]">Zona Waktu Masjid</div>
+                <div className="font-bold text-[#0B5137]">
+                  {(() => {
+                    const tz = resolveIndonesiaTimezone({
+                      latitude: request.latitude,
+                      longitude: request.longitude,
+                      province: request.province,
+                      explicitTimezone: request.timezone,
+                    });
+                    return `${tz.code} (${tz.iana})`;
+                  })()}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[#64748B]">Koordinat Google Maps</div>
+                <div className="font-mono text-xs font-semibold text-[#172033]">
+                  {typeof request.latitude === 'number' && typeof request.longitude === 'number'
+                    ? `${request.latitude.toFixed(6)}, ${request.longitude.toFixed(6)}`
+                    : 'Belum dilampirkan'}
+                </div>
+              </div>
+            </div>
+            {typeof request.latitude === 'number' && typeof request.longitude === 'number' && (
+              <div className="pt-2">
+                <InteractiveOsmMap
+                  latitude={request.latitude}
+                  longitude={request.longitude}
+                  mosqueLabel={request.mosque_name}
+                  readOnly
+                  heightClassName="h-44"
+                />
+              </div>
+            )}
+            <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <div>
                 <div className="text-xs text-[#64748B]">Telepon Sekretariat</div>
                 <div className="font-semibold text-[#172033]">
@@ -112,7 +150,7 @@ export const RequestDetailDialog: React.FC<RequestDetailDialogProps> = ({
               </div>
               <div className="sm:col-span-2">
                 <div className="text-xs text-[#64748B]">Email Login Takmir</div>
-                <div className="font-bold text-[#0F6B48]">{request.admin_email}</div>
+                <div className="font-bold text-[#0B5137]">{request.admin_email}</div>
               </div>
             </div>
           </div>

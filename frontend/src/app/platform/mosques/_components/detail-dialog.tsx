@@ -1,8 +1,10 @@
 import React from 'react';
 import { ModalDialog } from '@/components/common/ModalDialog';
+import { InteractiveOsmMap } from '@/components/common/InteractiveOsmMap';
 import { QrisDisplayWidget } from '@/components/common/QrisDisplayWidget';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { Button } from '@/components/ui/Button';
+import { resolveIndonesiaTimezone } from '@/features/prayer-times/indonesiaCities';
 import type { Mosque } from '@/lib/types/mosques';
 import { formatDateID } from '@/utils/formatters';
 
@@ -60,10 +62,43 @@ export const DetailDialog: React.FC<DetailDialogProps> = ({
             <div className="sm:col-span-2">
               <div className="text-xs text-[#64748B]">Alamat Lengkap</div>
               <div className="font-semibold">
-                {mosque.address}, {mosque.city}, {mosque.province} {mosque.postal_code}
+                {mosque.address}
+                {mosque.district ? `, Kec. ${mosque.district}` : ''}, {mosque.city}, {mosque.province} {mosque.postal_code}
+              </div>
+            </div>
+            <div>
+              <div className="text-xs text-[#64748B]">Zona Waktu Masjid</div>
+              <div className="font-bold text-[#0B5137]">
+                {(() => {
+                  const tz = resolveIndonesiaTimezone({
+                    latitude: mosque.latitude,
+                    longitude: mosque.longitude,
+                    province: mosque.province,
+                    explicitTimezone: mosque.timezone,
+                  });
+                  return `${tz.code} (${tz.iana})`;
+                })()}
+              </div>
+            </div>
+            <div>
+              <div className="text-xs text-[#64748B]">Koordinat Google Maps</div>
+              <div className="font-mono text-xs font-semibold text-[#172033]">
+                {typeof mosque.latitude === 'number' && typeof mosque.longitude === 'number'
+                  ? `${mosque.latitude.toFixed(6)}, ${mosque.longitude.toFixed(6)}`
+                  : 'Belum disematkan'}
               </div>
             </div>
           </div>
+
+          {typeof mosque.latitude === 'number' && typeof mosque.longitude === 'number' && (
+            <InteractiveOsmMap
+              latitude={mosque.latitude}
+              longitude={mosque.longitude}
+              mosqueLabel={mosque.name}
+              readOnly
+              heightClassName="h-44"
+            />
+          )}
 
           <QrisDisplayWidget
             mosqueName={mosque.name}

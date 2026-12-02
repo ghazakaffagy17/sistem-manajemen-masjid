@@ -146,7 +146,7 @@ export const CreateDialog: React.FC<CreateFinanceDialogProps> = ({
             type="button"
             onClick={() => handleTypeSwitch('income')}
             className={`rounded-lg py-2 text-xs font-bold transition ${
-              form.type === 'income' ? 'bg-[#0F6B48] text-white' : 'text-[#64748B]'
+              form.type === 'income' ? 'bg-[#0B5137] text-white' : 'text-[#64748B]'
             }`}
           >
             Pemasukan (+)

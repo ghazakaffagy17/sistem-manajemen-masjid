@@ -13,6 +13,12 @@ function toNullableString(value: unknown): string | null {
   return String(value);
 }
 
+function toNullableCoordinate(value: unknown): number | null {
+  if (value === null || value === undefined || value === '') return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 export function mapMosque(raw: Record<string, unknown>): Mosque {
   return {
     id: String(raw.id ?? ''),
@@ -20,15 +26,21 @@ export function mapMosque(raw: Record<string, unknown>): Mosque {
     type: String(raw.type ?? 'Masjid Umum'),
     address: String(raw.address ?? ''),
     city: String(raw.city ?? ''),
+    district: toNullableString(raw.district),
     province: String(raw.province ?? ''),
     postal_code: String(raw.postal_code ?? ''),
     phone: String(raw.phone ?? ''),
     email: String(raw.email ?? ''),
     website: String(raw.website ?? ''),
+    google_maps_url: toNullableString(raw.google_maps_url),
+    latitude: toNullableCoordinate(raw.latitude),
+    longitude: toNullableCoordinate(raw.longitude),
+    timezone: toNullableString(raw.timezone),
     takmir_leader: String(raw.takmir_leader ?? ''),
     bank_account: String(raw.bank_account ?? ''),
     bank_name: String(raw.bank_name ?? 'Bank Syariah Indonesia (BSI)'),
     qris_image: toNullableString(raw.qris_image),
+    zakat_qris_image: toNullableString(raw.zakat_qris_image),
     description: String(raw.description ?? ''),
     is_active: toBool(raw.is_active, true),
     is_verified: toBool(raw.is_verified, true),

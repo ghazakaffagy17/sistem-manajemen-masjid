@@ -57,7 +57,7 @@ export const PlatformSettingsPage: React.FC = () => {
         <Card
           title="Profil Pengelola Platform"
           subtitle="Perbarui identitas utama akun Admin Platform IMARUNA"
-          action={<UserCog className="h-5 w-5 text-[#0F6B48]" />}
+          action={<UserCog className="h-5 w-5 text-[#0B5137]" />}
         >
           <form
             onSubmit={(e) => {
@@ -94,7 +94,7 @@ export const PlatformSettingsPage: React.FC = () => {
         <Card
           title="Keamanan Kata Sandi"
           subtitle="Perbarui kata sandi berkala untuk menjaga keamanan otoritas pusat"
-          action={<KeyRound className="h-5 w-5 text-[#0F6B48]" />}
+          action={<KeyRound className="h-5 w-5 text-[#0B5137]" />}
         >
           <form
             onSubmit={(e) => {
@@ -139,7 +139,7 @@ export const PlatformSettingsPage: React.FC = () => {
       <Card
         title="Identitas Sistem IMARUNA"
         subtitle="Konfigurasi branding aktif pada platform"
-        action={<ShieldCheck className="h-5 w-5 text-[#0F6B48]" />}
+        action={<ShieldCheck className="h-5 w-5 text-[#0B5137]" />}
       >
         <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
           <div>

@@ -25,6 +25,7 @@ import {
 import { DataTableWrapper, type DataTableColumn } from '@/components/common/DataTableWrapper';
 import { StatCard } from '@/components/common/StatCard';
 import { StatusBadge } from '@/components/common/StatusBadge';
+import { MosquePrayerScheduleCard } from '@/features/prayer-times/MosquePrayerScheduleCard';
 import { Card } from '@/components/ui/Card';
 import { dashboardService } from '@/services/endpoints/dashboardService';
 import { mosqueService } from '@/services/endpoints/mosqueService';
@@ -113,7 +114,7 @@ export const MosqueDashboardPage: React.FC = () => {
   return (
     <div className="w-full space-y-6">
       {/* Banner Masjid */}
-      <div className="flex w-full flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0B5137] via-[#0F6B48] to-[#168354] p-6 text-white shadow-sm">
+      <div className="flex w-full flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#052B1E] via-[#0B5137] to-[#0E5E40] p-6 text-white shadow-sm">
         <div>
           <h2 className="text-2xl font-extrabold">
             {mosque?.name ?? user?.mosque_name ?? 'Workspace Takmir Masjid'}
@@ -140,6 +141,9 @@ export const MosqueDashboardPage: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Jadwal Waktu Salat Lokasi Masjid Terdaftar */}
+      <MosquePrayerScheduleCard mosque={mosque} compact />
 
       {/* KPI Utama Full-Width */}
       <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -205,7 +209,7 @@ export const MosqueDashboardPage: React.FC = () => {
                   width={80}
                 />
                 <Tooltip formatter={(val) => formatShortCurrencyIDR(val)} />
-                <Bar dataKey="nominal" name="Nominal (Rp)" fill="#0F6B48" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="nominal" name="Nominal (Rp)" fill="#0B5137" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -214,7 +218,7 @@ export const MosqueDashboardPage: React.FC = () => {
         <div className="xl:col-span-7">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-base font-bold text-[#172033]">Agenda Kegiatan Mendatang</h3>
-            <Link to="/masjid/activities" className="text-xs font-bold text-[#0F6B48] hover:underline">
+            <Link to="/masjid/activities" className="text-xs font-bold text-[#0B5137] hover:underline">
               Kelola Kegiatan →
             </Link>
           </div>
@@ -235,7 +239,7 @@ export const MosqueDashboardPage: React.FC = () => {
           title="Pengumuman Terbaru"
           subtitle="Maklumat yang diterbitkan ke jamaah"
           action={
-            <Link to="/masjid/public-info" className="text-xs font-bold text-[#0F6B48] hover:underline">
+            <Link to="/masjid/public-info" className="text-xs font-bold text-[#0B5137] hover:underline">
               Kelola →
             </Link>
           }
@@ -266,40 +270,40 @@ export const MosqueDashboardPage: React.FC = () => {
             {!disabledCodes.has('SCHEDULES') && (
               <Link
                 to="/masjid/schedules"
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0F6B48] hover:bg-[#E8F4ED]"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0B5137] hover:bg-[#E8F4ED]"
               >
-                <CalendarClock className="h-4 w-4 text-[#0F6B48]" /> Jadwal Imam & Muazin
+                <CalendarClock className="h-4 w-4 text-[#0B5137]" /> Jadwal Imam & Muazin
               </Link>
             )}
             {!disabledCodes.has('ACTIVITIES') && (
               <Link
                 to="/masjid/activities"
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0F6B48] hover:bg-[#E8F4ED]"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0B5137] hover:bg-[#E8F4ED]"
               >
-                <BookOpen className="h-4 w-4 text-[#0F6B48]" /> Manajemen Kegiatan &amp; Kajian
+                <BookOpen className="h-4 w-4 text-[#0B5137]" /> Manajemen Kegiatan &amp; Kajian
               </Link>
             )}
             {!disabledCodes.has('NEWS') && (
               <Link
                 to="/masjid/news"
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0F6B48] hover:bg-[#E8F4ED]"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0B5137] hover:bg-[#E8F4ED]"
               >
-                <Newspaper className="h-4 w-4 text-[#0F6B48]" /> Berita &amp; Dakwah
+                <Newspaper className="h-4 w-4 text-[#0B5137]" /> Berita &amp; Dakwah
               </Link>
             )}
             {!disabledCodes.has('PUBLIC_INFO') && (
               <Link
                 to="/masjid/public-info"
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0F6B48] hover:bg-[#E8F4ED]"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0B5137] hover:bg-[#E8F4ED]"
               >
-                <Megaphone className="h-4 w-4 text-[#0F6B48]" /> Pengumuman Publik
+                <Megaphone className="h-4 w-4 text-[#0B5137]" /> Pengumuman Publik
               </Link>
             )}
             <Link
               to="/masjid/module-config"
-              className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0F6B48] hover:bg-[#E8F4ED]"
+              className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-3 text-xs font-bold text-[#172033] hover:border-[#0B5137] hover:bg-[#E8F4ED]"
             >
-              <SlidersHorizontal className="h-4 w-4 text-[#0F6B48]" /> Konfigurasi Modul
+              <SlidersHorizontal className="h-4 w-4 text-[#0B5137]" /> Konfigurasi Modul
             </Link>
           </div>
         </Card>

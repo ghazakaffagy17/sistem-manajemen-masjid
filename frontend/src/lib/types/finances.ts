@@ -2,7 +2,7 @@ import type { FinanceRecord, FinanceSummary, FinanceType } from '@/types';
 
 export type { FinanceRecord, FinanceSummary, FinanceType };
 
-export type FinanceTab = 'cash' | 'inventory';
+export type FinanceTab = 'cash' | 'infaq' | 'inventory';
 
 export type FinancePeriodFilter =
   | 'all'

@@ -58,7 +58,7 @@ export const Stats: React.FC<StatsProps> = ({ stats, activeTab, onTabChange }) =
             onClick={() => onTabChange('users')}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition ${
               activeTab === 'users'
-                ? 'bg-[#0F6B48] text-white'
+                ? 'bg-[#0B5137] text-white'
                 : 'text-[#64748B] hover:text-[#172033]'
             }`}
           >
@@ -69,7 +69,7 @@ export const Stats: React.FC<StatsProps> = ({ stats, activeTab, onTabChange }) =
             onClick={() => onTabChange('requests')}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition ${
               activeTab === 'requests'
-                ? 'bg-[#0F6B48] text-white'
+                ? 'bg-[#0B5137] text-white'
                 : 'text-[#64748B] hover:text-[#172033]'
             }`}
           >
@@ -86,7 +86,7 @@ export const Stats: React.FC<StatsProps> = ({ stats, activeTab, onTabChange }) =
             onClick={() => onTabChange('history')}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition ${
               activeTab === 'history'
-                ? 'bg-[#0F6B48] text-white'
+                ? 'bg-[#0B5137] text-white'
                 : 'text-[#64748B] hover:text-[#172033]'
             }`}
           >
@@ -96,7 +96,7 @@ export const Stats: React.FC<StatsProps> = ({ stats, activeTab, onTabChange }) =
 
         <Link
           to="/platform/mosques"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#0F6B48]/20 px-3.5 py-2 text-xs font-bold text-[#0F6B48] transition hover:bg-[#E8F4ED]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B5137]/20 px-3.5 py-2 text-xs font-bold text-[#0B5137] transition hover:bg-[#E8F4ED]"
           title="Kelola Permohonan Pendaftaran Masjid Baru di Data Masjid"
         >
           <Building2 className="h-3.5 w-3.5" />

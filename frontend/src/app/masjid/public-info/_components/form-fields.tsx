@@ -66,7 +66,7 @@ export const PublicInfoFormFields: React.FC<PublicInfoFormFieldsProps> = ({
             <button
               type="button"
               onClick={handleToggleCustomCategory}
-              className="text-xs font-semibold text-[#0F6B48] hover:text-[#0b5035] hover:underline"
+              className="text-xs font-semibold text-[#0B5137] hover:text-[#073B28] hover:underline"
             >
               {values.isCustomCategory
                 ? '← Pilih dari Daftar'

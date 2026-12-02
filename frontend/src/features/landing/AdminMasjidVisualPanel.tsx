@@ -20,7 +20,7 @@ export const AdminMasjidVisualPanel: React.FC<AdminMasjidVisualPanelProps> = ({
 }) => {
   return (
     <div
-      className={`group relative overflow-hidden rounded-xl bg-[#042b33] shadow-sm ring-1 ring-[#0F6B48]/15 ${className}`.trim()}
+      className={`group relative overflow-hidden rounded-xl bg-[#042b33] shadow-sm ring-1 ring-[#0B5137]/15 ${className}`.trim()}
     >
       <img
         src={imageSrc}

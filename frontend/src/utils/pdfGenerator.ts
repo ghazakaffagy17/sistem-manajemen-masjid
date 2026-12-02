@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import autoTable, { type UserOptions } from 'jspdf-autotable';
 import type { FinanceRecord, InventoryReport, Mosque } from '@/types';
+import type { ZakatRecord, ZakatSummaryStats } from '@/lib/types/zakat';
 import { formatCurrencyIDR, formatDateID } from '@/utils/formatters';
 
 interface AutoTableDoc extends jsPDF {
@@ -10,7 +11,7 @@ interface AutoTableDoc extends jsPDF {
 }
 
 // Helper to draw a crisp vector checkmark inside a table cell
-function drawCheckmark(doc: jsPDF, x: number, y: number, width: number, height: number, color: [number, number, number] = [15, 107, 72]) {
+function drawCheckmark(doc: jsPDF, x: number, y: number, width: number, height: number, color: [number, number, number] = [11, 81, 55]) {
   const centerX = x + width / 2;
   const centerY = y + height / 2;
   doc.saveGraphicsState();
@@ -52,7 +53,7 @@ export function generateInventoryReportPdf(
     // Header Dokumen
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
-    doc.setTextColor(15, 107, 72); // Emerald Green
+    doc.setTextColor(11, 81, 55); // Emerald Green
     const mosqueName = (rep.mosque_name || mosque?.name || 'MASJID').toUpperCase();
     doc.text(mosqueName, pageWidth / 2, startY, { align: 'center' });
 
@@ -66,7 +67,7 @@ export function generateInventoryReportPdf(
     doc.text('Sistem Tata Kelola Ekosistem Masjid Terpadu IMARUNA', pageWidth / 2, startY + 11, { align: 'center' });
 
     // Decorative Separator Line
-    doc.setDrawColor(15, 107, 72);
+    doc.setDrawColor(11, 81, 55);
     doc.setLineWidth(0.6);
     doc.line(14, startY + 14, pageWidth - 14, startY + 14);
     doc.setDrawColor(197, 161, 90); // Soft Gold
@@ -134,7 +135,7 @@ export function generateInventoryReportPdf(
       body: tableBody.length > 0 ? tableBody : [['-', 'Belum ada data barang', '-', '', '', '', '-']],
       theme: 'grid',
       headStyles: {
-        fillColor: [15, 107, 72],
+        fillColor: [11, 81, 55],
         textColor: [255, 255, 255],
         fontStyle: 'bold',
         fontSize: 9,
@@ -184,7 +185,7 @@ export function generateInventoryReportPdf(
 
     // Render all vector checkmarks
     checkmarkCells.forEach((c) => {
-      const color: [number, number, number] = c.type === 'baik' ? [15, 107, 72] : c.type === 'rusak_ringan' ? [217, 119, 6] : [220, 38, 38];
+      const color: [number, number, number] = c.type === 'baik' ? [11, 81, 55] : c.type === 'rusak_ringan' ? [217, 119, 6] : [220, 38, 38];
       drawCheckmark(doc, c.x, c.y, c.width, c.height, color);
     });
 
@@ -202,7 +203,7 @@ export function generateInventoryReportPdf(
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
-    doc.setTextColor(15, 107, 72);
+    doc.setTextColor(11, 81, 55);
     doc.text('RINGKASAN PEMERIKSAAN INVENTARIS:', 18, finalY + 5.5);
 
     doc.setFont('helvetica', 'normal');
@@ -289,7 +290,7 @@ export function generateCashIncomeReportPdf(
   // Header
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13);
-  doc.setTextColor(15, 107, 72);
+  doc.setTextColor(11, 81, 55);
   const mosqueName = (mosque?.name || 'MASJID').toUpperCase();
   doc.text(mosqueName, pageWidth / 2, startY, { align: 'center' });
 
@@ -302,7 +303,7 @@ export function generateCashIncomeReportPdf(
   doc.setTextColor(100, 116, 139);
   doc.text(`Periode Laporan: ${periodLabel}`, pageWidth / 2, startY + 11, { align: 'center' });
 
-  doc.setDrawColor(15, 107, 72);
+  doc.setDrawColor(11, 81, 55);
   doc.setLineWidth(0.5);
   doc.line(14, startY + 14, pageWidth - 14, startY + 14);
 
@@ -321,7 +322,7 @@ export function generateCashIncomeReportPdf(
 
   tableBody.push([
     { content: 'TOTAL KAS MASUK', colSpan: 5, styles: { halign: 'right', fontStyle: 'bold', fillColor: [232, 244, 237] } },
-    { content: formatCurrencyIDR(totalIncome), styles: { halign: 'right', fontStyle: 'bold', fillColor: [232, 244, 237], textColor: [15, 107, 72] } },
+    { content: formatCurrencyIDR(totalIncome), styles: { halign: 'right', fontStyle: 'bold', fillColor: [232, 244, 237], textColor: [11, 81, 55] } },
   ] as unknown as string[]);
 
   autoTable(doc, {
@@ -331,7 +332,7 @@ export function generateCashIncomeReportPdf(
     body: tableBody.length > 1 ? tableBody : [['-', '-', 'Belum ada transaksi pemasukan pada periode ini', '-', '-', 'Rp 0']],
     theme: 'grid',
     headStyles: {
-      fillColor: [15, 107, 72],
+      fillColor: [11, 81, 55],
       textColor: [255, 255, 255],
       fontStyle: 'bold',
       fontSize: 8.5,
@@ -550,7 +551,7 @@ export function generateCombinedFinanceReportPdf(
   // Header
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
-  doc.setTextColor(15, 107, 72);
+  doc.setTextColor(11, 81, 55);
   const mosqueName = (mosque?.name || 'MASJID').toUpperCase();
   doc.text(mosqueName, pageWidth / 2, startY, { align: 'center' });
 
@@ -563,7 +564,7 @@ export function generateCombinedFinanceReportPdf(
   doc.setTextColor(100, 116, 139);
   doc.text(`Periode Laporan: ${periodLabel}`, pageWidth / 2, startY + 11, { align: 'center' });
 
-  doc.setDrawColor(15, 107, 72);
+  doc.setDrawColor(11, 81, 55);
   doc.setLineWidth(0.6);
   doc.line(14, startY + 14, pageWidth - 14, startY + 14);
 
@@ -577,7 +578,7 @@ export function generateCombinedFinanceReportPdf(
   doc.roundedRect(14, boxY, colWidth, 18, 2, 2, 'FD');
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7.5);
-  doc.setTextColor(15, 107, 72);
+  doc.setTextColor(11, 81, 55);
   doc.text('TOTAL PEMASUKAN', 18, boxY + 5.5);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10.5);
@@ -614,7 +615,7 @@ export function generateCombinedFinanceReportPdf(
   let currentY = boxY + 24;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
-  doc.setTextColor(15, 107, 72);
+  doc.setTextColor(11, 81, 55);
   doc.text('A. Rincian Kas Masuk (Pemasukan)', 14, currentY);
 
   const incomeBody = incomeRecords.map((r, idx) => [
@@ -628,7 +629,7 @@ export function generateCombinedFinanceReportPdf(
 
   incomeBody.push([
     { content: 'SUBTOTAL KAS MASUK', colSpan: 5, styles: { halign: 'right', fontStyle: 'bold', fillColor: [232, 244, 237] } },
-    { content: formatCurrencyIDR(summary.total_income), styles: { halign: 'right', fontStyle: 'bold', fillColor: [232, 244, 237], textColor: [15, 107, 72] } },
+    { content: formatCurrencyIDR(summary.total_income), styles: { halign: 'right', fontStyle: 'bold', fillColor: [232, 244, 237], textColor: [11, 81, 55] } },
   ] as unknown as string[]);
 
   autoTable(doc, {
@@ -638,7 +639,7 @@ export function generateCombinedFinanceReportPdf(
     body: incomeBody.length > 1 ? incomeBody : [['-', '-', 'Belum ada transaksi masuk pada periode ini', '-', '-', 'Rp 0']],
     theme: 'grid',
     headStyles: {
-      fillColor: [15, 107, 72],
+      fillColor: [11, 81, 55],
       textColor: [255, 255, 255],
       fontStyle: 'bold',
       fontSize: 8,
@@ -752,6 +753,198 @@ export function generateCombinedFinanceReportPdf(
     doc.setFontSize(7.5);
     doc.setTextColor(148, 163, 184);
     doc.text(`IMARUNA — Laporan Keuangan & Buku Kas Masjid`, 14, pageHeight - 6);
+    doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - 14, pageHeight - 6, { align: 'right' });
+  }
+
+  return doc;
+}
+
+/**
+ * 3. LAPORAN REKAPITULASI ZAKAT FITRAH, MAL, FIDYAH & PENYALURAN (A4 Portrait)
+ */
+export function generateZakatReportPdf(
+  records: ZakatRecord[],
+  summary: ZakatSummaryStats,
+  mosque: Mosque | null,
+  options?: { periodLabel?: string },
+): jsPDF {
+  const doc = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+  }) as AutoTableDoc;
+
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+
+  const mosqueName = (mosque?.name || 'MASJID').toUpperCase();
+  const periodTitle = options?.periodLabel && options.periodLabel !== 'ALL'
+    ? options.periodLabel
+    : 'Semua Periode Zakat';
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(14);
+  doc.setTextColor(11, 81, 55);
+  doc.text(mosqueName, pageWidth / 2, 14, { align: 'center' });
+
+  doc.setFontSize(11.5);
+  doc.setTextColor(23, 32, 51);
+  doc.text('LAPORAN UNIT PENGUMPUL ZAKAT (UPZ) & PENYALURAN MUSTAHIK', pageWidth / 2, 20, {
+    align: 'center',
+  });
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(100, 116, 139);
+  doc.text(`Periode: ${periodTitle} • Dicetak pada ${formatDateID(new Date())}`, pageWidth / 2, 25, {
+    align: 'center',
+  });
+
+  doc.setDrawColor(11, 81, 55);
+  doc.setLineWidth(0.6);
+  doc.line(14, 28.5, pageWidth - 14, 28.5);
+  doc.setDrawColor(197, 161, 90);
+  doc.setLineWidth(0.3);
+  doc.line(14, 29.5, pageWidth - 14, 29.5);
+
+  // Ringkasan KPI & Porsi Amil (12.5%) / Mustahik (87.5%)
+  autoTable(doc, {
+    startY: 34,
+    margin: { left: 14, right: 14 },
+    head: [['Indikator Utama Zakat', 'Nominal Uang (Rp)', 'Beras (Kg)', 'Keterangan']],
+    body: [
+      [
+        'Total Penerimaan Terkumpul',
+        formatCurrencyIDR(summary.totalCollectedIdr),
+        `${summary.totalCollectedRiceKg.toFixed(1)} kg`,
+        `${summary.muzakkiHouseholds} KK / ${summary.muzakkiSouls} Jiwa Muzakki`,
+      ],
+      [
+        'Porsi Hak Mustahik (87,5% / 7 Asnaf)',
+        formatCurrencyIDR(summary.mustahikShareIdr),
+        `${summary.mustahikShareRiceKg.toFixed(1)} kg`,
+        'Alokasi penyaluran utama kepada fakir, miskin & asnaf lainnya',
+      ],
+      [
+        'Porsi Hak Amil (12,5% / 1/8)',
+        formatCurrencyIDR(summary.amilShareIdr),
+        `${summary.amilShareRiceKg.toFixed(1)} kg`,
+        'Hak operasional pengurus amil zakat',
+      ],
+      [
+        'Total Penyaluran Terealisasi',
+        formatCurrencyIDR(summary.totalDistributedIdr),
+        `${summary.totalDistributedRiceKg.toFixed(1)} kg`,
+        `${summary.mustahikRecipients} Transaksi / ${summary.mustahikSouls} Jiwa Mustahik`,
+      ],
+      [
+        'Sisa Saldo Siap Salur',
+        formatCurrencyIDR(summary.balanceIdr),
+        `${summary.balanceRiceKg.toFixed(1)} kg`,
+        `Estimasi kemasan: ${summary.ricePacks25Kg} x 2,5kg atau ${summary.ricePacks5Kg} x 5kg`,
+      ],
+    ],
+    theme: 'grid',
+    headStyles: {
+      fillColor: [11, 81, 55],
+      textColor: [255, 255, 255],
+      fontStyle: 'bold',
+      fontSize: 8.5,
+    },
+    bodyStyles: {
+      fontSize: 8,
+      textColor: [23, 32, 51],
+    },
+    columnStyles: {
+      1: { halign: 'right', fontStyle: 'bold' },
+      2: { halign: 'right', fontStyle: 'bold' },
+    },
+  });
+
+  const collectionRows = records.filter((r) => r.record_kind === 'COLLECTION');
+  const distributionRows = records.filter((r) => r.record_kind === 'DISTRIBUTION');
+
+  let currentY = doc.lastAutoTable ? doc.lastAutoTable.finalY + 8 : 95;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.5);
+  doc.setTextColor(11, 81, 55);
+  doc.text('A. Rincian Penerimaan Zakat (Muzakki)', 14, currentY);
+
+  autoTable(doc, {
+    startY: currentY + 3,
+    margin: { left: 14, right: 14, bottom: 25 },
+    head: [['No', 'Tanggal', 'Muzakki', 'Jiwa', 'Jenis', 'Uang (Rp)', 'Beras (Kg)', 'Amil']],
+    body:
+      collectionRows.length > 0
+        ? collectionRows.map((r, i) => [
+            String(i + 1),
+            formatDateID(r.transaction_date),
+            r.person_name,
+            String(r.family_members),
+            r.zakat_type,
+            formatCurrencyIDR(r.amount_idr),
+            `${r.rice_kg.toFixed(1)} kg`,
+            r.officer_name || '-',
+          ])
+        : [['-', '-', 'Belum ada data penerimaan zakat pada periode ini', '-', '-', 'Rp 0', '0 kg', '-']],
+    theme: 'grid',
+    headStyles: { fillColor: [11, 81, 55], textColor: [255, 255, 255], fontSize: 8 },
+    bodyStyles: { fontSize: 7.5, textColor: [23, 32, 51] },
+    columnStyles: {
+      0: { cellWidth: 9, halign: 'center' },
+      3: { cellWidth: 11, halign: 'center' },
+      5: { halign: 'right' },
+      6: { halign: 'right' },
+    },
+  });
+
+  currentY = doc.lastAutoTable ? doc.lastAutoTable.finalY + 8 : currentY + 40;
+  if (currentY > pageHeight - 50) {
+    doc.addPage('a4', 'portrait');
+    currentY = 16;
+  }
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.5);
+  doc.setTextColor(180, 83, 9);
+  doc.text('B. Rincian Penyaluran Zakat (Mustahik 8 Asnaf)', 14, currentY);
+
+  autoTable(doc, {
+    startY: currentY + 3,
+    margin: { left: 14, right: 14, bottom: 25 },
+    head: [['No', 'Tanggal', 'Mustahik', 'Asnaf', 'Sumber', 'Uang (Rp)', 'Beras (Kg)', 'Status']],
+    body:
+      distributionRows.length > 0
+        ? distributionRows.map((r, i) => [
+            String(i + 1),
+            formatDateID(r.transaction_date),
+            r.person_name,
+            r.asnaf_category || '-',
+            r.zakat_type,
+            formatCurrencyIDR(r.amount_idr),
+            `${r.rice_kg.toFixed(1)} kg`,
+            r.distribution_status,
+          ])
+        : [['-', '-', 'Belum ada data penyaluran mustahik pada periode ini', '-', '-', 'Rp 0', '0 kg', '-']],
+    theme: 'grid',
+    headStyles: { fillColor: [180, 83, 9], textColor: [255, 255, 255], fontSize: 8 },
+    bodyStyles: { fontSize: 7.5, textColor: [23, 32, 51] },
+    columnStyles: {
+      0: { cellWidth: 9, halign: 'center' },
+      5: { halign: 'right' },
+      6: { halign: 'right' },
+    },
+  });
+
+  const totalPages = doc.getNumberOfPages();
+  for (let i = 1; i <= totalPages; i++) {
+    doc.setPage(i);
+    doc.setDrawColor(226, 232, 240);
+    doc.line(14, pageHeight - 10, pageWidth - 14, pageHeight - 10);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(148, 163, 184);
+    doc.text('IMARUNA — Laporan Pengelolaan Zakat Masjid', 14, pageHeight - 6);
     doc.text(`Halaman ${i} dari ${totalPages}`, pageWidth - 14, pageHeight - 6, { align: 'right' });
   }
 

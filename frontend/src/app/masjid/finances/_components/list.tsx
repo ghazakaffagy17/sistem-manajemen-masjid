@@ -65,7 +65,7 @@ export const List: React.FC<FinanceListProps> = ({
         render: (item) => (
           <span
             className={`font-extrabold ${
-              item.type === 'income' ? 'text-[#0F6B48]' : 'text-red-600'
+              item.type === 'income' ? 'text-[#0B5137]' : 'text-red-600'
             }`}
           >
             {item.type === 'income' ? '+' : '-'} {formatCurrencyIDR(item.amount)}

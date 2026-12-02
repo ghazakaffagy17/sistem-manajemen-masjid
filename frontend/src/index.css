@@ -56,7 +56,7 @@ dialog::backdrop {
 }
 
 .table-wrapper:focus-visible {
-  outline: 2px solid #0f6b48;
+  outline: 2px solid #0b5137;
   outline-offset: 2px;
 }
 
@@ -189,7 +189,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #064e3b;
+  background: #063827;
   opacity: 1;
   transition: opacity 0.6s ease;
   will-change: opacity;
@@ -281,7 +281,7 @@ dialog::backdrop {
   height: 6.5rem;
   border-radius: 1.75rem;
   color: #fff;
-  background: #0f6b48;
+  background: #0b5137;
   box-shadow:
     0 0 0 1px rgba(197, 161, 90, 0.55),
     0 18px 40px rgba(0, 0, 0, 0.35);
@@ -457,7 +457,15 @@ html[data-imaruna-intro] .imaruna-reveal,
 html[data-imaruna-intro] .imaruna-fade,
 html[data-imaruna-intro] .imaruna-page-enter,
 html[data-imaruna-intro] .imaruna-card-enter,
-html[data-imaruna-intro] .imaruna-stagger > * {
+html[data-imaruna-intro] .imaruna-stagger > *,
+html[data-imaruna-intro] .imaruna-spt-container,
+html[data-imaruna-intro] .imaruna-spt-header,
+html[data-imaruna-intro] .imaruna-spt-panel-left,
+html[data-imaruna-intro] .imaruna-spt-panel-right,
+html[data-imaruna-intro] .imaruna-spt-cards-grid > .imaruna-spt-card,
+html[data-imaruna-intro] .imaruna-spt-progress-fill,
+html[data-imaruna-intro] .imaruna-spt-sheen,
+html[data-imaruna-intro] .imaruna-spt-ornament {
   animation-play-state: paused;
 }
 
@@ -513,5 +521,264 @@ html[data-imaruna-intro] .imaruna-stagger > * {
   .imaruna-card-enter,
   .imaruna-stagger > * {
     animation: none !important;
+  }
+}
+
+/* ===== Smart Prayer Time (JADWAL WAKTU SHALAT) Premium Motion System ===== */
+.imaruna-spt-container {
+  animation: imaruna-spt-container-in 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.imaruna-spt-header {
+  animation: imaruna-spt-fade-down 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.imaruna-spt-panel-left {
+  animation: imaruna-spt-fade-up 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.imaruna-spt-panel-right {
+  animation: imaruna-spt-fade-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.imaruna-spt-cards-grid > .imaruna-spt-card {
+  --spt-stagger-step: 0.08s;
+  --spt-base-delay: 0.32s;
+  animation: imaruna-spt-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+@supports (animation-delay: calc(sibling-index() * 0.1s)) {
+  .imaruna-spt-cards-grid > .imaruna-spt-card {
+    animation-delay: calc(var(--spt-base-delay) + sibling-index() * var(--spt-stagger-step));
+  }
+}
+
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+  .imaruna-spt-cards-grid > .imaruna-spt-card:nth-child(1) {
+    animation-delay: 0.4s;
+  }
+  .imaruna-spt-cards-grid > .imaruna-spt-card:nth-child(2) {
+    animation-delay: 0.48s;
+  }
+  .imaruna-spt-cards-grid > .imaruna-spt-card:nth-child(3) {
+    animation-delay: 0.56s;
+  }
+  .imaruna-spt-cards-grid > .imaruna-spt-card:nth-child(4) {
+    animation-delay: 0.64s;
+  }
+  .imaruna-spt-cards-grid > .imaruna-spt-card:nth-child(5) {
+    animation-delay: 0.72s;
+  }
+}
+
+.imaruna-spt-cards-grid > .imaruna-spt-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -10px rgba(11, 81, 55, 0.18);
+}
+
+.imaruna-spt-cards-grid > .imaruna-spt-card:hover .imaruna-spt-card-icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.imaruna-spt-card-next {
+  box-shadow:
+    0 14px 30px -10px rgba(11, 81, 55, 0.42),
+    0 0 0 1px rgba(197, 161, 90, 0.45);
+}
+
+.imaruna-spt-digit-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.imaruna-spt-digit {
+  display: inline-block;
+  animation: imaruna-spt-digit-roll 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.imaruna-spt-progress-fill {
+  animation: imaruna-spt-progress-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.42s backwards;
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.imaruna-spt-prayer-switch {
+  animation: imaruna-spt-switch-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.imaruna-spt-target-badge {
+  box-shadow: 0 0 18px rgba(253, 230, 138, 0.18);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.imaruna-spt-transition-pulse {
+  box-shadow:
+    0 0 0 2px rgba(253, 230, 138, 0.85),
+    0 18px 38px -10px rgba(6, 56, 39, 0.55);
+}
+
+.imaruna-spt-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(253, 230, 138, 0.12) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  animation: imaruna-spt-sheen-sweep 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s 1 both;
+  transition: opacity 0.4s ease;
+}
+
+.imaruna-spt-panel-right:hover .imaruna-spt-sheen {
+  animation: imaruna-spt-sheen-hover 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+.imaruna-spt-ornament {
+  animation: imaruna-spt-ornament-drift 4.5s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+  transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.imaruna-spt-container:hover .imaruna-spt-ornament {
+  transform: rotate(22deg) scale(1.04);
+}
+
+@keyframes imaruna-spt-container-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes imaruna-spt-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes imaruna-spt-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes imaruna-spt-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes imaruna-spt-digit-roll {
+  from {
+    opacity: 0.2;
+    transform: translateY(38%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes imaruna-spt-progress-enter {
+  from {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+@keyframes imaruna-spt-switch-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes imaruna-spt-sheen-sweep {
+  0% {
+    background-position: 200% 0;
+    opacity: 0.9;
+  }
+  100% {
+    background-position: -100% 0;
+    opacity: 0.35;
+  }
+}
+
+@keyframes imaruna-spt-sheen-hover {
+  0% {
+    background-position: 180% 0;
+    opacity: 0.85;
+  }
+  100% {
+    background-position: -80% 0;
+    opacity: 0.35;
+  }
+}
+
+@keyframes imaruna-spt-ornament-drift {
+  from {
+    transform: rotate(-12deg) scale(0.95);
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imaruna-spt-container,
+  .imaruna-spt-header,
+  .imaruna-spt-panel-left,
+  .imaruna-spt-panel-right,
+  .imaruna-spt-cards-grid > .imaruna-spt-card,
+  .imaruna-spt-digit,
+  .imaruna-spt-progress-fill,
+  .imaruna-spt-prayer-switch,
+  .imaruna-spt-sheen,
+  .imaruna-spt-ornament {
+    animation: none !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+  }
+
+  .imaruna-spt-cards-grid > .imaruna-spt-card:hover,
+  .imaruna-spt-cards-grid > .imaruna-spt-card:hover .imaruna-spt-card-icon,
+  .imaruna-spt-container:hover .imaruna-spt-ornament {
+    transform: none !important;
   }
 }

@@ -26,7 +26,7 @@ export const SearchFilterBar: React.FC<SearchFilterBarProps> = ({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}
           aria-label={searchPlaceholder}
-          className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-2 pl-10 pr-3.5 text-sm text-[#172033] placeholder:text-slate-400 focus:border-[#0F6B48] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F6B48]/20"
+          className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-2 pl-10 pr-3.5 text-sm text-[#172033] placeholder:text-slate-400 focus:border-[#0B5137] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B5137]/20"
         />
       </div>
 

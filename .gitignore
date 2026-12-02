@@ -27,3 +27,10 @@ Thumbs.db
 
 # Large load-test raw output dumps (keep summary.json)
 backend/tests/k6/results/k6_result_*.json
+
+# Local database backups
+*backup*.sql
+
+# Local large documentation & thesis deliverables (kept locally only)
+Buku_Panduan_IMARUNA/
+docs/dokumentasi_akademik/

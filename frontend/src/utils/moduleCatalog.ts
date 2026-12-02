@@ -21,15 +21,10 @@ const MODULE_FEATURES_CATALOG: Record<string, string[]> = {
     'Pencegahan otomatis bentrok jadwal pada tanggal sama',
     'Status kehadiran & riwayat pergantian petugas',
   ],
-  STUDY: [
-    'Jadwal kajian tematik, tafsir & pembinaan umat',
-    'Manajemen Ustadz/narasumber, jam & lokasi ruang',
-    'Pemicu notifikasi otomatis ke Jamaah pengikut',
-  ],
   ZAKAT: [
-    'Pencatatan penerimaan amil zakat fitrah & zakat maal',
-    'Rekap distribusi fidyah, infaq & mustahik terarah',
-    'Laporan tematik akuntabilitas sosial masjid',
+    'Pencatatan penerimaan Zakat Fitrah (beras & uang), Zakat Mal, dan Fidyah',
+    'Kalkulator otomatis Zakat Mal 2,5%, pembagian Amil 12,5% / Mustahik 87,5%, dan kemasan beras',
+    'Penyaluran terstruktur ke 8 Asnaf beserta laporan rekap PDF resmi',
   ],
   INVENTORY: [
     'Pendataan aset fisik & sarana prasarana masjid',
@@ -43,7 +38,8 @@ const MODULE_FEATURES_CATALOG: Record<string, string[]> = {
   ],
 };
 
-export function enrichSystemModule(raw: Record<string, unknown>): SystemModule {
+export function enrichSystemModule(rawInput: Record<string, unknown> | SystemModule): SystemModule {
+  const raw = rawInput as unknown as Record<string, unknown>;
   const code = String(raw.code ?? '').toUpperCase();
   const id = String(raw.id ?? '');
   const features = Array.isArray(raw.features_included)

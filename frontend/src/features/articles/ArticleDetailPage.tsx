@@ -79,7 +79,7 @@ export const ArticleDetailPage: React.FC = () => {
             {user?.role === 'JEMAAH' ? (
               <Link
                 to="/jamaah?tab=news"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#0F6B48]/25 bg-[#E8F4ED] px-3 py-1.5 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B5137]/25 bg-[#E8F4ED] px-3 py-1.5 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
               >
                 <Newspaper className="h-3.5 w-3.5" /> Portal Jamaah
               </Link>
@@ -93,7 +93,7 @@ export const ArticleDetailPage: React.FC = () => {
                 </Link>
                 <Link
                   to="/login/jamaah"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#0F6B48]/25 bg-[#E8F4ED] px-3 py-1.5 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B5137]/25 bg-[#E8F4ED] px-3 py-1.5 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
                 >
                   Masuk Jamaah
                 </Link>
@@ -177,11 +177,11 @@ export const ArticleDetailPage: React.FC = () => {
 
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#64748B] sm:text-sm">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-[#172033]">
-                    <User className="h-4 w-4 text-[#0F6B48]" />
+                    <User className="h-4 w-4 text-[#0B5137]" />
                     {article.author_name}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <CalendarDays className="h-4 w-4 text-[#0F6B48]" />
+                    <CalendarDays className="h-4 w-4 text-[#0B5137]" />
                     {formatDateTimeID(article.created_at)}
                   </span>
                 </div>

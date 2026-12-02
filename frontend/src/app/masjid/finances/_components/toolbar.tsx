@@ -63,7 +63,7 @@ export const Toolbar: React.FC<FinanceToolbarProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
         <div className="flex flex-wrap items-center gap-2">
           <span className="mr-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-            <Calendar className="h-4 w-4 text-[#0F6B48]" />
+            <Calendar className="h-4 w-4 text-[#0B5137]" />
             Periode:
           </span>
           <select
@@ -108,7 +108,7 @@ export const Toolbar: React.FC<FinanceToolbarProps> = ({
             onClick={onPreviewIncomePdf}
             className="gap-1.5 border-emerald-200 text-emerald-800 hover:bg-emerald-50"
           >
-            <FileSpreadsheet className="h-4 w-4 text-emerald-600" />
+            <FileSpreadsheet className="h-4 w-4 text-[#0B5137]" />
             Kas Masuk PDF
           </Button>
 
@@ -126,9 +126,9 @@ export const Toolbar: React.FC<FinanceToolbarProps> = ({
             variant="outline"
             size="sm"
             onClick={onPreviewCombinedPdf}
-            className="gap-1.5 border-[#0F6B48]/30 text-[#0F6B48] hover:bg-[#0F6B48]/10"
+            className="gap-1.5 border-[#0B5137]/30 text-[#0B5137] hover:bg-[#073B28]/10"
           >
-            <FileText className="h-4 w-4 text-[#0F6B48]" />
+            <FileText className="h-4 w-4 text-[#0B5137]" />
             Laporan Keuangan PDF
           </Button>
         </div>

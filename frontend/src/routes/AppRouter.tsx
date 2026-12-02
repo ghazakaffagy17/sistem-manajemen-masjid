@@ -11,6 +11,7 @@ import { AccountSettingsPage } from '@/features/mosque-admin/AccountSettingsPage
 import { ActivityManagementPage } from '@/app/masjid/activities/page';
 import { ArticleManagementPage } from '@/app/masjid/articles/page';
 import { FinanceManagementPage } from '@/app/masjid/finances/page';
+import { ZakatManagementPage } from '@/app/masjid/zakat/page';
 import { MosqueDashboardPage } from '@/features/mosque-admin/MosqueDashboardPage';
 import { MosqueModuleConfigPage } from '@/features/mosque-admin/MosqueModuleConfigPage';
 import { MosqueProfilePage } from '@/features/mosque-admin/MosqueProfilePage';
@@ -49,7 +50,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles, children 
   if (!isHydrated) {
     return (
       <div className="imaruna-page-bg flex min-h-screen w-full items-center justify-center">
-        <div className="rounded-2xl border border-slate-200 bg-white px-6 py-4 text-sm font-bold text-[#0F6B48] shadow-xs">
+        <div className="rounded-2xl border border-slate-200 bg-white px-6 py-4 text-sm font-bold text-[#0B5137] shadow-xs">
           Memuat sesi IMARUNA...
         </div>
       </div>
@@ -127,6 +128,7 @@ export const AppRouter: React.FC = () => {
         <Route path="news" element={<ArticleManagementPage />} />
         <Route path="study-sessions" element={<Navigate to="/masjid/activities" replace />} />
         <Route path="finances" element={<FinanceManagementPage />} />
+        <Route path="zakat" element={<ZakatManagementPage />} />
         <Route path="public-info" element={<PublicInfoManagementPage />} />
         <Route path="module-config" element={<MosqueModuleConfigPage />} />
         <Route path="account" element={<AccountSettingsPage />} />

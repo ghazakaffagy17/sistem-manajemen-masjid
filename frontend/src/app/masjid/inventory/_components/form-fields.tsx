@@ -46,7 +46,7 @@ export const FormFields: React.FC<InventoryFormFieldsProps> = ({
     <div className="space-y-5">
       {/* IDENTITAS LAPORAN */}
       <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-        <div className="text-xs font-extrabold uppercase tracking-wider text-[#0F6B48]">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-[#0B5137]">
           A. Identitas Pemeriksaan Inventaris
         </div>
 
@@ -64,7 +64,7 @@ export const FormFields: React.FC<InventoryFormFieldsProps> = ({
                     next ? CUSTOM_INVENTORY_LOCATION_VALUE : COMMON_INVENTORY_LOCATIONS[0],
                   );
                 }}
-                className="text-xs font-semibold text-[#0F6B48] hover:underline"
+                className="text-xs font-semibold text-[#0B5137] hover:underline"
               >
                 {values.is_custom_location ? '← Pilih Lokasi Standar' : '+ Tambah Lokasi Baru'}
               </button>
@@ -141,7 +141,7 @@ export const FormFields: React.FC<InventoryFormFieldsProps> = ({
             size="sm"
             variant="outline"
             onClick={onAddItemRow}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F6B48]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5137]"
           >
             <Plus className="h-3.5 w-3.5" />
             Tambah Baris Barang
@@ -156,7 +156,7 @@ export const FormFields: React.FC<InventoryFormFieldsProps> = ({
 
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full min-w-[700px] text-left text-xs">
-            <thead className="border-b border-slate-200 bg-[#E8F4ED]/60 font-bold uppercase tracking-wider text-[#0F6B48]">
+            <thead className="border-b border-slate-200 bg-[#E8F4ED]/60 font-bold uppercase tracking-wider text-[#0B5137]">
               <tr>
                 <th className="w-10 px-3 py-2.5 text-center">No</th>
                 <th className="min-w-[180px] px-3 py-2.5">Nama Barang / Aset *</th>
@@ -185,7 +185,7 @@ export const FormFields: React.FC<InventoryFormFieldsProps> = ({
                       onChange={(e) => onItemChange(idx, 'item_name', e.target.value)}
                       placeholder="Misal: Mimbar Khotib, Kipas Angin..."
                       aria-label={`Nama barang baris ${idx + 1}`}
-                      className="w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#0F6B48] focus:outline-none"
+                      className="w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#0B5137] focus:outline-none"
                     />
                   </td>
                   <td className="px-3 py-2 text-center">
@@ -195,7 +195,7 @@ export const FormFields: React.FC<InventoryFormFieldsProps> = ({
                       onChange={(e) => onItemChange(idx, 'quantity', e.target.value)}
                       placeholder="1 / 10 shof"
                       aria-label={`Kuantitas barang baris ${idx + 1}`}
-                      className="w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-center text-xs font-semibold text-[#172033] focus:border-[#0F6B48] focus:outline-none"
+                      className="w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-center text-xs font-semibold text-[#172033] focus:border-[#0B5137] focus:outline-none"
                     />
                   </td>
                   {/* Radio status: Baik */}
@@ -207,7 +207,7 @@ export const FormFields: React.FC<InventoryFormFieldsProps> = ({
                         checked={item.condition_status === 'baik'}
                         onChange={() => onItemChange(idx, 'condition_status', 'baik')}
                         aria-label={`Kondisi baik baris ${idx + 1}`}
-                        className="h-4 w-4 text-[#0F6B48] focus:ring-[#0F6B48]"
+                        className="h-4 w-4 text-[#0B5137] focus:ring-[#0B5137]"
                       />
                     </label>
                   </td>
@@ -244,7 +244,7 @@ export const FormFields: React.FC<InventoryFormFieldsProps> = ({
                       onChange={(e) => onItemChange(idx, 'notes', e.target.value)}
                       placeholder="Misal: Ukiran kursi rusak, tombol longgar..."
                       aria-label={`Keterangan kondisi baris ${idx + 1}`}
-                      className="w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#0F6B48] focus:outline-none"
+                      className="w-full rounded-md border border-slate-200 px-2.5 py-1.5 text-xs text-[#172033] focus:border-[#0B5137] focus:outline-none"
                     />
                   </td>
                   <td className="px-2 py-2 text-center">

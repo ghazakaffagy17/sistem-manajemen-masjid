@@ -10,7 +10,7 @@ interface StatusBadgeProps {
 }
 
 const badgeTones: Record<BadgeTone, string> = {
-  success: 'bg-[#E8F4ED] text-[#0B5137] border-[#0F6B48]/20',
+  success: 'bg-[#E8F4ED] text-[#0B5137] border-[#0B5137]/20',
   warning: 'bg-amber-50 text-amber-800 border-amber-200',
   danger: 'bg-red-50 text-red-700 border-red-200',
   info: 'bg-sky-50 text-sky-700 border-sky-200',

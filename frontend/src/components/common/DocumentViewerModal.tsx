@@ -99,7 +99,7 @@ export const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({
         <div className="flex flex-wrap items-center justify-between border-b border-slate-200 bg-slate-50/90 px-4 py-3 sm:px-6">
           <div className="min-w-0 flex-1 pr-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0F6B48]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E8F4ED] text-[#0B5137]">
                 <Eye className="h-4 w-4" />
               </span>
               <div className="min-w-0">
@@ -124,7 +124,7 @@ export const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({
               disabled={isLoading || !blobUrl}
               className="inline-flex items-center gap-1.5 text-xs font-semibold"
             >
-              <Printer className="h-4 w-4 text-[#0F6B48]" />
+              <Printer className="h-4 w-4 text-[#0B5137]" />
               <span className="hidden sm:inline">Cetak Dokumen</span>
             </Button>
             <Button
@@ -195,7 +195,7 @@ export const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({
         <div className="relative flex-1 overflow-auto bg-slate-300/40 p-2 sm:p-4">
           {isLoading ? (
             <div className="flex h-full w-full flex-col items-center justify-center gap-3">
-              <Loader2 className="h-8 w-8 animate-spin text-[#0F6B48]" />
+              <Loader2 className="h-8 w-8 animate-spin text-[#0B5137]" />
               <p className="text-sm font-semibold text-slate-600">
                 Membuat dokumen PDF berstandar cetak...
               </p>

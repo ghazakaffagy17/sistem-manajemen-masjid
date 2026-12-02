@@ -127,7 +127,7 @@ export const ActivityFormFields: React.FC<ActivityFormFieldsProps> = ({
             <button
               type="button"
               onClick={handleToggleCustomCategory}
-              className="text-xs font-semibold text-[#0F6B48] hover:text-[#0b5035] hover:underline"
+              className="text-xs font-semibold text-[#0B5137] hover:text-[#073B28] hover:underline"
             >
               {values.isCustomCategory
                 ? '← Pilih dari Daftar'
@@ -242,7 +242,7 @@ export const ActivityFormFields: React.FC<ActivityFormFieldsProps> = ({
       <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 transition-all">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-start gap-2.5">
-            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0F6B48] text-white shadow-xs">
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0B5137] text-white shadow-xs">
               <Radio className="h-4 w-4 animate-pulse" />
             </div>
             <div>
@@ -251,7 +251,7 @@ export const ActivityFormFields: React.FC<ActivityFormFieldsProps> = ({
                   Otomatisasi Pengumuman &amp; Pengingat Terjadwal
                 </span>
                 {values.autoAnnounce ? (
-                  <span className="rounded-full bg-emerald-200/80 px-2 py-0.5 text-[10px] font-extrabold text-[#064E3B]">
+                  <span className="rounded-full bg-emerald-200/80 px-2 py-0.5 text-[10px] font-extrabold text-[#063827]">
                     Aktif Otomatis
                   </span>
                 ) : (

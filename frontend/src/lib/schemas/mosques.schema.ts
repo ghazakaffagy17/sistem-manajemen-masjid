@@ -8,6 +8,7 @@ export const mosqueFormSchema = z.object({
   type: z.string().trim().min(1, 'Tipe masjid wajib dipilih').default(MOSQUE_TYPES[0]),
   address: z.string().trim().min(1, 'Alamat wajib diisi'),
   city: z.string().trim().min(1, 'Kota wajib diisi'),
+  district: z.string().trim().optional().default(''),
   province: z.string().trim().min(1, 'Provinsi wajib diisi'),
   postal_code: z.string().trim().default(''),
   phone: z.string().trim().default(''),
@@ -20,6 +21,10 @@ export const mosqueFormSchema = z.object({
     )
     .default(''),
   website: z.string().trim().default(''),
+  google_maps_url: z.string().trim().optional().default(''),
+  latitude: z.number().min(-90).max(90).nullable().optional(),
+  longitude: z.number().min(-180).max(180).nullable().optional(),
+  timezone: z.string().trim().nullable().optional(),
   takmir_leader: z.string().trim().default(''),
   bank_name: z.string().trim().default('Bank Syariah Indonesia (BSI)'),
   bank_account: z.string().trim().default(''),

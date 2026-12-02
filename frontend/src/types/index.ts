@@ -31,15 +31,21 @@ export interface Mosque {
   type: string;
   address: string;
   city: string;
+  district?: string | null;
   province: string;
   postal_code: string;
   phone: string;
   email: string;
   website: string;
+  google_maps_url?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  timezone?: string | null;
   takmir_leader: string;
   bank_account: string;
   bank_name: string;
   qris_image?: string | null;
+  zakat_qris_image?: string | null;
   description: string;
   is_active: boolean;
   is_verified?: boolean;
@@ -276,10 +282,15 @@ export interface MosqueRegistrationRequest {
   mosque_type: string;
   address: string;
   city: string;
+  district?: string | null;
   province: string;
   postal_code?: string | null;
   contact_phone?: string | null;
   contact_email?: string | null;
+  google_maps_url?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  timezone?: string | null;
   admin_name: string;
   admin_phone?: string | null;
   admin_email: string;
@@ -361,5 +372,135 @@ export interface InventorySummary {
   count_rusak_ringan: number;
   count_rusak_berat: number;
   locations: string[];
+}
+
+export interface PlatformHealthScoreItem {
+  key: string;
+  label: string;
+  score: number;
+  max_score: number;
+  detail: string;
+}
+
+export interface PlatformLatencyWindow {
+  window: string;
+  requests: number;
+  avgLatencyMs: number;
+  p95LatencyMs: number;
+  errors: number;
+}
+
+export interface PlatformPortalTrafficItem {
+  name: string;
+  requests: number;
+  errors: number;
+  avgLatencyMs: number;
+}
+
+export interface PlatformRecentRequestLog {
+  method: string;
+  path: string;
+  portal: string;
+  status_code: number;
+  latency_ms: number;
+  timestamp: string;
+}
+
+export interface PlatformPerformanceReport {
+  checked_at: string;
+  environment: string;
+  health_score: {
+    score: number;
+    status_label: string;
+    status_tone: 'success' | 'warning' | 'danger';
+    breakdown: PlatformHealthScoreItem[];
+  };
+  database: {
+    connected: boolean;
+    name: string;
+    ping_ms: number;
+    table_count: number;
+    size_mb: number;
+    approx_rows: number;
+    threads_connected: number;
+  };
+  runtime: {
+    uptime_seconds: number;
+    node_version: string;
+    platform: string;
+    event_loop_lag_ms: number;
+    cpu: {
+      cores: number;
+      model: string;
+      load_avg_1m: number;
+      load_avg_5m: number;
+      estimated_usage_percent: number;
+    };
+    memory: {
+      rss_mb: number;
+      heap_used_mb: number;
+      heap_total_mb: number;
+      heap_usage_percent: number;
+      os_total_mb: number;
+      os_used_mb: number;
+      os_free_mb: number;
+      os_usage_percent: number;
+    };
+  };
+  telemetry: {
+    started_at: string;
+    total_requests: number;
+    requests_per_minute: number;
+    success_rate_percent: number;
+    status_counts: {
+      s2xx: number;
+      s3xx: number;
+      s4xx: number;
+      s5xx: number;
+      success_total: number;
+    };
+    latency: {
+      avg_ms: number;
+      p50_ms: number;
+      p95_ms: number;
+      max_ms: number;
+      sample_size: number;
+      sla_target_ms: number;
+    };
+    latency_timeline: PlatformLatencyWindow[];
+    portal_traffic: PlatformPortalTrafficItem[];
+    recent_requests: PlatformRecentRequestLog[];
+  };
+  database_entities: {
+    mosques: {
+      total: number;
+      active: number;
+      inactive: number;
+    };
+    mosque_registrations: {
+      total: number;
+      pending: number;
+      approved: number;
+      rejected: number;
+    };
+    users: {
+      total: number;
+      admin_masjid: number;
+      jamaah: number;
+      admin_platform: number;
+    };
+    logins: {
+      total: number;
+      last_24h: number;
+      by_role: Array<{ role: string; count: number }>;
+    };
+    records: {
+      activities: number;
+      announcements: number;
+      articles: number;
+      finances: number;
+      zakat_records: number;
+    };
+  };
 }
 

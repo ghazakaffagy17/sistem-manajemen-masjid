@@ -20,7 +20,7 @@ export const JamaahVisualPanel: React.FC<JamaahVisualPanelProps> = ({
 }) => {
   return (
     <div
-      className={`group relative overflow-hidden rounded-xl bg-[#071e36] shadow-sm ring-1 ring-[#0F6B48]/15 ${className}`.trim()}
+      className={`group relative overflow-hidden rounded-xl bg-[#071e36] shadow-sm ring-1 ring-[#0B5137]/15 ${className}`.trim()}
     >
       <img
         src={imageSrc}

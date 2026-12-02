@@ -98,7 +98,7 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog"
-              className="rounded-lg p-1.5 text-[#64748B] transition hover:bg-slate-100 hover:text-[#172033] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F6B48]"
+              className="rounded-lg p-1.5 text-[#64748B] transition hover:bg-slate-100 hover:text-[#172033] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5137]"
             >
               <X className="h-5 w-5" />
             </button>

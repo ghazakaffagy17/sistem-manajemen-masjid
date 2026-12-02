@@ -87,7 +87,11 @@ export function useFinancesManagement() {
   const setActiveTab = useCallback(
     (nextTab: FinanceTab) => {
       const resolvedTab: FinanceTab =
-        nextTab === 'inventory' && isInventoryEnabled ? 'inventory' : 'cash';
+        nextTab === 'infaq'
+          ? 'infaq'
+          : nextTab === 'inventory' && isInventoryEnabled
+            ? 'inventory'
+            : 'cash';
       setSearchParams(
         (prev) => {
           const next = new URLSearchParams(prev);

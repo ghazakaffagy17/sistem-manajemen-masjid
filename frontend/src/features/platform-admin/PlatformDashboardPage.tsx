@@ -106,7 +106,7 @@ export const PlatformDashboardPage: React.FC = () => {
   return (
     <div className="w-full space-y-6">
       {/* Banner Sambutan */}
-      <div className="flex w-full flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0B5137] via-[#0F6B48] to-[#168354] p-6 text-white shadow-sm">
+      <div className="flex w-full flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#052B1E] via-[#0B5137] to-[#0E5E40] p-6 text-white shadow-sm">
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
             <ShieldCheck className="h-3.5 w-3.5" /> Pusat Kendali IMARUNA
@@ -194,7 +194,7 @@ export const PlatformDashboardPage: React.FC = () => {
                 <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#64748b' }} />
                 <Tooltip />
-                <Bar dataKey="total" name="Jumlah Masjid" fill="#0F6B48" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="total" name="Jumlah Masjid" fill="#0B5137" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -203,7 +203,7 @@ export const PlatformDashboardPage: React.FC = () => {
         <div className="xl:col-span-7">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-base font-bold text-[#172033]">Masjid Terbaru Terdaftar</h3>
-            <Link to="/platform/mosques" className="text-xs font-bold text-[#0F6B48] hover:underline">
+            <Link to="/platform/mosques" className="text-xs font-bold text-[#0B5137] hover:underline">
               Lihat Semua →
             </Link>
           </div>
@@ -221,7 +221,7 @@ export const PlatformDashboardPage: React.FC = () => {
       <div className="w-full space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-base font-bold text-[#172033]">Aktivitas Login Terbaru</h3>
-          <Link to="/platform/users" className="text-xs font-bold text-[#0F6B48] hover:underline">
+          <Link to="/platform/users" className="text-xs font-bold text-[#0B5137] hover:underline">
             Buka Riwayat Lengkap →
           </Link>
         </div>

@@ -5,9 +5,9 @@ export default {
     extend: {
       colors: {
         imaruna: {
-          dark: '#0B5137',
-          primary: '#0F6B48',
-          secondary: '#168354',
+          dark: '#063827',
+          primary: '#0B5137',
+          secondary: '#073B28',
           light: '#E8F4ED',
           amber: '#D97706',
           bg: '#F7F9FC',

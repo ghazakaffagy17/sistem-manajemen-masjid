@@ -22,8 +22,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     <div className={cn('inline-flex items-center gap-3 text-left', className)}>
       <div
         className={cn(
-          'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-xs',
-          isDarkSurface ? 'bg-[#168354] text-white' : 'bg-[#0F6B48] text-white',
+          'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm',
+          isDarkSurface ? 'bg-[#0B5137] text-white ring-1 ring-white/20' : 'bg-[#0B5137] text-white',
         )}
       >
         <svg
@@ -71,7 +71,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <button
         type="button"
         onClick={onClick}
-        className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F6B48]"
+        className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5137]"
       >
         {content}
       </button>

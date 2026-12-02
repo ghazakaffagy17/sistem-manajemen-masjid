@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Building2, CheckCircle2, ClipboardCheck, Send } from 'lucide-react';
 import { AnimatedWords } from '@/components/common/AnimatedWords';
 import { BrandLogo } from '@/components/common/BrandLogo';
+import { MosqueLocationPicker } from '@/components/common/MosqueLocationPicker';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -26,8 +27,14 @@ export const MosqueRegistrationPage: React.FC = () => {
   const mosqueType = MOSQUE_TYPES[0];
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
+  const [district, setDistrict] = useState('');
   const [province, setProvince] = useState('');
   const [postalCode, setPostalCode] = useState('');
+  const [googleMapsUrl, setGoogleMapsUrl] = useState('');
+  const [latitude, setLatitude] = useState<number | null>(null);
+  const [longitude, setLongitude] = useState<number | null>(null);
+  const [timezone, setTimezone] = useState<string | null>(null);
+  const [locationConfirmed, setLocationConfirmed] = useState(false);
   const [contactPhone, setContactPhone] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [adminName, setAdminName] = useState('');
@@ -81,6 +88,7 @@ export const MosqueRegistrationPage: React.FC = () => {
     if (
       !mosqueName.trim() ||
       !address.trim() ||
+      !district.trim() ||
       !city.trim() ||
       !province.trim() ||
       !adminName.trim() ||
@@ -92,6 +100,13 @@ export const MosqueRegistrationPage: React.FC = () => {
       return;
     }
 
+    if ((googleMapsUrl.trim() || (latitude !== null && longitude !== null)) && !locationConfirmed) {
+      setErrorNew(
+        'Silakan centang kotak Konfirmasi Pengurus untuk memastikan titik koordinat dan zona waktu masjid sudah sesuai.',
+      );
+      return;
+    }
+
     setIsSubmittingNew(true);
     try {
       const res = await authService.registerMosque({
@@ -99,10 +114,15 @@ export const MosqueRegistrationPage: React.FC = () => {
         mosque_type: mosqueType,
         address: address.trim(),
         city: city.trim(),
+        district: district.trim(),
         province: province.trim(),
         postal_code: postalCode.trim() || undefined,
         contact_phone: contactPhone.trim() || adminPhone.trim(),
         contact_email: contactEmail.trim() || adminEmail.trim(),
+        google_maps_url: googleMapsUrl.trim() || undefined,
+        latitude,
+        longitude,
+        timezone,
         admin_name: adminName.trim(),
         admin_email: adminEmail.trim(),
         admin_password: adminPassword,
@@ -193,7 +213,7 @@ export const MosqueRegistrationPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <Link
               to="/login/admin-masjid"
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F6B48] hover:bg-[#E8F4ED]"
+              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#0B5137] hover:bg-[#E8F4ED]"
             >
               Sudah punya akun? Login Takmir
             </Link>
@@ -216,7 +236,7 @@ export const MosqueRegistrationPage: React.FC = () => {
             type="button"
             onClick={() => setActiveTab('new')}
             className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition ${activeTab === 'new'
-                ? 'bg-[#0F6B48] text-white shadow-xs'
+                ? 'bg-[#0B5137] text-white shadow-xs'
                 : 'text-[#64748B] hover:bg-slate-50 hover:text-[#172033]'
               }`}
           >
@@ -227,7 +247,7 @@ export const MosqueRegistrationPage: React.FC = () => {
             type="button"
             onClick={() => setActiveTab('request')}
             className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition ${activeTab === 'request'
-                ? 'bg-[#0F6B48] text-white shadow-xs'
+                ? 'bg-[#0B5137] text-white shadow-xs'
                 : 'text-[#64748B] hover:bg-slate-50 hover:text-[#172033]'
               }`}
           >
@@ -242,7 +262,7 @@ export const MosqueRegistrationPage: React.FC = () => {
               className="imaruna-reveal flex items-center gap-3"
               style={{ animationDelay: '0.3s' }}
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0F6B48]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0B5137]">
                 <Building2 className="h-6 w-6" />
               </div>
               <div>
@@ -292,7 +312,7 @@ export const MosqueRegistrationPage: React.FC = () => {
                     <div className="mt-5 flex flex-wrap gap-3">
                       <Link
                         to="/login/admin-masjid"
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#0F6B48] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#168354]"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#0B5137] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#073B28]"
                       >
                         Halaman Login Takmir
                       </Link>
@@ -303,8 +323,14 @@ export const MosqueRegistrationPage: React.FC = () => {
                           setMosqueName('');
                           setAddress('');
                           setCity('');
+                          setDistrict('');
                           setProvince('');
                           setPostalCode('');
+                          setGoogleMapsUrl('');
+                          setLatitude(null);
+                          setLongitude(null);
+                          setTimezone(null);
+                          setLocationConfirmed(false);
                           setContactPhone('');
                           setContactEmail('');
                           setAdminName('');
@@ -357,7 +383,15 @@ export const MosqueRegistrationPage: React.FC = () => {
                       />
                     </div>
                     <Input
-                      label="Kota / Kabupaten *"
+                      label="Provinsi *"
+                      value={province}
+                      onChange={(e) => setProvince(e.target.value)}
+                      placeholder="Contoh: Jawa Timur"
+                      required
+                      error={submittedNew && !province.trim() ? 'Wajib diisi' : undefined}
+                    />
+                    <Input
+                      label="Kabupaten / Kota *"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Contoh: Kota Malang"
@@ -365,12 +399,12 @@ export const MosqueRegistrationPage: React.FC = () => {
                       error={submittedNew && !city.trim() ? 'Wajib diisi' : undefined}
                     />
                     <Input
-                      label="Provinsi *"
-                      value={province}
-                      onChange={(e) => setProvince(e.target.value)}
-                      placeholder="Contoh: Jawa Timur"
+                      label="Kecamatan *"
+                      value={district}
+                      onChange={(e) => setDistrict(e.target.value)}
+                      placeholder="Contoh: Lowokwaru"
                       required
-                      error={submittedNew && !province.trim() ? 'Wajib diisi' : undefined}
+                      error={submittedNew && !district.trim() ? 'Wajib diisi' : undefined}
                     />
                     <Input
                       label="Kode Pos (Opsional)"
@@ -384,13 +418,31 @@ export const MosqueRegistrationPage: React.FC = () => {
                       onChange={(e) => setContactPhone(e.target.value)}
                       placeholder="0341-xxxxxx"
                     />
+                    <Input
+                      label="Email Resmi Masjid (Opsional)"
+                      type="email"
+                      value={contactEmail}
+                      onChange={(e) => setContactEmail(e.target.value)}
+                      placeholder="sekretariat@masjid.or.id"
+                    />
                     <div className="sm:col-span-2">
-                      <Input
-                        label="Email Resmi Masjid (Opsional)"
-                        type="email"
-                        value={contactEmail}
-                        onChange={(e) => setContactEmail(e.target.value)}
-                        placeholder="sekretariat@masjid.or.id"
+                      <MosqueLocationPicker
+                        googleMapsUrl={googleMapsUrl}
+                        latitude={latitude}
+                        longitude={longitude}
+                        timezone={timezone}
+                        cityHint={city}
+                        provinceHint={province}
+                        mosqueLabel={mosqueName.trim() || 'Calon Masjid Baru'}
+                        confirmed={locationConfirmed}
+                        requireConfirmation
+                        onConfirmedChange={setLocationConfirmed}
+                        onChange={(next) => {
+                          setGoogleMapsUrl(next.google_maps_url);
+                          setLatitude(next.latitude);
+                          setLongitude(next.longitude);
+                          setTimezone(next.timezone);
+                        }}
                       />
                     </div>
                   </div>
@@ -483,7 +535,7 @@ export const MosqueRegistrationPage: React.FC = () => {
                 className="imaruna-reveal flex items-center gap-3"
                 style={{ animationDelay: '0.3s' }}
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0F6B48]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F4ED] text-[#0B5137]">
                   <ClipboardCheck className="h-6 w-6" />
                 </div>
                 <div>

@@ -63,14 +63,14 @@ export const PublicArticlesPage: React.FC = () => {
             {user?.role === 'JEMAAH' ? (
               <Link
                 to="/jamaah?tab=news"
-                className="rounded-lg border border-[#0F6B48]/25 bg-[#E8F4ED] px-3.5 py-2 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
+                className="rounded-lg border border-[#0B5137]/25 bg-[#E8F4ED] px-3.5 py-2 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
               >
                 Portal Jamaah
               </Link>
             ) : (
               <Link
                 to="/login/jamaah"
-                className="rounded-lg border border-[#0F6B48]/25 bg-[#E8F4ED] px-3.5 py-2 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
+                className="rounded-lg border border-[#0B5137]/25 bg-[#E8F4ED] px-3.5 py-2 text-xs font-bold text-[#0B5137] hover:bg-[#d7ecdf]"
               >
                 Masuk KTA Jamaah
               </Link>
@@ -92,7 +92,7 @@ export const PublicArticlesPage: React.FC = () => {
       </header>
 
       <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-        <section className="rounded-2xl bg-gradient-to-r from-[#0B5137] via-[#0F6B48] to-[#168354] p-6 text-white shadow-sm">
+        <section className="rounded-2xl bg-gradient-to-r from-[#052B1E] via-[#0B5137] to-[#0E5E40] p-6 text-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-50">
@@ -114,7 +114,7 @@ export const PublicArticlesPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari judul nasihat, ceramah, masjid, atau penulis..."
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm focus:border-[#0F6B48] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm focus:border-[#0B5137] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -149,7 +149,7 @@ export const PublicArticlesPage: React.FC = () => {
             {filteredArticles.map((art) => (
               <article
                 key={art.id}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:border-[#0F6B48]/40"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:border-[#0B5137]/40"
               >
                 <div>
                   {art.image_url ? (
@@ -160,7 +160,7 @@ export const PublicArticlesPage: React.FC = () => {
                       className="h-44 w-full border-b border-slate-100 object-cover"
                     />
                   ) : (
-                    <div className="flex h-36 w-full items-center justify-center border-b border-slate-100 bg-gradient-to-br from-[#E8F4ED] to-emerald-50 text-[#0F6B48]">
+                    <div className="flex h-36 w-full items-center justify-center border-b border-slate-100 bg-gradient-to-br from-[#E8F4ED] to-emerald-50 text-[#0B5137]">
                       <Newspaper className="h-10 w-10 opacity-70" />
                     </div>
                   )}
@@ -168,7 +168,7 @@ export const PublicArticlesPage: React.FC = () => {
                   <div className="p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <StatusBadge label={art.category} tone="info" />
-                      <span className="text-[11px] font-bold text-[#0F6B48]">
+                      <span className="text-[11px] font-bold text-[#0B5137]">
                         {art.mosque_name}
                       </span>
                     </div>
@@ -176,7 +176,7 @@ export const PublicArticlesPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openArticleDetail(art)}
-                        className="text-left hover:text-[#0F6B48]"
+                        className="text-left hover:text-[#0B5137]"
                       >
                         {art.title}
                       </button>

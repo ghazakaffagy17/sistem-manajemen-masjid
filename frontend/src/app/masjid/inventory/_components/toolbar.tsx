@@ -97,7 +97,7 @@ export const Toolbar: React.FC<InventoryToolbarProps> = ({
             onClick={onPreviewCombinedPdf}
             className="inline-flex items-center gap-1.5 text-xs font-semibold"
           >
-            <Printer className="h-4 w-4 text-[#0F6B48]" />
+            <Printer className="h-4 w-4 text-[#0B5137]" />
             <span>Preview Rekap PDF</span>
           </Button>
           <Button onClick={onCreate} className="inline-flex items-center gap-1.5">

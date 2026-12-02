@@ -15,15 +15,21 @@ export interface MosqueFormValues {
   type: string;
   address: string;
   city: string;
+  district?: string;
   province: string;
   postal_code: string;
   phone: string;
   email: string;
   website: string;
+  google_maps_url?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  timezone?: string | null;
   takmir_leader: string;
   bank_name: string;
   bank_account: string;
   qris_image: string;
+  zakat_qris_image?: string;
   description: string;
   is_active: boolean;
 }
